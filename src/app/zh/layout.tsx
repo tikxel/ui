@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import { SiteShell } from "@/components/site-shell"
+import { getRegistryCatalog } from "@/lib/registry-data"
 
 export const metadata: Metadata = {
   title: {
@@ -11,5 +12,10 @@ export const metadata: Metadata = {
 }
 
 export default function ChineseLayout({ children }: { children: React.ReactNode }) {
-  return <SiteShell locale="zh">{children}</SiteShell>
+  const { version } = getRegistryCatalog()
+  return (
+    <SiteShell locale="zh" version={version}>
+      {children}
+    </SiteShell>
+  )
 }

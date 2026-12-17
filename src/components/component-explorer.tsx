@@ -148,6 +148,14 @@ export function ComponentExplorer({ components, locale }: ComponentExplorerProps
   React.useEffect(() => {
     const params = new URLSearchParams(window.location.search)
     const fromQuery = params.get("name")
+    const fromCategory = params.get("category")
+    if (fromCategory && categoryOrder.includes(fromCategory as (typeof categoryOrder)[number])) {
+      setCategory(fromCategory)
+      const firstInCategory = components.find((c) => c.category === fromCategory)
+      if (firstInCategory && !fromQuery) {
+        setSelectedName(firstInCategory.name)
+      }
+    }
     if (fromQuery && components.some((c) => c.name === fromQuery)) {
       setSelectedName(fromQuery)
     }

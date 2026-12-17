@@ -5,7 +5,7 @@ import { ComponentExplorer } from "../component-explorer"
 export function ComponentsView({ components, locale }: { components: ComponentWithSource[]; locale: Locale }) {
   const zh = locale === "zh"
   return (
-    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
       <div className="mb-8 max-w-3xl space-y-2.5">
         <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
           {zh ? `组件浏览器（${components.length}）` : `Components (${components.length})`}

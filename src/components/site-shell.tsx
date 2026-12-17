@@ -8,6 +8,7 @@ import { localizedHref, navItems, siteCopy, type Locale } from "@/lib/i18n"
 
 type SiteShellProps = {
   locale: Locale
+  version?: string
   children: React.ReactNode
 }
 
@@ -20,7 +21,7 @@ function getSwitchedLocalePath(pathname: string, currentLocale: Locale): string 
   return stripped.endsWith("/") ? stripped : `${stripped}/`
 }
 
-export function SiteShell({ locale, children }: SiteShellProps) {
+export function SiteShell({ locale, version = "0.1.1", children }: SiteShellProps) {
   const pathname = usePathname() || "/"
   const copy = siteCopy[locale]
   const [dark, setDark] = React.useState(false)
@@ -60,8 +61,8 @@ export function SiteShell({ locale, children }: SiteShellProps) {
             >
               <img src="/ui/tikxel-mark.svg" alt="Tikxel" className="h-7 w-7 rounded-lg" />
               <span className="text-lg font-bold tracking-tight">tikxel</span>
-              <span className="rounded-md border border-[var(--site-border)] bg-[var(--site-surface)] px-1.5 py-0.5 font-mono text-[11px] font-medium text-[var(--site-ink-muted)]">
-                v0.1.0
+              <span className="rounded-md border border-[var(--site-border)] bg-[var(--site-surface)] px-1.5 py-0.5 font-mono text-[11px] font-medium tabular-nums text-[var(--site-ink-muted)]">
+                v{version}
               </span>
             </Link>
 
@@ -157,7 +158,7 @@ export function SiteShell({ locale, children }: SiteShellProps) {
 
       <main className="flex-1">{children}</main>
 
-      <footer className="mt-20 border-t border-[var(--site-border)] bg-[var(--site-surface)]">
+      <footer className="border-t border-[var(--site-border)] bg-[var(--site-bg)]">
         <div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-10 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
           <div className="flex items-center gap-3">
             <img src="/ui/tikxel-mark.svg" alt="Tikxel" className="h-6 w-6 rounded-md" />

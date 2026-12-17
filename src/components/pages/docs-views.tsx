@@ -3,7 +3,7 @@ import { CodeBlock } from "../code-block"
 
 function DocFrame({ title, lead, children }: { title: string; lead: string; children: React.ReactNode }) {
   return (
-    <article className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
+    <article className="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
       <header className="mb-10 border-b border-[var(--site-border)] pb-8 space-y-3">
         <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">{title}</h1>
         <p className="max-w-2xl text-base leading-relaxed text-[var(--site-ink-secondary)]">{lead}</p>
@@ -201,7 +201,7 @@ export function CliView({ locale }: { locale: Locale }) {
     ["npx tikxel diff [name] --json", zh ? "对比本地文件与最新 registry 快照差异。" : "Diff installed local files against the latest registry snapshot."],
     ["npx tikxel update --dry-run", zh ? "预览升级计划；若检测到本地修改则安全中止。" : "Preview atomic upgrades while protecting local edits."],
     ["npx tikxel info dialog --json", zh ? "输出组件元信息、导出符号、依赖与 Skyline 兼容标记。" : "Inspect metadata, exports, dependencies, and Skyline safety flags."],
-    ["npx tikxel list --category forms --json", zh ? "按分类列出可安装组件，支持机器可读 JSON。" : "List registry items with category filtering and JSON output."],
+    ["npx tikxel list --category forms --search picker --json", zh ? "按分类或关键词检索可安装组件，支持机器可读 JSON。" : "List and search registry items by category or keyword in JSON."],
     ["npx tikxel doctor --json", zh ? "全面诊断 Skyline/WebView 规范、依赖、锁文件与悬空导入。" : "Audit Skyline/WebView rules, dependencies, lockfile, and dangling imports."]
   ]
 
