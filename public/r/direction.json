@@ -1,0 +1,21 @@
+{
+  "$schema": "https://tikxel.github.io/ui/r/schema.json",
+  "category": "layout",
+  "description": "Direction component adapted for Taro React WeChat mini programs.",
+  "docsUrl": "https://tikxel.github.io/ui/components/?name=direction",
+  "files": [
+    {
+      "content": "import { cn } from \"../../lib/cn\"\nimport { Box, type BoxProps } from \"./primitives\"\n\nexport type DirectionValue = \"ltr\" | \"rtl\"\n\nexport function getDirectionState(dir: DirectionValue = \"ltr\"): DirectionValue {\n  return dir\n}\n\nexport type DirectionRootProps = BoxProps & {\n  dir?: DirectionValue\n}\n\nfunction DirectionRoot({ className, dir = \"ltr\", ...props }: DirectionRootProps) {\n  return (\n    <Box\n      className={cn(\"flex\", dir === \"rtl\" ? \"flex-row-reverse\" : \"flex-row\", className)}\n      data-dir={getDirectionState(dir)}\n      {...props}\n    />\n  )\n}\n\nexport const Direction = {\n  Root: DirectionRoot,\n  Provider: DirectionRoot\n}\n",
+      "path": "components/ui/direction.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "name": "direction",
+  "registryDependencies": [
+    "primitives"
+  ],
+  "skylineSafe": true,
+  "title": "Direction",
+  "type": "registry:ui",
+  "webviewSafe": true
+}

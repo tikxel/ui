@@ -1,0 +1,29 @@
+{
+  "$schema": "https://tikxel.github.io/ui/r/schema.json",
+  "dependencies": {
+    "class-variance-authority": "0.7.1",
+    "clsx": "2.1.1",
+    "tailwind-merge": "3.6.0"
+  },
+  "description": "Class composition helper for Tikxel components.",
+  "files": [
+    {
+      "content": "// Merge mobile utility overrides using Tailwind groups. Host colors and layout stay independent.\nimport { clsx, type ClassValue } from \"clsx\"\nimport { extendTailwindMerge } from \"tailwind-merge\"\n\nconst isRpxLength = (value: string) => /^\\[[\\d.]+rpx\\]$/.test(value)\n\nconst twMerge = extendTailwindMerge({\n  extend: {\n    theme: {\n      spacing: [\"column-2\", \"column-3\", \"column-4\", \"control-xs\", \"control-sm\", \"control-md\", \"control-lg\", \"tag-sm\", \"tag-md\", \"tag-lg\", \"tab-bar\", \"textarea\", \"picker\", \"safe-top\", \"safe-bottom\", \"safe-panel\", \"toast-top\"]\n    },\n    classGroups: {\n      \"font-size\": [{ text: [\"2xs\", \"md\", isRpxLength] }]\n    }\n  }\n})\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs))\n}\n",
+      "path": "lib/cn.ts",
+      "type": "registry:lib"
+    },
+    {
+      "content": "// Map public size props to statically discoverable utilities. CSS owns all measurements.\nexport type TikxelSize = \"sm\" | \"default\" | \"md\" | \"lg\"\nexport type NormalizedSize = Exclude<TikxelSize, \"default\">\ntype Scale = Record<NormalizedSize, string>\n\n/** Accept the existing default alias while exposing a single size contract to slots. */\nexport function normalizeSize(size?: TikxelSize): NormalizedSize {\n  return size === \"sm\" || size === \"lg\" ? size : \"md\"\n}\n\nexport const TEXT_SIZE_CLASSES = { sm: \"text-sm\", md: \"text-base\", lg: \"text-md\" } as const\nexport const DESCRIPTION_SIZE_CLASSES = { sm: \"text-xs\", md: \"text-sm\", lg: \"text-base\" } as const\n\nexport const CONTROL_HEIGHT: Scale = { sm: \"h-control-sm\", md: \"h-control-md\", lg: \"h-control-lg\" }\nexport const CONTROL_MIN_HEIGHT: Scale = { sm: \"min-h-control-sm\", md: \"min-h-control-md\", lg: \"min-h-control-lg\" }\nexport const CONTROL_WIDTH: Scale = { sm: \"w-control-sm\", md: \"w-control-md\", lg: \"w-control-lg\" }\nexport const CONTROL_SQUARE: Scale = { sm: \"size-control-sm\", md: \"size-control-md\", lg: \"size-control-lg\" }\n\nconst padding = { sm: \"px-2.5\", md: \"px-3\", lg: \"px-4\" }\nconst inset = { sm: \"py-0.5\", md: \"py-1\", lg: \"py-2\" }\n\n/** Compose shared density maps without constructing utility names at runtime. */\nfunction combine(...scales: Scale[]): Scale {\n  const at = (size: NormalizedSize) => scales.map((scale) => scale[size]).join(\" \")\n  return { sm: at(\"sm\"), md: at(\"md\"), lg: at(\"lg\") }\n}\n\nexport const CONTROL_HEIGHT_CLASSES = combine(CONTROL_HEIGHT, padding, TEXT_SIZE_CLASSES)\nexport const CONTROL_MIN_HEIGHT_CLASSES = combine(CONTROL_MIN_HEIGHT, padding, inset, TEXT_SIZE_CLASSES)\nexport const SURFACE_SIZE_CLASSES = combine(padding, {\n  sm: \"py-2 gap-1.5\", md: \"py-2.5 gap-2\", lg: \"py-3 gap-2.5\"\n})\nexport const BADGE_SIZE_CLASSES: Scale = {\n  sm: \"px-1.5 py-0.5 text-2xs\",\n  md: \"px-2 py-0.5 text-xs\",\n  lg: \"px-2.5 py-1 text-sm\"\n}\nexport const TAG_SIZE_CLASSES: Scale = {\n  sm: \"min-h-tag-sm px-2 text-2xs\",\n  md: \"min-h-tag-md px-2.5 text-sm\",\n  lg: \"min-h-tag-lg px-3 text-base\"\n}\n\nexport const AVATAR_SIZE_CLASSES: Scale = { sm: \"size-7\", md: \"size-9\", lg: \"size-12\" }\nexport const CHECK_CONTROL_SIZE_CLASSES: Scale = { sm: \"size-4\", md: \"size-4.5\", lg: \"size-5\" }\nexport const COMPONENT_ICON_SIZE = { sm: \"sm\", md: \"default\", lg: \"lg\" } as const\n",
+      "path": "lib/size.ts",
+      "type": "registry:lib"
+    }
+  ],
+  "name": "utils",
+  "registryDependencies": [
+    "styles"
+  ],
+  "skylineSafe": true,
+  "title": "cn utility",
+  "type": "registry:lib",
+  "webviewSafe": true
+}

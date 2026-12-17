@@ -1,0 +1,22 @@
+{
+  "$schema": "https://tikxel.github.io/ui/r/schema.json",
+  "category": "navigation",
+  "description": "Navigation Menu component adapted for Taro React WeChat mini programs.",
+  "docsUrl": "https://tikxel.github.io/ui/components/?name=navigation-menu",
+  "files": [
+    {
+      "content": "import { cn } from \"../../lib/cn\"\nimport { createStrictContext } from \"../../lib/create-strict-context\"\nimport { useControllableState } from \"../../lib/use-controllable-state\"\nimport { Box, Pressable, type BoxProps, type PressableProps } from \"./primitives\"\n\nexport type NavigationMenuState = \"open\" | \"closed\"\n\nexport function getNavigationMenuState(value: string, activeValue: string): NavigationMenuState {\n  return value === activeValue ? \"open\" : \"closed\"\n}\n\ntype NavigationMenuContextValue = {\n  value: string\n  setValue: (value: string) => void\n}\n\ntype NavigationMenuItemContextValue = {\n  value: string\n}\n\nconst [NavigationMenuProvider, useNavigationMenuContext] =\n  createStrictContext<NavigationMenuContextValue>(\"NavigationMenu\")\nconst [NavigationMenuItemProvider, useNavigationMenuItemContext] =\n  createStrictContext<NavigationMenuItemContextValue>(\"NavigationMenuItem\")\n\nexport type NavigationMenuRootProps = BoxProps & {\n  defaultValue?: string\n  onValueChange?: (value: string) => void\n  value?: string\n}\n\nfunction NavigationMenuRoot({\n  className,\n  defaultValue = \"\",\n  onValueChange,\n  value,\n  ...props\n}: NavigationMenuRootProps) {\n  const [currentValue, setValue] = useControllableState({\n    value,\n    defaultValue,\n    onChange: onValueChange\n  })\n\n  return (\n    <NavigationMenuProvider value={{ value: currentValue, setValue }}>\n      <Box\n        className={cn(\"flex flex-col gap-2\", className)}\n        data-value={currentValue}\n        {...props}\n      />\n    </NavigationMenuProvider>\n  )\n}\n\nfunction NavigationMenuList({ className, ...props }: BoxProps) {\n  return <Box className={cn(\"flex flex-col gap-2\", className)} {...props} />\n}\n\nexport type NavigationMenuItemProps = BoxProps & {\n  value: string\n}\n\nfunction NavigationMenuItem({ className, value, ...props }: NavigationMenuItemProps) {\n  const context = useNavigationMenuContext()\n  const state = getNavigationMenuState(value, context.value)\n\n  return (\n    <NavigationMenuItemProvider value={{ value }}>\n      <Box className={cn(\"relative\", className)} data-state={state} data-value={value} {...props} />\n    </NavigationMenuItemProvider>\n  )\n}\n\nexport type NavigationMenuTriggerProps = PressableProps\n\nfunction NavigationMenuTrigger({ className, disabled, onClick, ...props }: NavigationMenuTriggerProps) {\n  const context = useNavigationMenuContext()\n  const item = useNavigationMenuItemContext()\n  const state = getNavigationMenuState(item.value, context.value)\n\n  return (\n    <Pressable\n      className={cn(\n        \"flex min-h-control-md flex-row items-center rounded-md px-3\",\n        state === \"open\" ? \"bg-background text-foreground\" : \"text-muted-foreground\",\n        className\n      )}\n      data-disabled={disabled ? \"true\" : undefined}\n      data-state={state}\n      disabled={disabled}\n      onClick={(event) => {\n        onClick?.(event)\n        if (disabled) return\n        context.setValue(state === \"open\" ? \"\" : item.value)\n      }}\n      {...props}\n    />\n  )\n}\n\nexport type NavigationMenuContentProps = BoxProps\n\nfunction NavigationMenuContent({ className, ...props }: NavigationMenuContentProps) {\n  const context = useNavigationMenuContext()\n  const item = useNavigationMenuItemContext()\n  const state = getNavigationMenuState(item.value, context.value)\n  if (state !== \"open\") return null\n\n  return (\n    <Box\n      className={cn(\n        \"rounded-md border border-border bg-background p-3 text-foreground\",\n        className\n      )}\n      data-state={state}\n      {...props}\n    />\n  )\n}\n\nexport const NavigationMenu = {\n  Root: NavigationMenuRoot,\n  List: NavigationMenuList,\n  Item: NavigationMenuItem,\n  Trigger: NavigationMenuTrigger,\n  Content: NavigationMenuContent\n}\n",
+      "path": "components/ui/navigation-menu.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "name": "navigation-menu",
+  "registryDependencies": [
+    "primitives",
+    "state"
+  ],
+  "skylineSafe": true,
+  "title": "Navigation Menu",
+  "type": "registry:ui",
+  "webviewSafe": true
+}

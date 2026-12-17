@@ -1,0 +1,22 @@
+{
+  "$schema": "https://tikxel.github.io/ui/r/schema.json",
+  "category": "navigation",
+  "description": "NavBar component adapted for Taro React WeChat mini programs.",
+  "docsUrl": "https://tikxel.github.io/ui/components/?name=nav-bar",
+  "files": [
+    {
+      "content": "import type * as React from \"react\"\n\nimport { cn } from \"../../lib/cn\"\nimport { Box, Text, type BoxProps, type TextProps } from \"./primitives\"\n\nexport type NavBarProps = BoxProps & {\n  capsuleInset?: number\n  contentHeight?: number\n  fixed?: boolean\n  left?: React.ReactNode\n  right?: React.ReactNode\n  safeAreaTop?: number\n  title?: string\n}\n\nexport function NavBar({\n  capsuleInset,\n  children,\n  className,\n  contentHeight,\n  fixed = false,\n  left,\n  right,\n  safeAreaTop,\n  style,\n  title,\n  ...props\n}: NavBarProps) {\n  const outerStyle = {\n    ...(safeAreaTop !== undefined ? { paddingTop: `${safeAreaTop}px` } : {}),\n    ...(typeof style === \"object\" && style !== null ? style : {})\n  }\n\n  const innerStyle = {\n    ...(contentHeight !== undefined ? { height: `${contentHeight}px` } : {}),\n    ...(capsuleInset !== undefined && capsuleInset > 0 ? { paddingRight: `${capsuleInset}px` } : {})\n  }\n\n  const bar = (\n    <Box\n      className={cn(\n        \"border-b border-border bg-card text-card-foreground\",\n        fixed && \"fixed left-0 right-0 top-0 z-40\",\n        className\n      )}\n      style={Object.keys(outerStyle).length > 0 ? outerStyle : undefined}\n      {...props}\n    >\n      <Box\n        className={cn(\"relative flex flex-row items-center justify-between px-3\", contentHeight === undefined && \"min-h-control-lg\")}\n        style={Object.keys(innerStyle).length > 0 ? innerStyle : undefined}\n      >\n        {children ?? (\n          <>\n            <Box className=\"z-10 flex min-w-control-md flex-row items-center\">{left}</Box>\n            <Box className=\"pointer-events-none absolute inset-0 flex flex-row items-center justify-center px-3\"\n              style={left || right || capsuleInset ? {\n                paddingLeft: (capsuleInset ?? 104) + \"px\",\n                paddingRight: (capsuleInset ?? 104) + \"px\"\n              } : undefined}>\n              <NavBarTitle className=\"w-full truncate text-center\">\n                {title}\n              </NavBarTitle>\n            </Box>\n            <Box className=\"z-10 flex min-w-control-md flex-row items-center justify-end\">{right}</Box>\n          </>\n        )}\n      </Box>\n    </Box>\n  )\n\n  if (!fixed) {\n    return bar\n  }\n\n  const spacerHeight = (safeAreaTop ?? 0) + (contentHeight ?? 44)\n\n  return (\n    <>\n      {bar}\n      <Box\n        aria-hidden=\"true\"\n        className=\"invisible w-full\"\n        data-role=\"navbar-spacer\"\n        style={{ height: `${spacerHeight}px` }}\n      />\n    </>\n  )\n}\n\nexport type NavBarTitleProps = TextProps\n\nexport function NavBarTitle({ className, ...props }: NavBarTitleProps) {\n  return <Text className={cn(\"text-lg font-semibold text-foreground\", className)} {...props} />\n}\n",
+      "path": "components/ui/nav-bar.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "name": "nav-bar",
+  "registryDependencies": [
+    "primitives",
+    "state"
+  ],
+  "skylineSafe": true,
+  "title": "NavBar",
+  "type": "registry:ui",
+  "webviewSafe": true
+}

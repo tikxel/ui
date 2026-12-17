@@ -1,0 +1,86 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://tikxel.github.io/ui/r/schema.json",
+  "title": "Tikxel Project Configuration",
+  "description": "Configuration schema for tikxel.json in Taro React / VPT WeChat mini-program projects.",
+  "type": "object",
+  "required": [
+    "style",
+    "tsx",
+    "tailwind",
+    "aliases"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "format": "uri"
+    },
+    "schema": {
+      "type": "string",
+      "format": "uri"
+    },
+    "style": {
+      "type": "string",
+      "enum": [
+        "default"
+      ],
+      "default": "default"
+    },
+    "target": {
+      "type": "string",
+      "enum": [
+        "taro",
+        "vpt"
+      ],
+      "default": "taro",
+      "description": "Host adapter mode: standard Taro (@tarojs/*) or vite-plugin-taro virtual modules."
+    },
+    "layout": {
+      "type": "string",
+      "enum": [
+        "flat",
+        "nested"
+      ],
+      "default": "flat",
+      "description": "Component installation layout inside aliases.components."
+    },
+    "tsx": {
+      "type": "boolean",
+      "default": true
+    },
+    "tailwind": {
+      "type": "object",
+      "required": [
+        "css"
+      ],
+      "properties": {
+        "css": {
+          "type": "string",
+          "default": "src/styles/tikxel.css"
+        }
+      }
+    },
+    "aliases": {
+      "type": "object",
+      "required": [
+        "components",
+        "lib",
+        "styles"
+      ],
+      "properties": {
+        "components": {
+          "type": "string",
+          "default": "src/components/ui"
+        },
+        "lib": {
+          "type": "string",
+          "default": "src/lib"
+        },
+        "styles": {
+          "type": "string",
+          "default": "src/styles"
+        }
+      }
+    }
+  }
+}

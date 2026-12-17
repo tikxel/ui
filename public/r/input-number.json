@@ -1,0 +1,23 @@
+{
+  "$schema": "https://tikxel.github.io/ui/r/schema.json",
+  "category": "forms",
+  "description": "Input Number component adapted for Taro React WeChat mini programs.",
+  "docsUrl": "https://tikxel.github.io/ui/components/?name=input-number",
+  "files": [
+    {
+      "content": "import { cn } from \"../../lib/cn\"\nimport { CONTROL_HEIGHT, CONTROL_WIDTH, TEXT_SIZE_CLASSES, normalizeSize, type TikxelSize } from \"../../lib/size\"\nimport { useControllableState } from \"../../lib/use-controllable-state\"\nimport { Box, InputBase, Pressable, type BoxProps, type InputBaseProps } from \"./primitives\"\nimport { Icon } from \"./icon\"\n\nexport type ClampInputNumberOptions = {\n  max?: number\n  min?: number\n  precision?: number\n}\n\nexport function clampInputNumber(\n  value: number,\n  { min, max, precision }: ClampInputNumberOptions = {}\n) {\n  let next = value\n  if (min !== undefined && next < min) next = min\n  if (max !== undefined && next > max) next = max\n  if (precision !== undefined && precision >= 0) {\n    const factor = 10 ** precision\n    next = Math.round(next * factor) / factor\n  }\n  return next\n}\n\nexport type InputNumberProps = BoxProps & {\n  defaultValue?: number\n  disabled?: boolean\n  max?: number\n  min?: number\n  onValueChange?: (value: number) => void\n  precision?: number\n  size?: TikxelSize\n  step?: number\n  value?: number\n}\n\nexport function InputNumber({\n  className,\n  defaultValue = 0,\n  disabled = false,\n  max,\n  min,\n  onValueChange,\n  precision,\n  size = \"default\",\n  step = 1,\n  value,\n  ...props\n}: InputNumberProps) {\n  const [rawValue, setRawValue] = useControllableState({\n    value,\n    defaultValue,\n    onChange: onValueChange\n  })\n  const normalizedSize = normalizeSize(size)\n  const currentValue = clampInputNumber(rawValue, { min, max, precision })\n  const atMin = disabled || (min !== undefined && currentValue <= min)\n  const atMax = disabled || (max !== undefined && currentValue >= max)\n  const changeBy = (delta: number) => {\n    if (disabled) return\n    setRawValue(clampInputNumber(currentValue + delta, { min, max, precision }))\n  }\n  const handleInput: NonNullable<InputBaseProps[\"onInput\"]> = (event) => {\n    if (disabled) return\n    const nextValue = Number(event.detail.value)\n    if (!Number.isNaN(nextValue)) {\n      setRawValue(clampInputNumber(nextValue, { min, max, precision }))\n    }\n  }\n\n  return (\n    <Box\n      className={cn(\n        \"inline-flex flex-row items-center self-start overflow-hidden rounded-md border border-input bg-card\",\n        CONTROL_HEIGHT[normalizedSize],\n        disabled && \"opacity-60\",\n        className\n      )}\n      data-disabled={disabled ? \"true\" : undefined}\n      data-size={normalizedSize}\n      data-value={currentValue}\n      {...props}\n    >\n      <Pressable\n        className={cn(\n          \"flex flex-row h-full items-center justify-center bg-secondary\",\n          CONTROL_WIDTH[normalizedSize],\n          atMin && \"opacity-40\"\n        )}\n        disabled={atMin}\n        onClick={() => changeBy(-step)}\n      >\n        <Icon name=\"minus\" size=\"xs\" />\n      </Pressable>\n      <InputBase\n        className={cn(\"h-full w-12 text-center font-medium text-foreground\", TEXT_SIZE_CLASSES[normalizedSize])}\n        disabled={disabled}\n        onInput={handleInput}\n        type=\"number\"\n        value={String(currentValue)}\n      />\n      <Pressable\n        className={cn(\n          \"flex flex-row h-full items-center justify-center bg-secondary\",\n          CONTROL_WIDTH[normalizedSize],\n          atMax && \"opacity-40\"\n        )}\n        disabled={atMax}\n        onClick={() => changeBy(step)}\n      >\n        <Icon name=\"plus\" size=\"xs\" />\n      </Pressable>\n    </Box>\n  )\n}\n",
+      "path": "components/ui/input-number.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "name": "input-number",
+  "registryDependencies": [
+    "icon",
+    "primitives",
+    "state"
+  ],
+  "skylineSafe": true,
+  "title": "Input Number",
+  "type": "registry:ui",
+  "webviewSafe": true
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://tikxel.github.io/ui/r/schema.json",
+  "category": "layout",
+  "description": "Flex component adapted for Taro React WeChat mini programs.",
+  "docsUrl": "https://tikxel.github.io/ui/components/?name=flex",
+  "files": [
+    {
+      "content": "import { cn } from \"../../lib/cn\"\nimport { Box, type BoxProps } from \"./primitives\"\n\nexport type FlexProps = BoxProps & {\n  align?: \"start\" | \"center\" | \"end\" | \"stretch\"\n  direction?: \"row\" | \"column\"\n  justify?: \"start\" | \"center\" | \"end\" | \"between\" | \"around\"\n  wrap?: boolean\n}\n\nconst alignClasses = {\n  start: \"items-start\",\n  center: \"items-center\",\n  end: \"items-end\",\n  stretch: \"items-stretch\"\n}\n\nconst justifyClasses = {\n  start: \"justify-start\",\n  center: \"justify-center\",\n  end: \"justify-end\",\n  between: \"justify-between\",\n  around: \"justify-around\"\n}\n\nexport function Flex({\n  align = \"stretch\",\n  className,\n  direction = \"row\",\n  justify = \"start\",\n  wrap,\n  ...props\n}: FlexProps) {\n  return (\n    <Box\n      className={cn(\n        \"flex gap-2\",\n        direction === \"row\" ? \"flex-row\" : \"flex-col\",\n        alignClasses[align],\n        justifyClasses[justify],\n        wrap && \"flex-wrap\",\n        className\n      )}\n      data-direction={direction}\n      data-state=\"default\"\n      {...props}\n    />\n  )\n}\n\nexport type FlexItemProps = BoxProps & {\n  grow?: boolean\n}\n\nexport function FlexItem({ className, grow, ...props }: FlexItemProps) {\n  return <Box className={cn(\"min-w-0\", grow && \"flex-1\", className)} {...props} />\n}\n",
+      "path": "components/ui/flex.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "name": "flex",
+  "registryDependencies": [
+    "primitives",
+    "state"
+  ],
+  "skylineSafe": true,
+  "title": "Flex",
+  "type": "registry:ui",
+  "webviewSafe": true
+}

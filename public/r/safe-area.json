@@ -1,0 +1,22 @@
+{
+  "$schema": "https://tikxel.github.io/ui/r/schema.json",
+  "category": "layout",
+  "description": "Safe Area component adapted for Taro React WeChat mini programs.",
+  "docsUrl": "https://tikxel.github.io/ui/components/?name=safe-area",
+  "files": [
+    {
+      "content": "import { cn } from \"../../lib/cn\"\nimport { Box, type BoxProps } from \"./primitives\"\n\nexport type SafeAreaEdge = \"top\" | \"bottom\" | \"both\"\n\nexport function getSafeAreaClass(edge: SafeAreaEdge) {\n  if (edge === \"top\") return \"pt-[env(safe-area-inset-top)]\"\n  if (edge === \"bottom\") return \"pb-[env(safe-area-inset-bottom)]\"\n  return \"pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]\"\n}\n\nexport type SafeAreaProps = BoxProps & {\n  edge?: SafeAreaEdge\n}\n\nexport function SafeArea({ className, edge = \"bottom\", ...props }: SafeAreaProps) {\n  return <Box className={cn(getSafeAreaClass(edge), className)} data-edge={edge} {...props} />\n}\n",
+      "path": "components/ui/safe-area.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "name": "safe-area",
+  "registryDependencies": [
+    "primitives",
+    "state"
+  ],
+  "skylineSafe": true,
+  "title": "Safe Area",
+  "type": "registry:ui",
+  "webviewSafe": true
+}

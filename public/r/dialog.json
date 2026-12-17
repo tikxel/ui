@@ -1,0 +1,24 @@
+{
+  "$schema": "https://tikxel.github.io/ui/r/schema.json",
+  "category": "overlays",
+  "description": "Dialog component adapted for Taro React WeChat mini programs.",
+  "docsUrl": "https://tikxel.github.io/ui/components/?name=dialog",
+  "files": [
+    {
+      "content": "import { cn } from \"../../lib/cn\"\nimport { createStrictContext } from \"../../lib/create-strict-context\"\nimport { useControllableState } from \"../../lib/use-controllable-state\"\nimport { Box, Pressable, Text, type BoxProps, type PressableProps, type TextProps } from \"./primitives\"\nimport { Layer } from \"./primitives/layer\"\nimport { Button } from \"./button\"\n\nexport type DialogState = \"open\" | \"closed\"\n\nexport function getDialogState(open: boolean): DialogState {\n  return open ? \"open\" : \"closed\"\n}\n\ntype DialogContextValue = {\n  open: boolean\n  setOpen: (open: boolean) => void\n}\n\nconst [DialogProvider, useDialogContext] = createStrictContext<DialogContextValue>(\"Dialog\")\n\nexport type DialogRootProps = BoxProps & {\n  open?: boolean\n  defaultOpen?: boolean\n  onOpenChange?: (open: boolean) => void\n}\n\nfunction DialogRoot({\n  open,\n  defaultOpen = false,\n  onOpenChange,\n  className,\n  ...props\n}: DialogRootProps) {\n  const [currentOpen, setOpen] = useControllableState({\n    value: open,\n    defaultValue: defaultOpen,\n    onChange: onOpenChange\n  })\n\n  return (\n    <DialogProvider value={{ open: currentOpen, setOpen }}>\n      <Box className={className} data-state={getDialogState(currentOpen)} {...props} />\n    </DialogProvider>\n  )\n}\n\nexport type DialogContentProps = BoxProps\n\nfunction DialogContent({ className, children, ...props }: DialogContentProps) {\n  const context = useDialogContext()\n  if (!context.open) return null\n\n  return (\n    <Layer.Root side=\"center\">\n      <Layer.Backdrop onClick={() => context.setOpen(false)} />\n      <Layer.Content className={cn(\"p-4\", className)} side=\"center\" {...props}>\n        <DialogProvider value={context}>{children}</DialogProvider>\n      </Layer.Content>\n    </Layer.Root>\n  )\n}\n\nexport type DialogTitleProps = TextProps\n\nfunction DialogTitle({ className, ...props }: DialogTitleProps) {\n  return <Text className={cn(\"block text-base font-semibold text-foreground\", className)} {...props} />\n}\n\nexport type DialogDescriptionProps = TextProps\n\nfunction DialogDescription({ className, ...props }: DialogDescriptionProps) {\n  return <Text className={cn(\"mt-1 block text-sm text-muted-foreground\", className)} {...props} />\n}\n\nexport type DialogCloseProps = PressableProps\n\nfunction DialogClose({ className, onClick, ...props }: DialogCloseProps) {\n  const context = useDialogContext()\n  return (\n    <Pressable\n      className={cn(\"flex min-h-control-md flex-row items-center justify-center\", className)}\n      onClick={(event) => {\n        onClick?.(event)\n        context.setOpen(false)\n      }}\n      {...props}\n    />\n  )\n}\n\nexport type DialogProps = Omit<DialogRootProps, \"children\"> & {\n  children?: React.ReactNode\n  description?: React.ReactNode\n  title: React.ReactNode\n}\n\nfunction DialogCompatCloseButton() {\n  const context = useDialogContext()\n  return (\n    <Button size=\"sm\" variant=\"secondary\" onClick={() => context.setOpen(false)}>\n      Close\n    </Button>\n  )\n}\n\nfunction DialogCompat({\n  children,\n  description,\n  title,\n  open,\n  defaultOpen,\n  onOpenChange,\n  ...props\n}: DialogProps) {\n  return (\n    <DialogRoot\n      defaultOpen={defaultOpen}\n      onOpenChange={onOpenChange}\n      open={open}\n      {...props}\n    >\n      <DialogContent className=\"p-5\">\n        <DialogTitle>{title}</DialogTitle>\n        {description ? <DialogDescription>{description}</DialogDescription> : null}\n        <Box className=\"mt-4 flex flex-col\">{children}</Box>\n        <Box className=\"mt-5 flex flex-row justify-end\">\n          <DialogCompatCloseButton />\n        </Box>\n      </DialogContent>\n    </DialogRoot>\n  )\n}\n\nexport const Dialog = Object.assign(DialogCompat, {\n  Root: DialogRoot,\n  Content: DialogContent,\n  Title: DialogTitle,\n  Description: DialogDescription,\n  Close: DialogClose\n})\n",
+      "path": "components/ui/dialog.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "name": "dialog",
+  "registryDependencies": [
+    "button",
+    "layer",
+    "state",
+    "primitives"
+  ],
+  "skylineSafe": true,
+  "title": "Dialog",
+  "type": "registry:ui",
+  "webviewSafe": true
+}

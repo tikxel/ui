@@ -1,0 +1,22 @@
+{
+  "$schema": "https://tikxel.github.io/ui/r/schema.json",
+  "category": "navigation",
+  "description": "Command component adapted for Taro React WeChat mini programs.",
+  "docsUrl": "https://tikxel.github.io/ui/components/?name=command",
+  "files": [
+    {
+      "content": "import { cn } from \"../../lib/cn\"\nimport { Box, Pressable, Text, type BoxProps, type PressableProps } from \"./primitives\"\nimport { InputBase, type InputBaseProps } from \"./primitives/input-base\"\nimport { Icon } from \"./icon\"\n\nexport type CommandItemState = \"selected\" | \"default\"\n\nexport function getCommandItemState(selected?: boolean): CommandItemState {\n  return selected ? \"selected\" : \"default\"\n}\n\nexport type CommandRootProps = BoxProps\n\nfunction CommandRoot({ className, ...props }: CommandRootProps) {\n  return (\n    <Box\n      className={cn(\"overflow-hidden rounded-md border border-border bg-background text-foreground\", className)}\n      {...props}\n    />\n  )\n}\n\nexport type CommandInputProps = InputBaseProps\n\nfunction CommandInput({ className, ...props }: CommandInputProps) {\n  return (\n    <Box className=\"flex flex-row items-center gap-2 border-b border-border bg-background px-3\">\n      <Icon name=\"search\" size=\"xs\" tone=\"muted\" />\n      <InputBase\n        className={cn(\"h-control-md min-w-0 flex-1 bg-transparent text-left text-base text-foreground\", className)}\n        {...props}\n      />\n    </Box>\n  )\n}\n\nexport type CommandListProps = BoxProps\n\nfunction CommandList({ className, ...props }: CommandListProps) {\n  return <Box className={cn(\"flex flex-col\", className)} {...props} />\n}\n\nexport type CommandItemProps = PressableProps & {\n  onSelect?: (value: string) => void\n  selected?: boolean\n  value: string\n}\n\nfunction CommandItem({\n  children,\n  className,\n  disabled,\n  onClick,\n  onSelect,\n  selected,\n  value,\n  ...props\n}: CommandItemProps) {\n  const state = getCommandItemState(selected)\n\n  return (\n    <Pressable\n      className={cn(\n        \"flex min-h-control-md flex-row items-center px-3 text-foreground\",\n        state === \"selected\" && \"bg-muted\",\n        disabled && \"text-muted-foreground\",\n        className\n      )}\n      data-disabled={disabled ? \"true\" : undefined}\n      data-state={state}\n      data-value={value}\n      disabled={disabled}\n      onClick={(event) => {\n        onClick?.(event)\n        if (disabled) return\n        onSelect?.(value)\n      }}\n      {...props}\n    >\n      {typeof children === \"string\" ? (\n        <Text className={cn(\"text-sm\", disabled ? \"text-muted-foreground\" : \"text-foreground\")}>\n          {children}\n        </Text>\n      ) : (\n        children\n      )}\n    </Pressable>\n  )\n}\n\nexport type CommandEmptyProps = BoxProps\n\nfunction CommandEmpty({ children, className, ...props }: CommandEmptyProps) {\n  return (\n    <Box className={cn(\"px-3 py-3 text-sm text-muted-foreground\", className)} {...props}>\n      {typeof children === \"string\" ? <Text className=\"text-sm text-muted-foreground\">{children}</Text> : children}\n    </Box>\n  )\n}\n\nexport const Command = {\n  Root: CommandRoot,\n  Input: CommandInput,\n  List: CommandList,\n  Item: CommandItem,\n  Empty: CommandEmpty\n}\n",
+      "path": "components/ui/command.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "name": "command",
+  "registryDependencies": [
+    "icon",
+    "primitives"
+  ],
+  "skylineSafe": true,
+  "title": "Command",
+  "type": "registry:ui",
+  "webviewSafe": true
+}

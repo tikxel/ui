@@ -1,0 +1,22 @@
+{
+  "$schema": "https://tikxel.github.io/ui/r/schema.json",
+  "category": "data-display",
+  "description": "Carousel component adapted for Taro React WeChat mini programs.",
+  "docsUrl": "https://tikxel.github.io/ui/components/?name=carousel",
+  "files": [
+    {
+      "content": "import * as React from \"react\"\nimport { Swiper, SwiperItem } from \"./primitives/taro\"\n\nimport { cn } from \"../../lib/cn\"\n\nexport type CarouselProps = React.ComponentProps<typeof Swiper>\n\nfunction CarouselRoot({\n  className,\n  indicatorDots = true,\n  circular = true,\n  disableTouch = false,\n  ...props\n}: CarouselProps) {\n  return (\n    <Swiper\n      className={cn(\"h-38 overflow-hidden rounded-md bg-muted\", className)}\n      circular={circular}\n      data-state=\"ready\"\n      disableTouch={disableTouch}\n      indicatorDots={indicatorDots}\n      {...props}\n    />\n  )\n}\n\nexport type CarouselItemProps = React.ComponentProps<typeof SwiperItem>\n\nfunction CarouselItem({ className, ...props }: CarouselItemProps) {\n  return <SwiperItem className={cn(\"h-full\", className)} data-state=\"default\" {...props} />\n}\n\nexport const Carousel = {\n  Root: CarouselRoot,\n  Item: CarouselItem\n}\n",
+      "path": "components/ui/carousel.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "name": "carousel",
+  "registryDependencies": [
+    "primitives",
+    "state"
+  ],
+  "skylineSafe": true,
+  "title": "Carousel",
+  "type": "registry:ui",
+  "webviewSafe": true
+}

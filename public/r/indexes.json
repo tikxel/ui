@@ -1,0 +1,22 @@
+{
+  "$schema": "https://tikxel.github.io/ui/r/schema.json",
+  "category": "navigation",
+  "description": "Indexes component adapted for Taro React WeChat mini programs.",
+  "docsUrl": "https://tikxel.github.io/ui/components/?name=indexes",
+  "files": [
+    {
+      "content": "import { cn } from \"../../lib/cn\"\nimport { Box, Pressable, Text, type BoxProps } from \"./primitives\"\n\nexport type IndexesItem = {\n  label: string\n  value: string\n}\n\nexport type IndexesSection = {\n  key: string\n  items: IndexesItem[]\n  title: string\n}\n\nexport type IndexesProps = BoxProps & {\n  onSelect?: (value: string) => void\n  sections?: IndexesSection[]\n}\n\nexport function Indexes({ className, onSelect, sections = [], ...props }: IndexesProps) {\n  return (\n    <Box\n      className={cn(\"relative overflow-hidden rounded-md border border-border bg-card text-card-foreground\", className)}\n      data-count={sections.length}\n      data-state=\"default\"\n      {...props}\n    >\n      <Box className=\"pr-7\">\n        {sections.map((section) => (\n          <Box key={section.key} data-index-key={section.key}>\n            <Text className=\"block bg-muted px-3 py-1 text-xs font-medium text-muted-foreground\">\n              {section.title}\n            </Text>\n            {section.items.map((item) => (\n              <Pressable\n                key={item.value}\n                className=\"flex flex-row min-h-control-md items-center border-b border-border px-3 last:border-b-0\"\n                data-state=\"item\"\n                onClick={() => onSelect?.(item.value)}\n              >\n                <Text className=\"text-sm text-foreground\">{item.label}</Text>\n              </Pressable>\n            ))}\n          </Box>\n        ))}\n      </Box>\n      <Box className=\"absolute right-0 top-0 flex h-full w-7 flex-col items-center justify-center gap-1\">\n        {sections.map((section) => (\n          <Text key={section.key} className=\"text-xs text-primary\">\n            {section.key}\n          </Text>\n        ))}\n      </Box>\n    </Box>\n  )\n}\n",
+      "path": "components/ui/indexes.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "name": "indexes",
+  "registryDependencies": [
+    "primitives",
+    "state"
+  ],
+  "skylineSafe": true,
+  "title": "Indexes",
+  "type": "registry:ui",
+  "webviewSafe": true
+}

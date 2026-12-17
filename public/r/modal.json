@@ -1,0 +1,23 @@
+{
+  "$schema": "https://tikxel.github.io/ui/r/schema.json",
+  "category": "overlays",
+  "description": "Modal component adapted for Taro React WeChat mini programs.",
+  "docsUrl": "https://tikxel.github.io/ui/components/?name=modal",
+  "files": [
+    {
+      "content": "import { cn } from \"../../lib/cn\"\nimport { createStrictContext } from \"../../lib/create-strict-context\"\nimport { useControllableState } from \"../../lib/use-controllable-state\"\nimport { Box, Pressable, Text, type BoxProps, type PressableProps, type TextProps } from \"./primitives\"\nimport { Layer } from \"./primitives/layer\"\n\ntype ModalContextValue = {\n  open: boolean\n  setOpen: (open: boolean) => void\n}\n\nconst [ModalProvider, useModalContext] = createStrictContext<ModalContextValue>(\"Modal\")\n\nexport type ModalRootProps = BoxProps & {\n  defaultOpen?: boolean\n  onOpenChange?: (open: boolean) => void\n  open?: boolean\n}\n\nfunction ModalRoot({\n  className,\n  defaultOpen = false,\n  onOpenChange,\n  open,\n  ...props\n}: ModalRootProps) {\n  const [currentOpen, setOpen] = useControllableState({\n    value: open,\n    defaultValue: defaultOpen,\n    onChange: onOpenChange\n  })\n\n  return (\n    <ModalProvider value={{ open: currentOpen, setOpen }}>\n      <Box className={className} data-state={currentOpen ? \"open\" : \"closed\"} {...props} />\n    </ModalProvider>\n  )\n}\n\nexport type ModalContentProps = BoxProps\n\nfunction ModalContent({ className, children, ...props }: ModalContentProps) {\n  const context = useModalContext()\n  if (!context.open) return null\n\n  return (\n    <Layer.Root side=\"center\">\n      <Layer.Backdrop onClick={() => context.setOpen(false)} />\n      <Layer.Content className={cn(\"p-4\", className)} side=\"center\" {...props}>\n        <ModalProvider value={context}>{children}</ModalProvider>\n      </Layer.Content>\n    </Layer.Root>\n  )\n}\n\nexport type ModalTitleProps = TextProps\n\nfunction ModalTitle({ className, ...props }: ModalTitleProps) {\n  return <Text className={cn(\"block text-base font-semibold text-foreground\", className)} {...props} />\n}\n\nexport type ModalDescriptionProps = TextProps\n\nfunction ModalDescription({ className, ...props }: ModalDescriptionProps) {\n  return <Text className={cn(\"mt-1 block text-sm text-muted-foreground\", className)} {...props} />\n}\n\nexport type ModalActionProps = PressableProps\n\nfunction ModalAction({ className, ...props }: ModalActionProps) {\n  return (\n    <Pressable\n      className={cn(\"flex flex-row min-h-control-md flex-1 items-center justify-center rounded-full bg-primary px-3 text-base text-primary-foreground\", className)}\n      {...props}\n    />\n  )\n}\n\nfunction ModalClose({ className, onClick, ...props }: ModalActionProps) {\n  const context = useModalContext()\n  return (\n    <Pressable\n      className={cn(\"flex flex-row min-h-control-md flex-1 items-center justify-center rounded-full bg-secondary px-3 text-base text-secondary-foreground\", className)}\n      onClick={(event) => {\n        onClick?.(event)\n        context.setOpen(false)\n      }}\n      {...props}\n    />\n  )\n}\n\nexport const Modal = {\n  Root: ModalRoot,\n  Content: ModalContent,\n  Title: ModalTitle,\n  Description: ModalDescription,\n  Action: ModalAction,\n  Close: ModalClose\n}\n",
+      "path": "components/ui/modal.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "name": "modal",
+  "registryDependencies": [
+    "layer",
+    "state",
+    "primitives"
+  ],
+  "skylineSafe": true,
+  "title": "Modal",
+  "type": "registry:ui",
+  "webviewSafe": true
+}

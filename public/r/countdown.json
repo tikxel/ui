@@ -1,0 +1,22 @@
+{
+  "$schema": "https://tikxel.github.io/ui/r/schema.json",
+  "category": "data-display",
+  "description": "Countdown component adapted for Taro React WeChat mini programs.",
+  "docsUrl": "https://tikxel.github.io/ui/components/?name=countdown",
+  "files": [
+    {
+      "content": "import * as React from \"react\"\n\nimport { cn } from \"../../lib/cn\"\nimport { Text, type TextProps } from \"./primitives\"\n\nexport type CountdownProps = Omit<TextProps, \"children\"> & {\n  autoStart?: boolean\n  children?: React.ReactNode | ((remaining: number) => React.ReactNode)\n  interval?: number\n  onFinish?: () => void\n  onTick?: (remaining: number) => void\n  seconds?: number\n}\n\nfunction padTimePart(value: number) {\n  return String(value).padStart(2, \"0\")\n}\n\nexport function formatCountdown(seconds: number) {\n  const total = Math.max(0, Math.floor(seconds))\n  const hours = Math.floor(total / 3600)\n  const minutes = Math.floor((total % 3600) / 60)\n  const remainingSeconds = total % 60\n  return `${padTimePart(hours)}:${padTimePart(minutes)}:${padTimePart(remainingSeconds)}`\n}\n\nexport function Countdown({\n  autoStart = true,\n  className,\n  children,\n  interval = 1000,\n  onFinish,\n  onTick,\n  seconds = 0,\n  ...props\n}: CountdownProps) {\n  const [remaining, setRemaining] = React.useState(() => Math.max(0, Math.floor(seconds)))\n  const onTickRef = React.useRef(onTick)\n  const onFinishRef = React.useRef(onFinish)\n  onTickRef.current = onTick\n  onFinishRef.current = onFinish\n\n  React.useEffect(() => {\n    setRemaining(Math.max(0, Math.floor(seconds)))\n  }, [seconds])\n\n  React.useEffect(() => {\n    if (!autoStart || remaining <= 0) return\n    const timer = setInterval(() => {\n      setRemaining((prev) => {\n        const next = Math.max(0, prev - 1)\n        onTickRef.current?.(next)\n        if (next === 0) {\n          onFinishRef.current?.()\n        }\n        return next\n      })\n    }, interval)\n    return () => clearInterval(timer)\n  }, [autoStart, interval, remaining > 0])\n\n  return (\n    <Text\n      className={cn(\"text-xs font-medium tabular-nums text-foreground\", className)}\n      data-seconds={remaining}\n      {...props}\n    >\n      {typeof children === \"function\" ? children(remaining) : (children ?? formatCountdown(remaining))}\n    </Text>\n  )\n}\n",
+      "path": "components/ui/countdown.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "name": "countdown",
+  "registryDependencies": [
+    "primitives",
+    "state"
+  ],
+  "skylineSafe": true,
+  "title": "Countdown",
+  "type": "registry:ui",
+  "webviewSafe": true
+}

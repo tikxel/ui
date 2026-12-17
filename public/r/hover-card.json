@@ -1,0 +1,22 @@
+{
+  "$schema": "https://tikxel.github.io/ui/r/schema.json",
+  "category": "overlays",
+  "description": "Hover Card component adapted for Taro React WeChat mini programs.",
+  "docsUrl": "https://tikxel.github.io/ui/components/?name=hover-card",
+  "files": [
+    {
+      "content": "import { cn } from \"../../lib/cn\"\nimport { createStrictContext } from \"../../lib/create-strict-context\"\nimport { useControllableState } from \"../../lib/use-controllable-state\"\nimport { Box, Pressable, Text, type BoxProps, type PressableProps, type TextProps } from \"./primitives\"\n\nexport type HoverCardState = \"open\" | \"closed\"\nexport type HoverCardPlacement = \"top\" | \"bottom\" | \"left\" | \"right\"\n\nexport function getHoverCardState(open: boolean): HoverCardState {\n  return open ? \"open\" : \"closed\"\n}\n\ntype HoverCardContextValue = {\n  closeOnOutsideClick: boolean\n  open: boolean\n  placement: HoverCardPlacement\n  setOpen: (open: boolean) => void\n}\n\nconst [HoverCardProvider, useHoverCardContext] = createStrictContext<HoverCardContextValue>(\"HoverCard\")\n\nexport type HoverCardRootProps = BoxProps & {\n  closeOnOutsideClick?: boolean\n  defaultOpen?: boolean\n  onOpenChange?: (open: boolean) => void\n  open?: boolean\n  placement?: HoverCardPlacement\n}\n\nfunction HoverCardRoot({\n  className,\n  closeOnOutsideClick = true,\n  defaultOpen = false,\n  onOpenChange,\n  open,\n  placement = \"bottom\",\n  ...props\n}: HoverCardRootProps) {\n  const [currentOpen, setOpen] = useControllableState({\n    value: open,\n    defaultValue: defaultOpen,\n    onChange: onOpenChange\n  })\n\n  return (\n    <HoverCardProvider value={{ closeOnOutsideClick, open: currentOpen, placement, setOpen }}>\n      <Box\n        className={cn(\"relative\", className)}\n        data-placement={placement}\n        data-state={getHoverCardState(currentOpen)}\n        {...props}\n      />\n    </HoverCardProvider>\n  )\n}\n\nexport type HoverCardTriggerProps = PressableProps\n\nfunction HoverCardTrigger({ className, onClick, ...props }: HoverCardTriggerProps) {\n  const context = useHoverCardContext()\n\n  return (\n    <Pressable\n      className={cn(\"flex min-h-control-md flex-row items-center\", className)}\n      data-state={getHoverCardState(context.open)}\n      onClick={(event) => {\n        onClick?.(event)\n        context.setOpen(!context.open)\n      }}\n      {...props}\n    />\n  )\n}\n\nexport type HoverCardContentProps = BoxProps\n\nfunction HoverCardContent({ className, ...props }: HoverCardContentProps) {\n  const context = useHoverCardContext()\n  if (!context.open) return null\n\n  return (\n    <>\n      {context.closeOnOutsideClick ? (\n        <Pressable\n          className=\"fixed inset-0 z-[800]\"\n          data-role=\"hover-card-backdrop\"\n          onClick={() => context.setOpen(false)}\n        />\n      ) : null}\n      <Box\n        className={cn(\n          \"relative z-[810] rounded-lg border border-border bg-background p-4 text-foreground tikxel-shadow tikxel-layer-center\",\n          context.placement === \"top\" ? \"mb-2\" : \"mt-2\",\n          className\n        )}\n        data-placement={context.placement}\n        data-state={getHoverCardState(context.open)}\n        {...props}\n      />\n    </>\n  )\n}\n\nexport type HoverCardTitleProps = TextProps\n\nfunction HoverCardTitle({ className, ...props }: HoverCardTitleProps) {\n  return <Text className={cn(\"block text-base font-semibold text-foreground\", className)} {...props} />\n}\n\nexport type HoverCardDescriptionProps = TextProps\n\nfunction HoverCardDescription({ className, ...props }: HoverCardDescriptionProps) {\n  return <Text className={cn(\"mt-1 block text-sm text-muted-foreground\", className)} {...props} />\n}\n\nexport const HoverCard = {\n  Root: HoverCardRoot,\n  Trigger: HoverCardTrigger,\n  Content: HoverCardContent,\n  Title: HoverCardTitle,\n  Description: HoverCardDescription\n}\n",
+      "path": "components/ui/hover-card.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "name": "hover-card",
+  "registryDependencies": [
+    "primitives",
+    "state"
+  ],
+  "skylineSafe": true,
+  "title": "Hover Card",
+  "type": "registry:ui",
+  "webviewSafe": true
+}

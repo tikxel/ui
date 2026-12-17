@@ -1,0 +1,22 @@
+{
+  "$schema": "https://tikxel.github.io/ui/r/schema.json",
+  "category": "layout",
+  "description": "Aspect Ratio component adapted for Taro React WeChat mini programs.",
+  "docsUrl": "https://tikxel.github.io/ui/components/?name=aspect-ratio",
+  "files": [
+    {
+      "content": "import { cn } from \"../../lib/cn\"\nimport { Box, type BoxProps } from \"./primitives\"\n\nexport type AspectRatioProps = BoxProps & {\n  ratio?: number\n}\n\nexport function getAspectRatioPadding(width: number, height: number) {\n  return `${(height / width) * 100}%`\n}\n\nfunction getAspectRatioLabel(ratio: number) {\n  if (Math.abs(ratio - 16 / 9) < 0.0001) return \"16:9\"\n  if (Math.abs(ratio - 4 / 3) < 0.0001) return \"4:3\"\n  if (Math.abs(ratio - 1) < 0.0001) return \"1:1\"\n  return `${Number(ratio.toFixed(4))}:1`\n}\n\nfunction getAspectRatioPaddingFromRatio(ratio: number) {\n  return `${100 / ratio}%`\n}\n\nexport function AspectRatio({\n  className,\n  ratio = 16 / 9,\n  children,\n  ...props\n}: AspectRatioProps) {\n  return (\n    <Box\n      className={cn(\"relative w-full overflow-hidden rounded-md bg-muted\", className)}\n      data-ratio={getAspectRatioLabel(ratio)}\n      style={{ paddingBottom: getAspectRatioPaddingFromRatio(ratio) }}\n      {...props}\n    >\n      <Box className=\"absolute inset-0\">{children}</Box>\n    </Box>\n  )\n}\n",
+      "path": "components/ui/aspect-ratio.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "name": "aspect-ratio",
+  "registryDependencies": [
+    "primitives",
+    "state"
+  ],
+  "skylineSafe": true,
+  "title": "Aspect Ratio",
+  "type": "registry:ui",
+  "webviewSafe": true
+}

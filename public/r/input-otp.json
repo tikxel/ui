@@ -1,0 +1,22 @@
+{
+  "$schema": "https://tikxel.github.io/ui/r/schema.json",
+  "category": "forms",
+  "description": "Input OTP component adapted for Taro React WeChat mini programs.",
+  "docsUrl": "https://tikxel.github.io/ui/components/?name=input-otp",
+  "files": [
+    {
+      "content": "import * as React from \"react\"\n\nimport { cn } from \"../../lib/cn\"\nimport { normalizeSize, TEXT_SIZE_CLASSES, CONTROL_HEIGHT, type NormalizedSize, type TikxelSize } from \"../../lib/size\"\nimport { useControllableState } from \"../../lib/use-controllable-state\"\nimport { Box, InputBase, Pressable, Text, type BoxProps } from \"./primitives\"\n\nexport type OtpSlotState = \"filled\" | \"empty\"\n\nexport function getOtpSlotState(value: string | undefined, index: number): OtpSlotState {\n  return value && value[index] ? \"filled\" : \"empty\"\n}\n\nexport type InputOTPProps = BoxProps & {\n  defaultValue?: string\n  disabled?: boolean\n  invalid?: boolean\n  length?: number\n  mask?: boolean\n  onComplete?: (code: string) => void\n  onValueChange?: (value: string) => void\n  size?: TikxelSize\n  value?: string\n}\n\nconst otpSlotSizeClasses: Record<NormalizedSize, string> = {\n  sm: \"w-6\",\n  md: \"w-8\",\n  lg: \"w-9\"\n}\n\nexport function InputOTP({\n  className,\n  defaultValue = \"\",\n  disabled = false,\n  invalid = false,\n  length = 6,\n  mask = false,\n  onComplete,\n  onValueChange,\n  size = \"default\",\n  value,\n  ...props\n}: InputOTPProps) {\n  const normalizedSize = normalizeSize(size)\n  const [currentValue, setCurrentValue] = useControllableState({\n    value,\n    defaultValue,\n    onChange: onValueChange\n  })\n  const [focused, setFocused] = React.useState(false)\n\n  const activeIndex = Math.min(currentValue.length, length - 1)\n\n  return (\n    <Box\n      className={cn(\n        \"relative inline-flex flex-row items-center gap-1.5\",\n        disabled && \"opacity-60\",\n        className\n      )}\n      data-disabled={disabled ? \"true\" : undefined}\n      data-invalid={invalid ? \"true\" : undefined}\n      data-length={length}\n      data-value={currentValue}\n      {...props}\n    >\n      <InputBase\n        className=\"pointer-events-none absolute left-0 h-0 w-0 opacity-0\"\n        data-role=\"otp-input\"\n        disabled={disabled}\n        focus={focused}\n        maxlength={length}\n        onBlur={() => setFocused(false)}\n        onFocus={() => setFocused(true)}\n        onInput={(event) => {\n          if (disabled) return\n          const next = String(event.detail.value ?? \"\").slice(0, length)\n          setCurrentValue(next)\n          if (next.length === length) {\n            onComplete?.(next)\n          }\n        }}\n        type=\"number\"\n        value={currentValue}\n      />\n      <Pressable\n        className=\"flex flex-row items-center gap-1.5\"\n        disabled={disabled}\n        onClick={() => {\n          if (!disabled) setFocused(true)\n        }}\n      >\n        {Array.from({ length }).map((_, index) => {\n          const state = getOtpSlotState(currentValue, index)\n          const char = currentValue[index] ?? \"\"\n          const displayChar = char && mask ? \"•\" : char\n          const isActive = !disabled && index === activeIndex\n\n          return (\n            <Box\n              className={cn(\n                \"tikxel-transition flex flex-row items-center justify-center rounded-md border border-input bg-background\",\n                CONTROL_HEIGHT[normalizedSize],\n                otpSlotSizeClasses[normalizedSize],\n                TEXT_SIZE_CLASSES[normalizedSize],\n                state === \"filled\" && \"border-primary\",\n                isActive && focused && \"border-ring\",\n                invalid && \"border-destructive\"\n              )}\n              data-active={isActive ? \"true\" : undefined}\n              data-state={state}\n              key={index}\n            >\n              <Text className=\"font-semibold text-foreground\">{displayChar}</Text>\n            </Box>\n          )\n        })}\n      </Pressable>\n    </Box>\n  )\n}\n",
+      "path": "components/ui/input-otp.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "name": "input-otp",
+  "registryDependencies": [
+    "primitives",
+    "state"
+  ],
+  "skylineSafe": true,
+  "title": "Input OTP",
+  "type": "registry:ui",
+  "webviewSafe": true
+}

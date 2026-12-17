@@ -1,0 +1,23 @@
+{
+  "$schema": "https://tikxel.github.io/ui/r/schema.json",
+  "category": "navigation",
+  "description": "TabBar component adapted for Taro React WeChat mini programs.",
+  "docsUrl": "https://tikxel.github.io/ui/components/?name=tab-bar",
+  "files": [
+    {
+      "content": "import * as React from \"react\"\nimport { cn } from \"../../lib/cn\"\nimport { createStrictContext } from \"../../lib/create-strict-context\"\nimport { useControllableState } from \"../../lib/use-controllable-state\"\nimport { Box, Pressable, Text, type BoxProps, type PressableProps } from \"./primitives\"\nimport { Icon, type LucideIconName } from \"./icon\"\n\nexport type TabBarItemState = \"active\" | \"inactive\"\n\nexport function getTabBarItemState(value: string, selectedValue: string | undefined): TabBarItemState {\n  return value === selectedValue ? \"active\" : \"inactive\"\n}\n\nexport type TabBarProps = BoxProps & {\n  defaultValue?: string\n  onValueChange?: (value: string) => void\n  safeArea?: boolean\n  value?: string\n}\n\ntype TabBarContextValue = {\n  setValue: (value: string) => void\n  value?: string\n}\n\nconst [TabBarProvider, useTabBarContext] = createStrictContext<TabBarContextValue>(\"TabBar\")\n\nexport function TabBar({\n  children,\n  className,\n  defaultValue,\n  onValueChange,\n  safeArea = true,\n  value,\n  ...props\n}: TabBarProps) {\n  const [currentValue, setValue] = useControllableState({\n    value,\n    defaultValue: defaultValue ?? \"\",\n    onChange: onValueChange\n  })\n\n  return (\n    <TabBarProvider value={{ value: currentValue, setValue }}>\n      <Box\n        className={cn(\n          \"border-t border-border bg-card\",\n          safeArea && \"pb-[env(safe-area-inset-bottom)]\",\n          className\n        )}\n        data-value={currentValue}\n        {...props}\n      >\n        <Box className=\"flex h-tab-bar w-full flex-row items-center px-1\">{children}</Box>\n      </Box>\n    </TabBarProvider>\n  )\n}\n\nexport type TabBarItemProps = PressableProps & {\n  badge?: number | string\n  icon?: LucideIconName | React.ReactNode\n  label?: string\n  value: string\n}\n\nexport function TabBarItem({\n  badge,\n  children,\n  className,\n  icon,\n  label,\n  onClick,\n  value,\n  ...props\n}: TabBarItemProps) {\n  const context = useTabBarContext()\n  const state = getTabBarItemState(value, context.value)\n  const active = state === \"active\"\n  const hasBadge = badge !== undefined && badge !== null && badge !== \"\" && badge !== 0\n\n  return (\n    <Pressable\n      className={cn(\n        \"flex h-full min-w-0 flex-1 flex-col items-center justify-center gap-0.5 text-muted-foreground\",\n        active && \"text-primary\",\n        className\n      )}\n      data-state={state}\n      onClick={(event) => {\n        onClick?.(event)\n        context.setValue(value)\n      }}\n      {...props}\n    >\n      {children ?? (\n        <>\n          {icon ? (\n            <Box className=\"relative flex flex-row size-6 items-center justify-center\">\n              {typeof icon === \"string\" ? (\n                <Icon name={icon} size=\"lg\" tone={active ? \"primary\" : \"muted\"} />\n              ) : (\n                icon\n              )}\n              {hasBadge ? (\n                <Box className=\"absolute -right-2 -top-1 flex flex-row min-w-4 items-center justify-center rounded-full bg-primary px-1\">\n                  <Text className=\"text-2xs font-bold leading-none text-primary-foreground\">\n                    {badge}\n                  </Text>\n                </Box>\n              ) : null}\n            </Box>\n          ) : null}\n          <Text\n            className={cn(\n              \"whitespace-nowrap text-2xs\",\n              active ? \"font-semibold text-primary\" : \"font-normal text-muted-foreground\"\n            )}\n          >\n            {label ?? value}\n          </Text>\n        </>\n      )}\n    </Pressable>\n  )\n}\n",
+      "path": "components/ui/tab-bar.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "name": "tab-bar",
+  "registryDependencies": [
+    "icon",
+    "primitives",
+    "state"
+  ],
+  "skylineSafe": true,
+  "title": "TabBar",
+  "type": "registry:ui",
+  "webviewSafe": true
+}

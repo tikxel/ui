@@ -1,0 +1,22 @@
+{
+  "$schema": "https://tikxel.github.io/ui/r/schema.json",
+  "category": "actions",
+  "description": "Button Group component adapted for Taro React WeChat mini programs.",
+  "docsUrl": "https://tikxel.github.io/ui/components/?name=button-group",
+  "files": [
+    {
+      "content": "import * as React from \"react\"\n\nimport { cn } from \"../../lib/cn\"\nimport { Box, type BoxProps } from \"./primitives\"\n\nexport type ButtonGroupProps = BoxProps\n\ntype ButtonGroupChildProps = {\n  className?: string\n  \"data-slot\"?: string\n}\n\nexport function ButtonGroup({ className, children, ...props }: ButtonGroupProps) {\n  const items = React.Children.toArray(children)\n\n  return (\n    <Box\n      className={cn(\n        \"inline-flex self-start flex-row items-center overflow-hidden rounded-md border border-border bg-card\",\n        className\n      )}\n      {...props}\n    >\n      {items.map((child, index) => {\n        if (!React.isValidElement<ButtonGroupChildProps>(child)) return child\n\n        return React.cloneElement(child, {\n          className: cn(\n            \"rounded-none border-0\",\n            index < items.length - 1 && \"border-r border-border\",\n            child.props.className\n          ),\n          \"data-slot\": child.props[\"data-slot\"] ?? \"button-group-item\"\n        })\n      })}\n    </Box>\n  )\n}\n",
+      "path": "components/ui/button-group.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "name": "button-group",
+  "registryDependencies": [
+    "primitives",
+    "state"
+  ],
+  "skylineSafe": true,
+  "title": "Button Group",
+  "type": "registry:ui",
+  "webviewSafe": true
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://tikxel.github.io/ui/r/schema.json",
+  "category": "feedback",
+  "description": "Alert component adapted for Taro React WeChat mini programs.",
+  "docsUrl": "https://tikxel.github.io/ui/components/?name=alert",
+  "files": [
+    {
+      "content": "import * as React from \"react\"\nimport { cva, type VariantProps } from \"class-variance-authority\"\n\nimport { cn } from \"../../lib/cn\"\nimport { COMPONENT_ICON_SIZE, DESCRIPTION_SIZE_CLASSES, normalizeSize, SURFACE_SIZE_CLASSES, TEXT_SIZE_CLASSES, type TikxelSize } from \"../../lib/size\"\nimport { Box, Text, type BoxProps } from \"./primitives\"\nimport { Icon, type BuiltinIconName } from \"./icon\"\n\nexport type AlertVariant = \"default\" | \"info\" | \"success\" | \"warning\" | \"destructive\"\n\nexport const alertVariants = cva(\"flex flex-row items-start rounded-lg border\", {\n  variants: {\n    variant: {\n      default: \"border-border bg-card text-card-foreground\",\n      info: \"tikxel-surface-info\",\n      success: \"tikxel-surface-success\",\n      warning: \"tikxel-surface-warning\",\n      destructive: \"tikxel-surface-destructive border-destructive\"\n    }\n  },\n  defaultVariants: {\n    variant: \"default\"\n  }\n})\n\nconst alertIcons: Record<AlertVariant, BuiltinIconName> = {\n  default: \"info\",\n  info: \"info\",\n  success: \"check-circle\",\n  warning: \"alert-triangle\",\n  destructive: \"x-circle\"\n}\n\nconst AlertSize = React.createContext<TikxelSize>(\"md\")\n\nexport type AlertRootProps = BoxProps &\n  VariantProps<typeof alertVariants> & {\n    showIcon?: boolean\n    size?: TikxelSize\n  }\nexport type AlertTitleProps = BoxProps & {\n  size?: TikxelSize\n}\nexport type AlertDescriptionProps = BoxProps & {\n  size?: TikxelSize\n}\n\nfunction AlertRoot({\n  children,\n  className,\n  showIcon = true,\n  size = \"default\",\n  variant = \"default\",\n  ...props\n}: AlertRootProps) {\n  const resolvedVariant: AlertVariant = variant ?? \"default\"\n  const normalizedSize = normalizeSize(size)\n\n  return (\n    <Box\n      className={cn(alertVariants({ variant: resolvedVariant }), SURFACE_SIZE_CLASSES[normalizedSize], className)}\n      data-size={normalizedSize}\n      data-slot=\"alert\"\n      data-variant={resolvedVariant}\n      {...props}\n    >\n      {showIcon ? (\n        <Icon\n          className=\"mt-0.5 shrink-0\"\n          name={alertIcons[resolvedVariant]}\n          size={COMPONENT_ICON_SIZE[normalizedSize]}\n          tone={resolvedVariant === \"default\" ? \"foreground\" : resolvedVariant}\n        />\n      ) : null}\n      <AlertSize.Provider value={normalizedSize}>\n        <Box className=\"flex min-w-0 flex-1 flex-col gap-0.5\">{children}</Box>\n      </AlertSize.Provider>\n    </Box>\n  )\n}\n\nfunction AlertTitle({ children, className, size, ...props }: AlertTitleProps) {\n  const inherited = React.useContext(AlertSize)\n  return (\n    <Box className={cn(\"min-w-0 font-semibold\", TEXT_SIZE_CLASSES[normalizeSize(size ?? inherited)], className)} data-slot=\"alert-title\" {...props}>\n      {typeof children === \"string\" ? <Text className=\"block break-words\">{children}</Text> : children}\n    </Box>\n  )\n}\n\nfunction AlertDescription({ children, className, size, ...props }: AlertDescriptionProps) {\n  const inherited = React.useContext(AlertSize)\n  return (\n    <Box className={cn(\"min-w-0\", DESCRIPTION_SIZE_CLASSES[normalizeSize(size ?? inherited)], className)} data-slot=\"alert-description\" {...props}>\n      {typeof children === \"string\" ? <Text className=\"block break-words\">{children}</Text> : children}\n    </Box>\n  )\n}\n\nexport const Alert = {\n  Root: AlertRoot,\n  Title: AlertTitle,\n  Description: AlertDescription\n}\n",
+      "path": "components/ui/alert.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "name": "alert",
+  "registryDependencies": [
+    "icon",
+    "primitives",
+    "utils"
+  ],
+  "skylineSafe": true,
+  "title": "Alert",
+  "type": "registry:ui",
+  "webviewSafe": true
+}

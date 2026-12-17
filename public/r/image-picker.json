@@ -1,0 +1,22 @@
+{
+  "$schema": "https://tikxel.github.io/ui/r/schema.json",
+  "category": "forms",
+  "description": "Image Picker component adapted for Taro React WeChat mini programs.",
+  "docsUrl": "https://tikxel.github.io/ui/components/?name=image-picker",
+  "files": [
+    {
+      "content": "import { cn } from \"../../lib/cn\"\nimport { Box, Pressable, Text, type BoxProps } from \"./primitives\"\nimport { Image as TaroImage } from \"./primitives/taro\"\nimport { Icon } from \"./icon\"\n\nexport type ImagePickerFile = {\n  id: string\n  progress?: number\n  status?: \"idle\" | \"uploading\" | \"error\"\n  url: string\n}\n\nexport type ImagePickerProps = BoxProps & {\n  deletable?: boolean\n  disabled?: boolean\n  files?: ImagePickerFile[]\n  maxCount?: number\n  onAdd?: () => void\n  onChoose?: () => void\n  onPreview?: (file: ImagePickerFile, index: number) => void\n  onRemove?: (file: ImagePickerFile) => void\n  showCount?: boolean\n}\n\nexport function ImagePicker({\n  className,\n  deletable = true,\n  disabled = false,\n  files = [],\n  maxCount = 9,\n  onAdd,\n  onChoose,\n  onPreview,\n  onRemove,\n  showCount = true,\n  ...props\n}: ImagePickerProps) {\n  const canAdd = files.length < maxCount && !disabled\n  const handleAdd = onChoose ?? onAdd\n\n  return (\n    <Box\n      className={cn(\"flex flex-row flex-wrap gap-1.5\", disabled && \"opacity-60\", className)}\n      data-count={files.length}\n      data-disabled={disabled ? \"true\" : undefined}\n      data-state={files.length < maxCount ? \"default\" : \"full\"}\n      {...props}\n    >\n      {files.map((file, index) => (\n        <Pressable\n          key={file.id}\n          className=\"relative box-border h-20 w-column-3 overflow-hidden rounded-lg border border-border bg-muted\"\n          data-file-status={file.status ?? \"idle\"}\n          data-state=\"file\"\n          onClick={() => {\n            if (disabled) return\n            onPreview?.(file, index)\n          }}\n        >\n          <TaroImage className=\"h-full w-full\" mode=\"aspectFill\" src={file.url} />\n\n          {file.status === \"uploading\" ? (\n            <Box\n              className=\"absolute inset-0 flex flex-col items-center justify-center gap-1 tikxel-backdrop text-background\"\n              data-role=\"image-picker-uploading\"\n            >\n              <Icon className=\"animate-spin\" name=\"loader-circle\" size=\"sm\" tone=\"primary-foreground\" />\n              <Text className=\"text-xs font-medium text-background\">\n                {file.progress !== undefined ? `${file.progress}%` : \"上传中\"}\n              </Text>\n            </Box>\n          ) : null}\n\n          {file.status === \"error\" ? (\n            <Box\n              className=\"absolute inset-0 flex flex-col items-center justify-center gap-1 bg-destructive text-destructive-foreground\"\n              data-role=\"image-picker-error\"\n            >\n              <Icon name=\"alert-circle\" size=\"sm\" tone=\"primary-foreground\" />\n              <Text className=\"text-xs font-medium text-destructive-foreground\">上传失败</Text>\n            </Box>\n          ) : null}\n\n          {deletable && !disabled ? (\n            <Pressable\n              className=\"absolute right-1 top-1 z-10 flex flex-row h-5 w-5 items-center justify-center rounded-full tikxel-backdrop\"\n              data-role=\"image-picker-remove\"\n              onClick={(event) => {\n                event?.stopPropagation?.()\n                onRemove?.(file)\n              }}\n            >\n              <Icon name=\"x\" size=\"xs\" tone=\"primary-foreground\" />\n            </Pressable>\n          ) : null}\n        </Pressable>\n      ))}\n      {canAdd ? (\n        <Pressable\n          className=\"box-border flex h-20 w-column-3 flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-border bg-muted\"\n          data-state=\"add\"\n          onClick={handleAdd}\n        >\n          <Icon name=\"plus\" size=\"default\" tone=\"muted\" />\n          {showCount ? (\n            <Text className=\"text-xs text-muted-foreground\">\n              {files.length}/{maxCount}\n            </Text>\n          ) : null}\n        </Pressable>\n      ) : null}\n    </Box>\n  )\n}\n",
+      "path": "components/ui/image-picker.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "name": "image-picker",
+  "registryDependencies": [
+    "icon",
+    "primitives"
+  ],
+  "skylineSafe": true,
+  "title": "Image Picker",
+  "type": "registry:ui",
+  "webviewSafe": true
+}

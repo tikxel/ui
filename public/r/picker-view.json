@@ -1,0 +1,22 @@
+{
+  "$schema": "https://tikxel.github.io/ui/r/schema.json",
+  "category": "forms",
+  "description": "Picker View component adapted for Taro React WeChat mini programs.",
+  "docsUrl": "https://tikxel.github.io/ui/components/?name=picker-view",
+  "files": [
+    {
+      "content": "import * as React from \"react\"\nimport { PickerView as TaroPickerView, PickerViewColumn } from \"./primitives/taro\"\n\nimport { cn } from \"../../lib/cn\"\nimport { Box, Text, type BoxProps } from \"./primitives\"\n\nexport type PickerViewProps = React.ComponentProps<typeof TaroPickerView>\n\nfunction PickerViewRoot({ className, indicatorStyle = \"height: 36px;\", ...props }: PickerViewProps) {\n  return (\n    <TaroPickerView\n      className={cn(\"h-40 rounded-md border border-border bg-card\", className)}\n      data-state=\"default\"\n      indicatorStyle={indicatorStyle}\n      {...props}\n    />\n  )\n}\n\nexport type PickerViewColumnProps = React.ComponentProps<typeof PickerViewColumn>\n\nfunction PickerViewColumnRoot({ className, ...props }: PickerViewColumnProps) {\n  return <PickerViewColumn className={cn(\"text-foreground\", className)} {...props} />\n}\n\nexport type PickerViewOptionProps = BoxProps\n\nfunction PickerViewOption({ className, children, ...props }: PickerViewOptionProps) {\n  return (\n    <Box\n      className={cn(\"flex flex-row h-control-sm items-center justify-center\", className)}\n      data-state=\"option\"\n      {...props}\n    >\n      <Text className=\"text-base text-foreground\">{children}</Text>\n    </Box>\n  )\n}\n\nexport const PickerView = {\n  Root: PickerViewRoot,\n  Column: PickerViewColumnRoot,\n  Option: PickerViewOption\n}\n",
+      "path": "components/ui/picker-view.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "name": "picker-view",
+  "registryDependencies": [
+    "primitives",
+    "state"
+  ],
+  "skylineSafe": true,
+  "title": "Picker View",
+  "type": "registry:ui",
+  "webviewSafe": true
+}

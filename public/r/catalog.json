@@ -1,0 +1,1989 @@
+{
+  "$schema": "https://tikxel.github.io/ui/r/schema.json",
+  "componentCount": 95,
+  "homepage": "https://tikxel.github.io/ui",
+  "items": [
+    {
+      "category": "overlays",
+      "description": "Action Sheet component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=action-sheet",
+      "exports": [
+        "ActionSheet"
+      ],
+      "files": [
+        "components/ui/action-sheet.tsx"
+      ],
+      "installCommand": "npx tikxel add action-sheet",
+      "name": "action-sheet",
+      "registryDependencies": [
+        "layer",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Action Sheet",
+      "webviewSafe": true
+    },
+    {
+      "category": "data-display",
+      "description": "Accordion component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=accordion",
+      "exports": [
+        "Accordion"
+      ],
+      "files": [
+        "components/ui/accordion.tsx"
+      ],
+      "installCommand": "npx tikxel add accordion",
+      "name": "accordion",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Accordion",
+      "webviewSafe": true
+    },
+    {
+      "category": "feedback",
+      "description": "Activity Indicator component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=activity-indicator",
+      "exports": [
+        "ActivityIndicator"
+      ],
+      "files": [
+        "components/ui/activity-indicator.tsx"
+      ],
+      "installCommand": "npx tikxel add activity-indicator",
+      "name": "activity-indicator",
+      "registryDependencies": [
+        "spinner",
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Activity Indicator",
+      "webviewSafe": true
+    },
+    {
+      "category": "data-display",
+      "description": "Article component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=article",
+      "exports": [
+        "Article"
+      ],
+      "files": [
+        "components/ui/article.tsx"
+      ],
+      "installCommand": "npx tikxel add article",
+      "name": "article",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Article",
+      "webviewSafe": true
+    },
+    {
+      "category": "feedback",
+      "description": "Alert component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=alert",
+      "exports": [
+        "Alert",
+        "alertVariants"
+      ],
+      "files": [
+        "components/ui/alert.tsx"
+      ],
+      "installCommand": "npx tikxel add alert",
+      "name": "alert",
+      "registryDependencies": [
+        "icon",
+        "primitives",
+        "utils"
+      ],
+      "skylineSafe": true,
+      "title": "Alert",
+      "webviewSafe": true
+    },
+    {
+      "category": "overlays",
+      "description": "Alert Dialog component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=alert-dialog",
+      "exports": [
+        "AlertDialog"
+      ],
+      "files": [
+        "components/ui/alert-dialog.tsx"
+      ],
+      "installCommand": "npx tikxel add alert-dialog",
+      "name": "alert-dialog",
+      "registryDependencies": [
+        "button",
+        "layer",
+        "state",
+        "primitives"
+      ],
+      "skylineSafe": true,
+      "title": "Alert Dialog",
+      "webviewSafe": true
+    },
+    {
+      "category": "layout",
+      "description": "Aspect Ratio component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=aspect-ratio",
+      "exports": [
+        "AspectRatio"
+      ],
+      "files": [
+        "components/ui/aspect-ratio.tsx"
+      ],
+      "installCommand": "npx tikxel add aspect-ratio",
+      "name": "aspect-ratio",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Aspect Ratio",
+      "webviewSafe": true
+    },
+    {
+      "category": "data-display",
+      "description": "Avatar component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=avatar",
+      "exports": [
+        "Avatar",
+        "AvatarFallback",
+        "AvatarImage"
+      ],
+      "files": [
+        "components/ui/avatar.tsx"
+      ],
+      "installCommand": "npx tikxel add avatar",
+      "name": "avatar",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Avatar",
+      "webviewSafe": true
+    },
+    {
+      "category": "data-display",
+      "description": "Badge component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=badge",
+      "exports": [
+        "Badge",
+        "badgeVariants"
+      ],
+      "files": [
+        "components/ui/badge.tsx"
+      ],
+      "installCommand": "npx tikxel add badge",
+      "name": "badge",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Badge",
+      "webviewSafe": true
+    },
+    {
+      "category": "navigation",
+      "description": "Breadcrumb component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=breadcrumb",
+      "exports": [
+        "Breadcrumb",
+        "BreadcrumbItem",
+        "BreadcrumbSeparator"
+      ],
+      "files": [
+        "components/ui/breadcrumb.tsx"
+      ],
+      "installCommand": "npx tikxel add breadcrumb",
+      "name": "breadcrumb",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Breadcrumb",
+      "webviewSafe": true
+    },
+    {
+      "category": "actions",
+      "description": "Button component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=button",
+      "exports": [
+        "ActionButton",
+        "Button",
+        "buttonVariants"
+      ],
+      "files": [
+        "components/ui/button.tsx",
+        "components/ui/button-variants.ts"
+      ],
+      "installCommand": "npx tikxel add button",
+      "name": "button",
+      "registryDependencies": [
+        "icon",
+        "primitives",
+        "variants"
+      ],
+      "skylineSafe": true,
+      "title": "Button",
+      "webviewSafe": true
+    },
+    {
+      "category": "actions",
+      "description": "Button Group component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=button-group",
+      "exports": [
+        "ButtonGroup"
+      ],
+      "files": [
+        "components/ui/button-group.tsx"
+      ],
+      "installCommand": "npx tikxel add button-group",
+      "name": "button-group",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Button Group",
+      "webviewSafe": true
+    },
+    {
+      "category": "data-display",
+      "description": "Calendar component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=calendar",
+      "exports": [
+        "Calendar"
+      ],
+      "files": [
+        "components/ui/calendar.tsx"
+      ],
+      "installCommand": "npx tikxel add calendar",
+      "name": "calendar",
+      "registryDependencies": [
+        "icon",
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Calendar",
+      "webviewSafe": true
+    },
+    {
+      "category": "layout",
+      "description": "Card component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=card",
+      "exports": [
+        "Card",
+        "CardContent",
+        "CardDescription",
+        "CardFooter",
+        "CardHeader",
+        "CardTitle"
+      ],
+      "files": [
+        "components/ui/card.tsx"
+      ],
+      "installCommand": "npx tikxel add card",
+      "name": "card",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Card",
+      "webviewSafe": true
+    },
+    {
+      "category": "data-display",
+      "description": "Carousel component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=carousel",
+      "exports": [
+        "Carousel"
+      ],
+      "files": [
+        "components/ui/carousel.tsx"
+      ],
+      "installCommand": "npx tikxel add carousel",
+      "name": "carousel",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Carousel",
+      "webviewSafe": true
+    },
+    {
+      "category": "data-display",
+      "description": "Chart component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=chart",
+      "exports": [
+        "Chart"
+      ],
+      "files": [
+        "components/ui/chart.tsx"
+      ],
+      "installCommand": "npx tikxel add chart",
+      "name": "chart",
+      "registryDependencies": [
+        "primitives"
+      ],
+      "skylineSafe": true,
+      "title": "Chart",
+      "webviewSafe": true
+    },
+    {
+      "category": "forms",
+      "description": "Checkbox component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=checkbox",
+      "exports": [
+        "Checkbox"
+      ],
+      "files": [
+        "components/ui/checkbox.tsx"
+      ],
+      "installCommand": "npx tikxel add checkbox",
+      "name": "checkbox",
+      "registryDependencies": [
+        "icon",
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Checkbox",
+      "webviewSafe": true
+    },
+    {
+      "category": "layout",
+      "description": "Collapsible component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=collapsible",
+      "exports": [
+        "Collapsible"
+      ],
+      "files": [
+        "components/ui/collapsible.tsx"
+      ],
+      "installCommand": "npx tikxel add collapsible",
+      "name": "collapsible",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Collapsible",
+      "webviewSafe": true
+    },
+    {
+      "category": "forms",
+      "description": "Combobox component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=combobox",
+      "exports": [
+        "Combobox"
+      ],
+      "files": [
+        "components/ui/combobox.tsx"
+      ],
+      "installCommand": "npx tikxel add combobox",
+      "name": "combobox",
+      "registryDependencies": [
+        "icon",
+        "primitives",
+        "state",
+        "variants"
+      ],
+      "skylineSafe": true,
+      "title": "Combobox",
+      "webviewSafe": true
+    },
+    {
+      "category": "navigation",
+      "description": "Command component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=command",
+      "exports": [
+        "Command"
+      ],
+      "files": [
+        "components/ui/command.tsx"
+      ],
+      "installCommand": "npx tikxel add command",
+      "name": "command",
+      "registryDependencies": [
+        "icon",
+        "primitives"
+      ],
+      "skylineSafe": true,
+      "title": "Command",
+      "webviewSafe": true
+    },
+    {
+      "category": "overlays",
+      "description": "Context Menu component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=context-menu",
+      "exports": [
+        "ContextMenu"
+      ],
+      "files": [
+        "components/ui/context-menu.tsx"
+      ],
+      "installCommand": "npx tikxel add context-menu",
+      "name": "context-menu",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Context Menu",
+      "webviewSafe": true
+    },
+    {
+      "category": "data-display",
+      "description": "Countdown component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=countdown",
+      "exports": [
+        "Countdown"
+      ],
+      "files": [
+        "components/ui/countdown.tsx"
+      ],
+      "installCommand": "npx tikxel add countdown",
+      "name": "countdown",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Countdown",
+      "webviewSafe": true
+    },
+    {
+      "category": "overlays",
+      "description": "Curtain component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=curtain",
+      "exports": [
+        "Curtain",
+        "CurtainClose",
+        "CurtainTitle"
+      ],
+      "files": [
+        "components/ui/curtain.tsx"
+      ],
+      "installCommand": "npx tikxel add curtain",
+      "name": "curtain",
+      "registryDependencies": [
+        "layer",
+        "state",
+        "primitives"
+      ],
+      "skylineSafe": true,
+      "title": "Curtain",
+      "webviewSafe": true
+    },
+    {
+      "category": "data-display",
+      "description": "Data List component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=data-list",
+      "exports": [
+        "DataList"
+      ],
+      "files": [
+        "components/ui/data-list.tsx"
+      ],
+      "installCommand": "npx tikxel add data-list",
+      "name": "data-list",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Data List",
+      "webviewSafe": true
+    },
+    {
+      "category": "data-display",
+      "description": "Data Table component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=data-table",
+      "exports": [
+        "DataTable"
+      ],
+      "files": [
+        "components/ui/data-table.tsx"
+      ],
+      "installCommand": "npx tikxel add data-table",
+      "name": "data-table",
+      "registryDependencies": [
+        "table"
+      ],
+      "skylineSafe": true,
+      "title": "Data Table",
+      "webviewSafe": true
+    },
+    {
+      "category": "forms",
+      "description": "Date Picker component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=date-picker",
+      "exports": [
+        "DatePicker",
+        "DatePickerTrigger"
+      ],
+      "files": [
+        "components/ui/date-picker.tsx"
+      ],
+      "installCommand": "npx tikxel add date-picker",
+      "name": "date-picker",
+      "registryDependencies": [
+        "calendar",
+        "icon",
+        "layer",
+        "primitives",
+        "state",
+        "variants"
+      ],
+      "skylineSafe": true,
+      "title": "Date Picker",
+      "webviewSafe": true
+    },
+    {
+      "category": "overlays",
+      "description": "Dialog component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=dialog",
+      "exports": [
+        "Dialog"
+      ],
+      "files": [
+        "components/ui/dialog.tsx"
+      ],
+      "installCommand": "npx tikxel add dialog",
+      "name": "dialog",
+      "registryDependencies": [
+        "button",
+        "layer",
+        "state",
+        "primitives"
+      ],
+      "skylineSafe": true,
+      "title": "Dialog",
+      "webviewSafe": true
+    },
+    {
+      "category": "layout",
+      "description": "Direction component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=direction",
+      "exports": [
+        "Direction"
+      ],
+      "files": [
+        "components/ui/direction.tsx"
+      ],
+      "installCommand": "npx tikxel add direction",
+      "name": "direction",
+      "registryDependencies": [
+        "primitives"
+      ],
+      "skylineSafe": true,
+      "title": "Direction",
+      "webviewSafe": true
+    },
+    {
+      "category": "layout",
+      "description": "Divider component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=divider",
+      "exports": [
+        "Divider"
+      ],
+      "files": [
+        "components/ui/divider.tsx"
+      ],
+      "installCommand": "npx tikxel add divider",
+      "name": "divider",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Divider",
+      "webviewSafe": true
+    },
+    {
+      "category": "overlays",
+      "description": "Dropdown Menu component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=dropdown-menu",
+      "exports": [
+        "DropdownMenu"
+      ],
+      "files": [
+        "components/ui/dropdown-menu.tsx"
+      ],
+      "installCommand": "npx tikxel add dropdown-menu",
+      "name": "dropdown-menu",
+      "registryDependencies": [
+        "layer",
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Dropdown Menu",
+      "webviewSafe": true
+    },
+    {
+      "category": "overlays",
+      "description": "Drawer component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=drawer",
+      "exports": [
+        "Drawer"
+      ],
+      "files": [
+        "components/ui/drawer.tsx"
+      ],
+      "installCommand": "npx tikxel add drawer",
+      "name": "drawer",
+      "registryDependencies": [
+        "sheet"
+      ],
+      "skylineSafe": true,
+      "title": "Drawer",
+      "webviewSafe": true
+    },
+    {
+      "category": "feedback",
+      "description": "Empty component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=empty",
+      "exports": [
+        "Empty"
+      ],
+      "files": [
+        "components/ui/empty.tsx"
+      ],
+      "installCommand": "npx tikxel add empty",
+      "name": "empty",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Empty",
+      "webviewSafe": true
+    },
+    {
+      "category": "actions",
+      "description": "Fab component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=fab",
+      "exports": [
+        "Fab"
+      ],
+      "files": [
+        "components/ui/fab.tsx"
+      ],
+      "installCommand": "npx tikxel add fab",
+      "name": "fab",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Fab",
+      "webviewSafe": true
+    },
+    {
+      "category": "forms",
+      "description": "Field component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=field",
+      "exports": [
+        "Field",
+        "FieldDescription",
+        "FieldError",
+        "FieldLabel",
+        "FieldRoot"
+      ],
+      "files": [
+        "components/ui/field.tsx"
+      ],
+      "installCommand": "npx tikxel add field",
+      "name": "field",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Field",
+      "webviewSafe": true
+    },
+    {
+      "category": "layout",
+      "description": "Flex component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=flex",
+      "exports": [
+        "Flex",
+        "FlexItem"
+      ],
+      "files": [
+        "components/ui/flex.tsx"
+      ],
+      "installCommand": "npx tikxel add flex",
+      "name": "flex",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Flex",
+      "webviewSafe": true
+    },
+    {
+      "category": "overlays",
+      "description": "Float Layout component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=float-layout",
+      "exports": [
+        "FloatLayout",
+        "FloatLayoutClose",
+        "FloatLayoutTitle"
+      ],
+      "files": [
+        "components/ui/float-layout.tsx"
+      ],
+      "installCommand": "npx tikxel add float-layout",
+      "name": "float-layout",
+      "registryDependencies": [
+        "layer",
+        "state",
+        "primitives"
+      ],
+      "skylineSafe": true,
+      "title": "Float Layout",
+      "webviewSafe": true
+    },
+    {
+      "category": "forms",
+      "description": "Form component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=form",
+      "exports": [
+        "Form"
+      ],
+      "files": [
+        "components/ui/form.tsx"
+      ],
+      "installCommand": "npx tikxel add form",
+      "name": "form",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Form",
+      "webviewSafe": true
+    },
+    {
+      "category": "layout",
+      "description": "Grid component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=grid",
+      "exports": [
+        "Grid",
+        "GridItem"
+      ],
+      "files": [
+        "components/ui/grid.tsx"
+      ],
+      "installCommand": "npx tikxel add grid",
+      "name": "grid",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Grid",
+      "webviewSafe": true
+    },
+    {
+      "category": "overlays",
+      "description": "Hover Card component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=hover-card",
+      "exports": [
+        "HoverCard"
+      ],
+      "files": [
+        "components/ui/hover-card.tsx"
+      ],
+      "installCommand": "npx tikxel add hover-card",
+      "name": "hover-card",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Hover Card",
+      "webviewSafe": true
+    },
+    {
+      "category": "data-display",
+      "description": "Icon component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=icon",
+      "exports": [
+        "Icon"
+      ],
+      "files": [
+        "components/ui/icon.tsx"
+      ],
+      "installCommand": "npx tikxel add icon",
+      "name": "icon",
+      "registryDependencies": [
+        "primitives",
+        "utils"
+      ],
+      "skylineSafe": true,
+      "title": "Icon",
+      "webviewSafe": true
+    },
+    {
+      "category": "data-display",
+      "description": "Image component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=image",
+      "exports": [
+        "Image"
+      ],
+      "files": [
+        "components/ui/image.tsx"
+      ],
+      "installCommand": "npx tikxel add image",
+      "name": "image",
+      "registryDependencies": [
+        "icon",
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Image",
+      "webviewSafe": true
+    },
+    {
+      "category": "forms",
+      "description": "Image Picker component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=image-picker",
+      "exports": [
+        "ImagePicker"
+      ],
+      "files": [
+        "components/ui/image-picker.tsx"
+      ],
+      "installCommand": "npx tikxel add image-picker",
+      "name": "image-picker",
+      "registryDependencies": [
+        "icon",
+        "primitives"
+      ],
+      "skylineSafe": true,
+      "title": "Image Picker",
+      "webviewSafe": true
+    },
+    {
+      "category": "navigation",
+      "description": "Indexes component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=indexes",
+      "exports": [
+        "Indexes"
+      ],
+      "files": [
+        "components/ui/indexes.tsx"
+      ],
+      "installCommand": "npx tikxel add indexes",
+      "name": "indexes",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Indexes",
+      "webviewSafe": true
+    },
+    {
+      "category": "forms",
+      "description": "Input component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=input",
+      "exports": [
+        "Input"
+      ],
+      "files": [
+        "components/ui/input.tsx"
+      ],
+      "installCommand": "npx tikxel add input",
+      "name": "input",
+      "registryDependencies": [
+        "primitives",
+        "variants"
+      ],
+      "skylineSafe": true,
+      "title": "Input",
+      "webviewSafe": true
+    },
+    {
+      "category": "forms",
+      "description": "Input Group component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=input-group",
+      "exports": [
+        "InputGroup"
+      ],
+      "files": [
+        "components/ui/input-group.tsx"
+      ],
+      "installCommand": "npx tikxel add input-group",
+      "name": "input-group",
+      "registryDependencies": [
+        "primitives",
+        "variants"
+      ],
+      "skylineSafe": true,
+      "title": "Input Group",
+      "webviewSafe": true
+    },
+    {
+      "category": "forms",
+      "description": "Input Number component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=input-number",
+      "exports": [
+        "InputNumber"
+      ],
+      "files": [
+        "components/ui/input-number.tsx"
+      ],
+      "installCommand": "npx tikxel add input-number",
+      "name": "input-number",
+      "registryDependencies": [
+        "icon",
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Input Number",
+      "webviewSafe": true
+    },
+    {
+      "category": "forms",
+      "description": "Input OTP component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=input-otp",
+      "exports": [
+        "InputOTP"
+      ],
+      "files": [
+        "components/ui/input-otp.tsx"
+      ],
+      "installCommand": "npx tikxel add input-otp",
+      "name": "input-otp",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Input OTP",
+      "webviewSafe": true
+    },
+    {
+      "category": "data-display",
+      "description": "Item component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=item",
+      "exports": [
+        "Item",
+        "ItemActions",
+        "ItemContent",
+        "ItemDescription",
+        "ItemGroup",
+        "ItemMedia",
+        "ItemTitle"
+      ],
+      "files": [
+        "components/ui/item.tsx"
+      ],
+      "installCommand": "npx tikxel add item",
+      "name": "item",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Item",
+      "webviewSafe": true
+    },
+    {
+      "category": "data-display",
+      "description": "Kbd component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=kbd",
+      "exports": [
+        "Kbd"
+      ],
+      "files": [
+        "components/ui/kbd.tsx"
+      ],
+      "installCommand": "npx tikxel add kbd",
+      "name": "kbd",
+      "registryDependencies": [
+        "primitives"
+      ],
+      "skylineSafe": true,
+      "title": "Kbd",
+      "webviewSafe": true
+    },
+    {
+      "category": "forms",
+      "description": "Label component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=label",
+      "exports": [
+        "Label"
+      ],
+      "files": [
+        "components/ui/label.tsx"
+      ],
+      "installCommand": "npx tikxel add label",
+      "name": "label",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Label",
+      "webviewSafe": true
+    },
+    {
+      "category": "data-display",
+      "description": "List component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=list",
+      "exports": [
+        "List",
+        "ListItem"
+      ],
+      "files": [
+        "components/ui/list.tsx"
+      ],
+      "installCommand": "npx tikxel add list",
+      "name": "list",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "List",
+      "webviewSafe": true
+    },
+    {
+      "category": "feedback",
+      "description": "Load More component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=load-more",
+      "exports": [
+        "LoadMore"
+      ],
+      "files": [
+        "components/ui/load-more.tsx"
+      ],
+      "installCommand": "npx tikxel add load-more",
+      "name": "load-more",
+      "registryDependencies": [
+        "icon",
+        "spinner",
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Load More",
+      "webviewSafe": true
+    },
+    {
+      "category": "feedback",
+      "description": "Loading component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=loading",
+      "exports": [
+        "Loading"
+      ],
+      "files": [
+        "components/ui/loading.tsx"
+      ],
+      "installCommand": "npx tikxel add loading",
+      "name": "loading",
+      "registryDependencies": [
+        "icon",
+        "primitives"
+      ],
+      "skylineSafe": true,
+      "title": "Loading",
+      "webviewSafe": true
+    },
+    {
+      "category": "navigation",
+      "description": "Menubar component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=menubar",
+      "exports": [
+        "Menubar"
+      ],
+      "files": [
+        "components/ui/menubar.tsx"
+      ],
+      "installCommand": "npx tikxel add menubar",
+      "name": "menubar",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Menubar",
+      "webviewSafe": true
+    },
+    {
+      "category": "feedback",
+      "description": "Message component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=message",
+      "exports": [
+        "Message",
+        "MessageHost"
+      ],
+      "files": [
+        "components/ui/message.tsx"
+      ],
+      "installCommand": "npx tikxel add message",
+      "name": "message",
+      "registryDependencies": [
+        "icon",
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Message",
+      "webviewSafe": true
+    },
+    {
+      "category": "overlays",
+      "description": "Modal component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=modal",
+      "exports": [
+        "Modal"
+      ],
+      "files": [
+        "components/ui/modal.tsx"
+      ],
+      "installCommand": "npx tikxel add modal",
+      "name": "modal",
+      "registryDependencies": [
+        "layer",
+        "state",
+        "primitives"
+      ],
+      "skylineSafe": true,
+      "title": "Modal",
+      "webviewSafe": true
+    },
+    {
+      "category": "navigation",
+      "description": "NavBar component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=nav-bar",
+      "exports": [
+        "NavBar",
+        "NavBarTitle"
+      ],
+      "files": [
+        "components/ui/nav-bar.tsx"
+      ],
+      "installCommand": "npx tikxel add nav-bar",
+      "name": "nav-bar",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "NavBar",
+      "webviewSafe": true
+    },
+    {
+      "category": "navigation",
+      "description": "Navigation Menu component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=navigation-menu",
+      "exports": [
+        "NavigationMenu"
+      ],
+      "files": [
+        "components/ui/navigation-menu.tsx"
+      ],
+      "installCommand": "npx tikxel add navigation-menu",
+      "name": "navigation-menu",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Navigation Menu",
+      "webviewSafe": true
+    },
+    {
+      "category": "forms",
+      "description": "Native Select component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=native-select",
+      "exports": [
+        "NativeSelect",
+        "NativeSelectTrigger"
+      ],
+      "files": [
+        "components/ui/native-select.tsx"
+      ],
+      "installCommand": "npx tikxel add native-select",
+      "name": "native-select",
+      "registryDependencies": [
+        "primitives",
+        "state",
+        "variants"
+      ],
+      "skylineSafe": true,
+      "title": "Native Select",
+      "webviewSafe": true
+    },
+    {
+      "category": "feedback",
+      "description": "NoticeBar component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=notice-bar",
+      "exports": [
+        "NoticeBar"
+      ],
+      "files": [
+        "components/ui/notice-bar.tsx"
+      ],
+      "installCommand": "npx tikxel add notice-bar",
+      "name": "notice-bar",
+      "registryDependencies": [
+        "icon",
+        "primitives"
+      ],
+      "skylineSafe": true,
+      "title": "NoticeBar",
+      "webviewSafe": true
+    },
+    {
+      "category": "navigation",
+      "description": "Pagination component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=pagination",
+      "exports": [
+        "Pagination"
+      ],
+      "files": [
+        "components/ui/pagination.tsx"
+      ],
+      "installCommand": "npx tikxel add pagination",
+      "name": "pagination",
+      "registryDependencies": [
+        "button",
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Pagination",
+      "webviewSafe": true
+    },
+    {
+      "category": "forms",
+      "description": "Picker component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=picker",
+      "exports": [
+        "Picker",
+        "PickerTrigger"
+      ],
+      "files": [
+        "components/ui/picker.tsx"
+      ],
+      "installCommand": "npx tikxel add picker",
+      "name": "picker",
+      "registryDependencies": [
+        "icon",
+        "layer",
+        "primitives",
+        "state",
+        "variants"
+      ],
+      "skylineSafe": true,
+      "title": "Picker",
+      "webviewSafe": true
+    },
+    {
+      "category": "forms",
+      "description": "Picker View component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=picker-view",
+      "exports": [
+        "PickerView"
+      ],
+      "files": [
+        "components/ui/picker-view.tsx"
+      ],
+      "installCommand": "npx tikxel add picker-view",
+      "name": "picker-view",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Picker View",
+      "webviewSafe": true
+    },
+    {
+      "category": "feedback",
+      "description": "Progress component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=progress",
+      "exports": [
+        "Progress"
+      ],
+      "files": [
+        "components/ui/progress.tsx"
+      ],
+      "installCommand": "npx tikxel add progress",
+      "name": "progress",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Progress",
+      "webviewSafe": true
+    },
+    {
+      "category": "overlays",
+      "description": "Popover component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=popover",
+      "exports": [
+        "Popover"
+      ],
+      "files": [
+        "components/ui/popover.tsx"
+      ],
+      "installCommand": "npx tikxel add popover",
+      "name": "popover",
+      "registryDependencies": [
+        "layer",
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Popover",
+      "webviewSafe": true
+    },
+    {
+      "category": "forms",
+      "description": "Radio Group component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=radio-group",
+      "exports": [
+        "RadioGroup"
+      ],
+      "files": [
+        "components/ui/radio-group.tsx"
+      ],
+      "installCommand": "npx tikxel add radio-group",
+      "name": "radio-group",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Radio Group",
+      "webviewSafe": true
+    },
+    {
+      "category": "forms",
+      "description": "Range component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=range",
+      "exports": [
+        "Range"
+      ],
+      "files": [
+        "components/ui/range.tsx"
+      ],
+      "installCommand": "npx tikxel add range",
+      "name": "range",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Range",
+      "webviewSafe": true
+    },
+    {
+      "category": "forms",
+      "description": "Rate component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=rate",
+      "exports": [
+        "Rate"
+      ],
+      "files": [
+        "components/ui/rate.tsx"
+      ],
+      "installCommand": "npx tikxel add rate",
+      "name": "rate",
+      "registryDependencies": [
+        "icon",
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Rate",
+      "webviewSafe": true
+    },
+    {
+      "category": "layout",
+      "description": "Resizable component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=resizable",
+      "exports": [
+        "Resizable"
+      ],
+      "files": [
+        "components/ui/resizable.tsx"
+      ],
+      "installCommand": "npx tikxel add resizable",
+      "name": "resizable",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Resizable",
+      "webviewSafe": true
+    },
+    {
+      "category": "layout",
+      "description": "Safe Area component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=safe-area",
+      "exports": [
+        "SafeArea"
+      ],
+      "files": [
+        "components/ui/safe-area.tsx"
+      ],
+      "installCommand": "npx tikxel add safe-area",
+      "name": "safe-area",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Safe Area",
+      "webviewSafe": true
+    },
+    {
+      "category": "layout",
+      "description": "Scroll Area component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=scroll-area",
+      "exports": [
+        "ScrollArea"
+      ],
+      "files": [
+        "components/ui/scroll-area.tsx"
+      ],
+      "installCommand": "npx tikxel add scroll-area",
+      "name": "scroll-area",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Scroll Area",
+      "webviewSafe": true
+    },
+    {
+      "category": "forms",
+      "description": "Search Bar component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=search-bar",
+      "exports": [
+        "SearchBar"
+      ],
+      "files": [
+        "components/ui/search-bar.tsx"
+      ],
+      "installCommand": "npx tikxel add search-bar",
+      "name": "search-bar",
+      "registryDependencies": [
+        "primitives",
+        "variants"
+      ],
+      "skylineSafe": true,
+      "title": "Search Bar",
+      "webviewSafe": true
+    },
+    {
+      "category": "forms",
+      "description": "Select component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=select",
+      "exports": [
+        "Select",
+        "SelectTrigger"
+      ],
+      "files": [
+        "components/ui/select.tsx"
+      ],
+      "installCommand": "npx tikxel add select",
+      "name": "select",
+      "registryDependencies": [
+        "icon",
+        "layer",
+        "primitives",
+        "state",
+        "variants"
+      ],
+      "skylineSafe": true,
+      "title": "Select",
+      "webviewSafe": true
+    },
+    {
+      "category": "layout",
+      "description": "Separator component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=separator",
+      "exports": [
+        "Separator"
+      ],
+      "files": [
+        "components/ui/separator.tsx"
+      ],
+      "installCommand": "npx tikxel add separator",
+      "name": "separator",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Separator",
+      "webviewSafe": true
+    },
+    {
+      "category": "navigation",
+      "description": "Segmented Control component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=segmented-control",
+      "exports": [
+        "SegmentedControl"
+      ],
+      "files": [
+        "components/ui/segmented-control.tsx"
+      ],
+      "installCommand": "npx tikxel add segmented-control",
+      "name": "segmented-control",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Segmented Control",
+      "webviewSafe": true
+    },
+    {
+      "category": "overlays",
+      "description": "Sheet component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=sheet",
+      "exports": [
+        "Sheet"
+      ],
+      "files": [
+        "components/ui/sheet.tsx"
+      ],
+      "installCommand": "npx tikxel add sheet",
+      "name": "sheet",
+      "registryDependencies": [
+        "layer",
+        "state",
+        "primitives"
+      ],
+      "skylineSafe": true,
+      "title": "Sheet",
+      "webviewSafe": true
+    },
+    {
+      "category": "navigation",
+      "description": "Sidebar component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=sidebar",
+      "exports": [
+        "Sidebar"
+      ],
+      "files": [
+        "components/ui/sidebar.tsx"
+      ],
+      "installCommand": "npx tikxel add sidebar",
+      "name": "sidebar",
+      "registryDependencies": [
+        "layer",
+        "state",
+        "primitives"
+      ],
+      "skylineSafe": true,
+      "title": "Sidebar",
+      "webviewSafe": true
+    },
+    {
+      "category": "feedback",
+      "description": "Skeleton component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=skeleton",
+      "exports": [
+        "Skeleton"
+      ],
+      "files": [
+        "components/ui/skeleton.tsx"
+      ],
+      "installCommand": "npx tikxel add skeleton",
+      "name": "skeleton",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Skeleton",
+      "webviewSafe": true
+    },
+    {
+      "category": "forms",
+      "description": "Slider component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=slider",
+      "exports": [
+        "Slider"
+      ],
+      "files": [
+        "components/ui/slider.tsx"
+      ],
+      "installCommand": "npx tikxel add slider",
+      "name": "slider",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Slider",
+      "webviewSafe": true
+    },
+    {
+      "category": "feedback",
+      "description": "Sonner component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=sonner",
+      "exports": [
+        "Sonner"
+      ],
+      "files": [
+        "components/ui/sonner.tsx"
+      ],
+      "installCommand": "npx tikxel add sonner",
+      "name": "sonner",
+      "registryDependencies": [
+        "icon",
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Sonner",
+      "webviewSafe": true
+    },
+    {
+      "category": "feedback",
+      "description": "Spinner component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=spinner",
+      "exports": [
+        "Spinner"
+      ],
+      "files": [
+        "components/ui/spinner.tsx"
+      ],
+      "installCommand": "npx tikxel add spinner",
+      "name": "spinner",
+      "registryDependencies": [
+        "icon",
+        "primitives"
+      ],
+      "skylineSafe": true,
+      "title": "Spinner",
+      "webviewSafe": true
+    },
+    {
+      "category": "navigation",
+      "description": "Steps component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=steps",
+      "exports": [
+        "Steps"
+      ],
+      "files": [
+        "components/ui/steps.tsx"
+      ],
+      "installCommand": "npx tikxel add steps",
+      "name": "steps",
+      "registryDependencies": [
+        "icon",
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Steps",
+      "webviewSafe": true
+    },
+    {
+      "category": "actions",
+      "description": "Swipe Action component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=swipe-action",
+      "exports": [
+        "SwipeAction"
+      ],
+      "files": [
+        "components/ui/swipe-action.tsx"
+      ],
+      "installCommand": "npx tikxel add swipe-action",
+      "name": "swipe-action",
+      "registryDependencies": [
+        "button",
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Swipe Action",
+      "webviewSafe": true
+    },
+    {
+      "category": "forms",
+      "description": "Switch component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=switch",
+      "exports": [
+        "Switch"
+      ],
+      "files": [
+        "components/ui/switch.tsx"
+      ],
+      "installCommand": "npx tikxel add switch",
+      "name": "switch",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Switch",
+      "webviewSafe": true
+    },
+    {
+      "category": "navigation",
+      "description": "TabBar component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=tab-bar",
+      "exports": [
+        "TabBar",
+        "TabBarItem"
+      ],
+      "files": [
+        "components/ui/tab-bar.tsx"
+      ],
+      "installCommand": "npx tikxel add tab-bar",
+      "name": "tab-bar",
+      "registryDependencies": [
+        "icon",
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "TabBar",
+      "webviewSafe": true
+    },
+    {
+      "category": "data-display",
+      "description": "Table component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=table",
+      "exports": [
+        "Table"
+      ],
+      "files": [
+        "components/ui/table.tsx"
+      ],
+      "installCommand": "npx tikxel add table",
+      "name": "table",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Table",
+      "webviewSafe": true
+    },
+    {
+      "category": "navigation",
+      "description": "Tabs component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=tabs",
+      "exports": [
+        "Tabs",
+        "getTabsState"
+      ],
+      "files": [
+        "components/ui/tabs.tsx",
+        "components/ui/tabs-state.ts"
+      ],
+      "installCommand": "npx tikxel add tabs",
+      "name": "tabs",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Tabs",
+      "webviewSafe": true
+    },
+    {
+      "category": "data-display",
+      "description": "Tag component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=tag",
+      "exports": [
+        "Tag",
+        "tagVariants"
+      ],
+      "files": [
+        "components/ui/tag.tsx"
+      ],
+      "installCommand": "npx tikxel add tag",
+      "name": "tag",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Tag",
+      "webviewSafe": true
+    },
+    {
+      "category": "forms",
+      "description": "Textarea component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=textarea",
+      "exports": [
+        "Textarea"
+      ],
+      "files": [
+        "components/ui/textarea.tsx"
+      ],
+      "installCommand": "npx tikxel add textarea",
+      "name": "textarea",
+      "registryDependencies": [
+        "primitives",
+        "variants"
+      ],
+      "skylineSafe": true,
+      "title": "Textarea",
+      "webviewSafe": true
+    },
+    {
+      "category": "feedback",
+      "description": "Toast component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=toast",
+      "exports": [
+        "Toast",
+        "ToastDescription",
+        "ToastTitle",
+        "ToastViewport"
+      ],
+      "files": [
+        "components/ui/toast.tsx"
+      ],
+      "installCommand": "npx tikxel add toast",
+      "name": "toast",
+      "registryDependencies": [
+        "icon",
+        "primitives"
+      ],
+      "skylineSafe": true,
+      "title": "Toast",
+      "webviewSafe": true
+    },
+    {
+      "category": "overlays",
+      "description": "Tooltip component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=tooltip",
+      "exports": [
+        "Tooltip"
+      ],
+      "files": [
+        "components/ui/tooltip.tsx"
+      ],
+      "installCommand": "npx tikxel add tooltip",
+      "name": "tooltip",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Tooltip",
+      "webviewSafe": true
+    },
+    {
+      "category": "actions",
+      "description": "Toggle component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=toggle",
+      "exports": [
+        "Toggle"
+      ],
+      "files": [
+        "components/ui/toggle.tsx"
+      ],
+      "installCommand": "npx tikxel add toggle",
+      "name": "toggle",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Toggle",
+      "webviewSafe": true
+    },
+    {
+      "category": "actions",
+      "description": "Toggle Group component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=toggle-group",
+      "exports": [
+        "ToggleGroup"
+      ],
+      "files": [
+        "components/ui/toggle-group.tsx"
+      ],
+      "installCommand": "npx tikxel add toggle-group",
+      "name": "toggle-group",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Toggle Group",
+      "webviewSafe": true
+    },
+    {
+      "category": "data-display",
+      "description": "Timeline component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=timeline",
+      "exports": [
+        "Timeline"
+      ],
+      "files": [
+        "components/ui/timeline.tsx"
+      ],
+      "installCommand": "npx tikxel add timeline",
+      "name": "timeline",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Timeline",
+      "webviewSafe": true
+    },
+    {
+      "category": "data-display",
+      "description": "Typography component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=typography",
+      "exports": [
+        "Typography"
+      ],
+      "files": [
+        "components/ui/typography.tsx"
+      ],
+      "installCommand": "npx tikxel add typography",
+      "name": "typography",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Typography",
+      "webviewSafe": true
+    }
+  ],
+  "name": "tikxel",
+  "registryItemCount": 101,
+  "version": "0.1.0"
+}

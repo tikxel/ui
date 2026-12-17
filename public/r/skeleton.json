@@ -1,0 +1,22 @@
+{
+  "$schema": "https://tikxel.github.io/ui/r/schema.json",
+  "category": "feedback",
+  "description": "Skeleton component adapted for Taro React WeChat mini programs.",
+  "docsUrl": "https://tikxel.github.io/ui/components/?name=skeleton",
+  "files": [
+    {
+      "content": "import { cn } from \"../../lib/cn\"\nimport { Box, type BoxProps } from \"./primitives\"\n\nexport function Skeleton({ className, ...props }: BoxProps) {\n  return <Box className={cn(\"tikxel-pulse rounded-md bg-muted opacity-70\", className)} {...props} />\n}\n",
+      "path": "components/ui/skeleton.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "name": "skeleton",
+  "registryDependencies": [
+    "primitives",
+    "state"
+  ],
+  "skylineSafe": true,
+  "title": "Skeleton",
+  "type": "registry:ui",
+  "webviewSafe": true
+}

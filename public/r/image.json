@@ -1,0 +1,23 @@
+{
+  "$schema": "https://tikxel.github.io/ui/r/schema.json",
+  "category": "data-display",
+  "description": "Image component adapted for Taro React WeChat mini programs.",
+  "docsUrl": "https://tikxel.github.io/ui/components/?name=image",
+  "files": [
+    {
+      "content": "import * as React from \"react\"\nimport { Image as TaroImage } from \"./primitives/taro\"\n\nimport { cn } from \"../../lib/cn\"\nimport { Box, Text } from \"./primitives\"\nimport { Icon } from \"./icon\"\n\nexport type ImageProps = React.ComponentProps<typeof TaroImage> & {\n  /** Compact artwork keeps its box on error without a full empty state. */\n  decorative?: boolean\n  errorText?: string\n  fallbackClassName?: string\n  fallbackText?: string\n  rounded?: boolean\n  status?: \"normal\" | \"empty\" | \"error\"\n}\n\nexport function Image({\n  className,\n  decorative = false,\n  errorText = \"加载失败\",\n  fallbackClassName,\n  fallbackText = \"暂无图片\",\n  mode = \"aspectFill\",\n  onError,\n  onLoad,\n  rounded = true,\n  status,\n  ...props\n}: ImageProps) {\n  const sourceKey = `${String(props.src ?? \"\")}:${status ?? \"\"}`\n  const [failedKey, setFailedKey] = React.useState<string | null>(null)\n  const failed = failedKey === sourceKey\n\n  const isError = status === \"error\" || failed\n  const isEmpty = status === \"empty\" || !props.src\n\n  if (isError || isEmpty) {\n    const state = isError ? \"error\" : \"empty\"\n    if (decorative) {\n      return <Box aria-hidden=\"true\" className={cn(\"shrink-0\", className, fallbackClassName)} style={props.style} data-state={state} />\n    }\n    return (\n      <Box\n        className={cn(\n          \"box-border flex h-20 w-full flex-col items-center justify-center gap-1 overflow-hidden bg-muted text-muted-foreground\",\n          rounded && \"rounded-md\",\n          className,\n          fallbackClassName\n        )}\n        style={props.style}\n        data-state={state}\n      >\n        <Icon name={isError ? \"alert-circle\" : \"image\"} size=\"lg\" tone={isError ? \"destructive\" : \"muted\"} />\n        <Text className={cn(\"text-xs\", isError ? \"text-destructive\" : \"text-muted-foreground\")}>\n          {isError ? errorText : fallbackText}\n        </Text>\n      </Box>\n    )\n  }\n\n  return (\n    <TaroImage\n      className={cn(\n        \"tikxel-image block w-full\",\n        !decorative && \"bg-muted text-muted-foreground\",\n        rounded && \"rounded-md\",\n        className\n      )}\n      data-state=\"loaded\"\n      mode={mode}\n      onError={(event) => {\n        setFailedKey(sourceKey)\n        onError?.(event)\n      }}\n      onLoad={(event) => {\n        setFailedKey(null)\n        onLoad?.(event)\n      }}\n      {...props}\n    />\n  )\n}\n",
+      "path": "components/ui/image.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "name": "image",
+  "registryDependencies": [
+    "icon",
+    "primitives",
+    "state"
+  ],
+  "skylineSafe": true,
+  "title": "Image",
+  "type": "registry:ui",
+  "webviewSafe": true
+}

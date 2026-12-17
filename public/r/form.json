@@ -1,0 +1,22 @@
+{
+  "$schema": "https://tikxel.github.io/ui/r/schema.json",
+  "category": "forms",
+  "description": "Form component adapted for Taro React WeChat mini programs.",
+  "docsUrl": "https://tikxel.github.io/ui/components/?name=form",
+  "files": [
+    {
+      "content": "import * as React from \"react\"\nimport { Form as TaroForm } from \"./primitives/taro\"\n\nimport { cn } from \"../../lib/cn\"\nimport { Box, type BoxProps } from \"./primitives\"\n\nexport type FormProps = React.ComponentProps<typeof TaroForm> & {\n  invalid?: boolean\n}\n\nfunction FormRoot({ className, invalid, ...props }: FormProps) {\n  return (\n    <TaroForm\n      className={cn(\"flex flex-col gap-3\", className)}\n      data-invalid={invalid ? \"\" : undefined}\n      data-state={invalid ? \"invalid\" : \"default\"}\n      {...props}\n    />\n  )\n}\n\nexport type FormItemProps = BoxProps & {\n  invalid?: boolean\n}\n\nfunction FormItem({ className, invalid, ...props }: FormItemProps) {\n  return (\n    <Box\n      className={cn(\"flex flex-col gap-2\", className)}\n      data-invalid={invalid ? \"\" : undefined}\n      data-state={invalid ? \"invalid\" : \"default\"}\n      {...props}\n    />\n  )\n}\n\nexport type FormActionsProps = BoxProps\n\nfunction FormActions({ className, ...props }: FormActionsProps) {\n  return <Box className={cn(\"flex flex-row gap-2\", className)} {...props} />\n}\n\nexport const Form = Object.assign(FormRoot, {\n  Actions: FormActions,\n  Item: FormItem\n})\n",
+      "path": "components/ui/form.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "name": "form",
+  "registryDependencies": [
+    "primitives",
+    "state"
+  ],
+  "skylineSafe": true,
+  "title": "Form",
+  "type": "registry:ui",
+  "webviewSafe": true
+}

@@ -1,0 +1,173 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --site-bg: #fafbfc;
+  --site-surface: #ffffff;
+  --site-surface-subtle: #f1f5f9;
+  --site-border: #e2e8f0;
+  --site-border-strong: #cbd5e1;
+  --site-ink: #0b1220;
+  --site-ink-secondary: #475569;
+  --site-ink-muted: #64748b;
+  --site-accent: #2563eb;
+  --site-accent-hover: #1d4ed8;
+  --site-accent-soft: #eff6ff;
+  --site-teal: #0d9488;
+  --site-teal-soft: #f0fdfa;
+  --site-code-bg: #0f172a;
+  --site-code-fg: #e2e8f0;
+}
+
+.dark {
+  --site-bg: #070b14;
+  --site-surface: #0d1322;
+  --site-surface-subtle: #141d31;
+  --site-border: #1e293b;
+  --site-border-strong: #334155;
+  --site-ink: #f8fafc;
+  --site-ink-secondary: #cbd5e1;
+  --site-ink-muted: #94a3b8;
+  --site-accent: #3b82f6;
+  --site-accent-hover: #60a5fa;
+  --site-accent-soft: #172554;
+  --site-teal: #14b8a6;
+  --site-teal-soft: #042f2e;
+  --site-code-bg: #050810;
+  --site-code-fg: #e2e8f0;
+}
+
+html {
+  background-color: var(--site-bg);
+  color: var(--site-ink);
+  scroll-behavior: smooth;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-color: var(--site-bg);
+  color: var(--site-ink);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  min-height: 100vh;
+}
+
+::selection {
+  background-color: var(--site-accent);
+  color: #ffffff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--site-accent);
+  outline-offset: 2px;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--site-border-strong);
+  border-radius: 999px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Live WeChat Mini Program Simulator Themes (1:1 parity with packages/ui/src/styles/tokens.css) */
+.sim-theme-default {
+  --sim-bg: hsl(0 0% 100%);
+  --sim-fg: hsl(222 47% 11%);
+  --sim-card: hsl(0 0% 100%);
+  --sim-primary: hsl(221 83% 53%);
+  --sim-primary-fg: hsl(0 0% 100%);
+  --sim-secondary: hsl(210 40% 96%);
+  --sim-secondary-fg: hsl(222 47% 11%);
+  --sim-muted: hsl(210 40% 96%);
+  --sim-muted-fg: hsl(215 19% 40%);
+  --sim-accent: hsl(174 62% 47%);
+  --sim-destructive: hsl(0 72% 42%);
+  --sim-border: hsl(214 32% 91%);
+}
+
+.sim-theme-dark {
+  --sim-bg: hsl(222 47% 8%);
+  --sim-fg: hsl(210 40% 96%);
+  --sim-card: hsl(222 42% 11%);
+  --sim-primary: hsl(217 91% 60%);
+  --sim-primary-fg: hsl(222 47% 11%);
+  --sim-secondary: hsl(217 33% 18%);
+  --sim-secondary-fg: hsl(210 40% 96%);
+  --sim-muted: hsl(217 33% 18%);
+  --sim-muted-fg: hsl(215 20% 65%);
+  --sim-accent: hsl(174 62% 47%);
+  --sim-destructive: hsl(0 72% 51%);
+  --sim-border: hsl(217 33% 22%);
+}
+
+.sim-theme-ocean {
+  --sim-bg: hsl(204 33% 97%);
+  --sim-fg: hsl(218 39% 11%);
+  --sim-card: hsl(0 0% 100%);
+  --sim-primary: hsl(214 84% 56%);
+  --sim-primary-fg: hsl(0 0% 100%);
+  --sim-secondary: hsl(210 40% 94%);
+  --sim-secondary-fg: hsl(218 39% 11%);
+  --sim-muted: hsl(210 40% 94%);
+  --sim-muted-fg: hsl(215 20% 42%);
+  --sim-accent: hsl(158 64% 45%);
+  --sim-destructive: hsl(0 72% 42%);
+  --sim-border: hsl(214 32% 86%);
+}
+
+.sim-theme-emerald {
+  --sim-bg: hsl(150 25% 97%);
+  --sim-fg: hsl(160 40% 10%);
+  --sim-card: hsl(0 0% 100%);
+  --sim-primary: hsl(158 64% 40%);
+  --sim-primary-fg: hsl(0 0% 100%);
+  --sim-secondary: hsl(152 32% 92%);
+  --sim-secondary-fg: hsl(160 40% 10%);
+  --sim-muted: hsl(152 32% 92%);
+  --sim-muted-fg: hsl(160 16% 42%);
+  --sim-accent: hsl(190 72% 42%);
+  --sim-destructive: hsl(0 72% 42%);
+  --sim-border: hsl(152 28% 85%);
+}
+
+.sim-theme-violet {
+  --sim-bg: hsl(260 30% 98%);
+  --sim-fg: hsl(262 45% 12%);
+  --sim-card: hsl(0 0% 100%);
+  --sim-primary: hsl(262 83% 58%);
+  --sim-primary-fg: hsl(0 0% 100%);
+  --sim-secondary: hsl(260 35% 93%);
+  --sim-secondary-fg: hsl(262 45% 12%);
+  --sim-muted: hsl(260 35% 93%);
+  --sim-muted-fg: hsl(260 16% 44%);
+  --sim-accent: hsl(330 80% 56%);
+  --sim-destructive: hsl(0 72% 42%);
+  --sim-border: hsl(260 28% 87%);
+}
+
+.sim-theme-warm {
+  --sim-bg: hsl(36 60% 97%);
+  --sim-fg: hsl(24 36% 14%);
+  --sim-card: hsl(0 0% 100%);
+  --sim-primary: hsl(18 88% 56%);
+  --sim-primary-fg: hsl(0 0% 100%);
+  --sim-secondary: hsl(34 48% 90%);
+  --sim-secondary-fg: hsl(24 36% 14%);
+  --sim-muted: hsl(34 48% 90%);
+  --sim-muted-fg: hsl(24 18% 40%);
+  --sim-accent: hsl(190 72% 42%);
+  --sim-destructive: hsl(0 72% 42%);
+  --sim-border: hsl(32 40% 82%);
+}

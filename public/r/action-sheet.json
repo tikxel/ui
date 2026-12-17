@@ -1,0 +1,22 @@
+{
+  "$schema": "https://tikxel.github.io/ui/r/schema.json",
+  "category": "overlays",
+  "description": "Action Sheet component adapted for Taro React WeChat mini programs.",
+  "docsUrl": "https://tikxel.github.io/ui/components/?name=action-sheet",
+  "files": [
+    {
+      "content": "import * as React from \"react\"\n\nimport { cn } from \"../../lib/cn\"\nimport { Box, Pressable, Text, type BoxProps } from \"./primitives\"\nimport { Layer } from \"./primitives/layer\"\n\nexport type ActionSheetState = \"open\" | \"closed\"\n\nexport function getActionSheetState(open: boolean): ActionSheetState {\n  return open ? \"open\" : \"closed\"\n}\n\nexport type ActionSheetAction = {\n  label: React.ReactNode\n  value: string\n  destructive?: boolean\n  disabled?: boolean\n  onSelect?: (value: string) => void\n}\n\nexport type ActionSheetProps = BoxProps & {\n  open?: boolean\n  title?: React.ReactNode\n  description?: React.ReactNode\n  actions: ActionSheetAction[]\n  cancelText?: React.ReactNode\n  onOpenChange?: (open: boolean) => void\n}\n\nexport function ActionSheet({\n  className,\n  open = false,\n  title,\n  description,\n  actions,\n  cancelText = \"Cancel\",\n  onOpenChange,\n  ...props\n}: ActionSheetProps) {\n  if (!open) return null\n\n  return (\n    <Layer.Root side=\"bottom\">\n      <Layer.Backdrop onClick={() => onOpenChange?.(false)} />\n      <Layer.Content className={cn(\"p-3\", className)} side=\"bottom\" {...props}>\n        {title || description ? (\n          <Box className=\"flex flex-col gap-1 px-2.5 py-1.5\">\n            {title ? <Text className=\"text-base font-semibold text-foreground\">{title}</Text> : null}\n            {description ? (\n              <Text className=\"text-sm text-muted-foreground\">{description}</Text>\n            ) : null}\n          </Box>\n        ) : null}\n\n        <Box className=\"flex flex-col gap-1.5\">\n          {actions.map((action) => (\n            <Pressable\n              className={cn(\n                \"flex min-h-control-md flex-row items-center justify-center rounded-md bg-secondary px-3\",\n                action.destructive && \"bg-destructive\"\n              )}\n              data-destructive={action.destructive ? \"\" : undefined}\n              data-disabled={action.disabled ? \"true\" : undefined}\n              disabled={action.disabled}\n              key={action.value}\n              onClick={() => {\n                if (action.disabled) return\n                action.onSelect?.(action.value)\n                onOpenChange?.(false)\n              }}\n            >\n              <Text\n                className={cn(\n                  \"text-base text-secondary-foreground\",\n                  action.destructive && \"text-destructive-foreground\",\n                  action.disabled && \"text-muted-foreground\"\n                )}\n              >\n                {action.label}\n              </Text>\n            </Pressable>\n          ))}\n          <Pressable\n            className=\"flex min-h-control-md flex-row items-center justify-center rounded-md bg-background px-3\"\n            onClick={() => onOpenChange?.(false)}\n          >\n            <Text className=\"text-base text-foreground\">{cancelText}</Text>\n          </Pressable>\n        </Box>\n      </Layer.Content>\n    </Layer.Root>\n  )\n}\n",
+      "path": "components/ui/action-sheet.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "name": "action-sheet",
+  "registryDependencies": [
+    "layer",
+    "state"
+  ],
+  "skylineSafe": true,
+  "title": "Action Sheet",
+  "type": "registry:ui",
+  "webviewSafe": true
+}

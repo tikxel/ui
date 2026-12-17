@@ -1,0 +1,22 @@
+{
+  "$schema": "https://tikxel.github.io/ui/r/schema.json",
+  "category": "forms",
+  "description": "Range component adapted for Taro React WeChat mini programs.",
+  "docsUrl": "https://tikxel.github.io/ui/components/?name=range",
+  "files": [
+    {
+      "content": "import { Slider as TaroSlider } from \"./primitives/taro\"\nimport { cn } from \"../../lib/cn\"\nimport { useControllableState } from \"../../lib/use-controllable-state\"\nimport { Box, Text, type BoxProps } from \"./primitives\"\n\nexport type RangeValue = [number, number]\n\nexport type RangeProps = BoxProps & {\n  defaultValue?: RangeValue\n  disabled?: boolean\n  max?: number\n  min?: number\n  onValueChange?: (value: RangeValue) => void\n  value?: RangeValue\n}\n\nexport function normalizeRange(value: RangeValue, min: number, max: number): RangeValue {\n  const first = Math.min(Math.max(value[0], min), max)\n  const second = Math.min(Math.max(value[1], min), max)\n  return first <= second ? [first, second] : [second, first]\n}\n\nexport function Range({\n  className,\n  defaultValue = [25, 75],\n  disabled = false,\n  max = 100,\n  min = 0,\n  onValueChange,\n  value,\n  ...props\n}: RangeProps) {\n  const [rawValue, setRawValue] = useControllableState({\n    value,\n    defaultValue,\n    onChange: onValueChange\n  })\n  const currentValue = normalizeRange(rawValue, min, max)\n\n  return (\n    <Box\n      className={cn(\n        \"flex min-h-18 flex-col justify-center gap-2 text-foreground\",\n        disabled && \"opacity-60\",\n        className\n      )}\n      data-disabled={disabled ? \"true\" : undefined}\n      data-state=\"default\"\n      data-value={`${currentValue[0]}-${currentValue[1]}`}\n      {...props}\n    >\n      <Box className=\"flex flex-row items-center justify-between\">\n        <Text className=\"text-sm text-muted-foreground\">{currentValue[0]}</Text>\n        <Text className=\"text-sm text-muted-foreground\">{currentValue[1]}</Text>\n      </Box>\n      <TaroSlider\n        disabled={disabled}\n        max={max}\n        min={min}\n        onChange={(event) => setRawValue(normalizeRange([Number(event.detail.value), currentValue[1]], min, max))}\n        value={currentValue[0]}\n      />\n      <TaroSlider\n        disabled={disabled}\n        max={max}\n        min={min}\n        onChange={(event) => setRawValue(normalizeRange([currentValue[0], Number(event.detail.value)], min, max))}\n        value={currentValue[1]}\n      />\n    </Box>\n  )\n}\n",
+      "path": "components/ui/range.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "name": "range",
+  "registryDependencies": [
+    "primitives",
+    "state"
+  ],
+  "skylineSafe": true,
+  "title": "Range",
+  "type": "registry:ui",
+  "webviewSafe": true
+}

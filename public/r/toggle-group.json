@@ -1,0 +1,22 @@
+{
+  "$schema": "https://tikxel.github.io/ui/r/schema.json",
+  "category": "actions",
+  "description": "Toggle Group component adapted for Taro React WeChat mini programs.",
+  "docsUrl": "https://tikxel.github.io/ui/components/?name=toggle-group",
+  "files": [
+    {
+      "content": "import { cn } from \"../../lib/cn\"\nimport { createStrictContext } from \"../../lib/create-strict-context\"\nimport { CONTROL_MIN_HEIGHT_CLASSES, normalizeSize, TEXT_SIZE_CLASSES, type TikxelSize } from \"../../lib/size\"\nimport { useControllableState } from \"../../lib/use-controllable-state\"\nimport { Box, Pressable, Text, type BoxProps, type PressableProps } from \"./primitives\"\n\nexport type ToggleGroupState = \"on\" | \"off\"\n\nexport function getToggleGroupState(\n  value: string,\n  currentValue: string | undefined\n): ToggleGroupState {\n  return value === currentValue ? \"on\" : \"off\"\n}\n\ntype ToggleGroupContextValue = {\n  size: TikxelSize\n  value?: string\n  setValue: (value: string) => void\n}\n\nconst [ToggleGroupProvider, useToggleGroupContext] =\n  createStrictContext<ToggleGroupContextValue>(\"ToggleGroup\")\n\nexport type ToggleGroupRootProps = BoxProps & {\n  value?: string\n  defaultValue?: string\n  onValueChange?: (value: string) => void\n  size?: TikxelSize\n}\n\nfunction ToggleGroupRoot({\n  value,\n  defaultValue,\n  onValueChange,\n  size = \"default\",\n  className,\n  ...props\n}: ToggleGroupRootProps) {\n  const [currentValue, setValue] = useControllableState({\n    value,\n    defaultValue: defaultValue ?? \"\",\n    onChange: onValueChange\n  })\n\n  return (\n    <ToggleGroupProvider value={{ size, value: currentValue, setValue }}>\n      <Box\n        className={cn(\n          \"inline-flex flex-row items-center overflow-hidden rounded-lg border border-border\",\n          className\n        )}\n        data-size={normalizeSize(size)}\n        {...props}\n      />\n    </ToggleGroupProvider>\n  )\n}\n\nexport type ToggleGroupItemProps = PressableProps & {\n  value: string\n}\n\nfunction ToggleGroupItem({ children, className, value, onClick, ...props }: ToggleGroupItemProps) {\n  const context = useToggleGroupContext()\n  const state = getToggleGroupState(value, context.value)\n  const normalizedSize = normalizeSize(context.size)\n  const active = state === \"on\"\n\n  return (\n    <Pressable\n      className={cn(\n        \"flex flex-row items-center justify-center text-foreground\",\n        CONTROL_MIN_HEIGHT_CLASSES[normalizedSize],\n        active && \"bg-primary text-primary-foreground\",\n        className\n      )}\n      data-size={normalizedSize}\n      data-state={state}\n      onClick={(event) => {\n        onClick?.(event)\n        context.setValue(value)\n      }}\n      {...props}\n    >\n      {typeof children === \"string\" ? (\n        <Text\n          className={cn(\n            TEXT_SIZE_CLASSES[normalizedSize],\n            active ? \"text-primary-foreground\" : \"text-foreground\"\n          )}\n        >\n          {children}\n        </Text>\n      ) : (\n        children\n      )}\n    </Pressable>\n  )\n}\n\nexport const ToggleGroup = {\n  Root: ToggleGroupRoot,\n  Item: ToggleGroupItem\n}\n",
+      "path": "components/ui/toggle-group.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "name": "toggle-group",
+  "registryDependencies": [
+    "primitives",
+    "state"
+  ],
+  "skylineSafe": true,
+  "title": "Toggle Group",
+  "type": "registry:ui",
+  "webviewSafe": true
+}

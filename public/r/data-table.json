@@ -1,0 +1,21 @@
+{
+  "$schema": "https://tikxel.github.io/ui/r/schema.json",
+  "category": "data-display",
+  "description": "Data Table component adapted for Taro React WeChat mini programs.",
+  "docsUrl": "https://tikxel.github.io/ui/components/?name=data-table",
+  "files": [
+    {
+      "content": "import * as React from \"react\"\n\nimport { cn } from \"../../lib/cn\"\nimport { type BoxProps } from \"./primitives\"\nimport { Table } from \"./table\"\n\nexport type DataTableColumn = {\n  key: string\n  title: React.ReactNode\n}\n\nexport type DataTableRow = Record<string, React.ReactNode> & {\n  id: string\n  selected?: boolean\n}\n\nexport type DataTableProps = BoxProps & {\n  columns?: DataTableColumn[]\n  rows?: DataTableRow[]\n}\n\nfunction DataTableCompat({ columns = [], rows = [], ...props }: DataTableProps) {\n  return (\n    <DataTableRoot {...props}>\n      <DataTableHeader>\n        <DataTableRowView>\n          {columns.map((column) => (\n            <DataTableCell key={column.key}>{column.title}</DataTableCell>\n          ))}\n        </DataTableRowView>\n      </DataTableHeader>\n      {rows.map((row) => (\n        <DataTableRowView data-row-id={row.id} key={row.id} selected={row.selected}>\n          {columns.map((column) => (\n            <DataTableCell key={column.key}>{row[column.key]}</DataTableCell>\n          ))}\n        </DataTableRowView>\n      ))}\n    </DataTableRoot>\n  )\n}\n\nexport type DataTableRootProps = BoxProps\n\nfunction DataTableRoot({ className, ...props }: DataTableRootProps) {\n  return <Table.Root className={className} {...props} />\n}\n\nexport type DataTableHeaderProps = BoxProps\n\nfunction DataTableHeader({ className, ...props }: DataTableHeaderProps) {\n  return <Table.Header className={className} {...props} />\n}\n\nexport type DataTableRowProps = BoxProps & {\n  selected?: boolean\n}\n\nfunction DataTableRowView({ className, selected, ...props }: DataTableRowProps) {\n  return (\n    <Table.Row\n      className={cn(className)}\n      data-state={selected ? \"selected\" : \"default\"}\n      selected={selected}\n      {...props}\n    />\n  )\n}\n\nfunction DataTableCell(props: React.ComponentProps<typeof Table.Cell>) {\n  return <Table.Cell {...props} />\n}\n\nexport const DataTable = Object.assign(DataTableCompat, {\n  Root: DataTableRoot,\n  Header: DataTableHeader,\n  Row: DataTableRowView,\n  Cell: DataTableCell\n})\n",
+      "path": "components/ui/data-table.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "name": "data-table",
+  "registryDependencies": [
+    "table"
+  ],
+  "skylineSafe": true,
+  "title": "Data Table",
+  "type": "registry:ui",
+  "webviewSafe": true
+}

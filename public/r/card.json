@@ -1,0 +1,22 @@
+{
+  "$schema": "https://tikxel.github.io/ui/r/schema.json",
+  "category": "layout",
+  "description": "Card component adapted for Taro React WeChat mini programs.",
+  "docsUrl": "https://tikxel.github.io/ui/components/?name=card",
+  "files": [
+    {
+      "content": "// Composable surface container with explicit data-slot anatomy for Skyline and WebView.\nimport { cn } from \"../../lib/cn\"\nimport { Box, Text, type BoxProps, type TextProps } from \"./primitives\"\n\nexport function Card({ className, ...props }: BoxProps) {\n  return (\n    <Box\n      className={cn(\"box-border min-w-0 rounded-xl border border-border bg-card text-base text-card-foreground\", className)}\n      data-slot=\"card\"\n      {...props}\n    />\n  )\n}\n\nexport function CardHeader({ className, ...props }: BoxProps) {\n  return <Box className={cn(\"flex flex-col gap-1 p-3\", className)} data-slot=\"card-header\" {...props} />\n}\n\nexport function CardTitle({ className, ...props }: TextProps) {\n  return <Text className={cn(\"min-w-0 text-md font-semibold text-card-foreground\", className)} data-slot=\"card-title\" {...props} />\n}\n\nexport function CardDescription({ className, ...props }: TextProps) {\n  return <Text className={cn(\"text-sm text-muted-foreground\", className)} data-slot=\"card-description\" {...props} />\n}\n\nexport function CardContent({ className, ...props }: BoxProps) {\n  return <Box className={cn(\"p-3 pt-0\", className)} data-slot=\"card-content\" {...props} />\n}\n\nexport function CardFooter({ className, ...props }: BoxProps) {\n  return <Box className={cn(\"flex flex-row items-center gap-2 p-3 pt-0\", className)} data-slot=\"card-footer\" {...props} />\n}\n",
+      "path": "components/ui/card.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "name": "card",
+  "registryDependencies": [
+    "primitives",
+    "state"
+  ],
+  "skylineSafe": true,
+  "title": "Card",
+  "type": "registry:ui",
+  "webviewSafe": true
+}

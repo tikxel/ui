@@ -1,0 +1,23 @@
+{
+  "$schema": "https://tikxel.github.io/ui/r/schema.json",
+  "category": "forms",
+  "description": "Native Select component adapted for Taro React WeChat mini programs.",
+  "docsUrl": "https://tikxel.github.io/ui/components/?name=native-select",
+  "files": [
+    {
+      "content": "import { fieldBase } from \"../../lib/variants\"\nimport { CONTROL_MIN_HEIGHT_CLASSES, TEXT_SIZE_CLASSES, normalizeSize, type TikxelSize } from \"../../lib/size\"\nimport * as React from \"react\"\nimport { Picker as TaroPicker } from \"./primitives/taro\"\n\nimport { cn } from \"../../lib/cn\"\nimport { useControllableState } from \"../../lib/use-controllable-state\"\nimport { Box, Text, type BoxProps } from \"./primitives\"\n\nexport type NativeSelectOption = {\n  label: string\n  value: string\n}\n\nexport function getNativeSelectLabel(options: NativeSelectOption[], value?: string, placeholder = \"Select\") {\n  return options.find((option) => option.value === value)?.label ?? placeholder\n}\n\nexport type NativeSelectProps = Omit<React.ComponentProps<typeof TaroPicker>, \"mode\" | \"onChange\" | \"range\" | \"value\"> & {\n  defaultValue?: string\n  disabled?: boolean\n  invalid?: boolean\n  size?: TikxelSize\n  onChange?: (event: { detail: { value: number | string } }) => void\n  onValueChange?: (value: string) => void\n  options?: NativeSelectOption[]\n  placeholder?: string\n  value?: string\n}\n\nexport function NativeSelect({\n  children,\n  className,\n  defaultValue = \"\",\n  disabled,\n  invalid,\n  size,\n  onChange,\n  onValueChange,\n  options = [],\n  placeholder,\n  value,\n  ...props\n}: NativeSelectProps) {\n  const [currentValue, setValue] = useControllableState({\n    value,\n    defaultValue,\n    onChange: onValueChange\n  })\n  const selectedIndex = Math.max(0, options.findIndex((option) => option.value === currentValue))\n  const state = currentValue ? \"selected\" : \"placeholder\"\n\n  return (\n    <TaroPicker\n      className={cn(disabled && \"opacity-70\", className)}\n      aria-disabled={disabled ? \"true\" : undefined}\n      data-disabled={disabled ? \"true\" : undefined}\n      data-invalid={invalid ? \"true\" : undefined}\n      data-size={normalizeSize(size)}\n      data-state={state}\n      disabled={disabled}\n      mode=\"selector\"\n      onChange={(event) => {\n        const nextIndex = Number(event.detail.value)\n        const nextValue = options[nextIndex]?.value ?? \"\"\n        onChange?.({ detail: { value: event.detail.value } })\n        setValue(nextValue)\n      }}\n      range={options.map((option) => option.label)}\n      value={selectedIndex}\n      {...props}\n    >\n      {children ?? (\n        <NativeSelectTrigger size={size} disabled={disabled} invalid={invalid} state={state}>\n          <Text className={cn(\"min-w-0 flex-1 truncate\", TEXT_SIZE_CLASSES[normalizeSize(size)], currentValue && !disabled ? \"text-foreground\" : \"text-muted-foreground\")}>\n            {getNativeSelectLabel(options, currentValue, placeholder)}\n          </Text>\n        </NativeSelectTrigger>\n      )}\n    </TaroPicker>\n  )\n}\n\nexport type NativeSelectTriggerProps = BoxProps & {\n  disabled?: boolean\n  invalid?: boolean\n  size?: TikxelSize\n  state?: \"selected\" | \"placeholder\"\n}\n\nexport function NativeSelectTrigger({ className, disabled, invalid, size, state = \"placeholder\", ...props }: NativeSelectTriggerProps) {\n  return (\n    <Box\n      className={cn(\n        fieldBase, \"flex flex-row items-center justify-between gap-2\",\n        CONTROL_MIN_HEIGHT_CLASSES[normalizeSize(size)],\n        disabled && \"bg-muted text-muted-foreground\",\n        invalid && \"border-destructive\",\n        className\n      )}\n      aria-disabled={disabled ? \"true\" : undefined}\n      data-disabled={disabled ? \"true\" : undefined}\n      data-size={normalizeSize(size)}\n      data-state={state}\n      {...props}\n    />\n  )\n}\n",
+      "path": "components/ui/native-select.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "name": "native-select",
+  "registryDependencies": [
+    "primitives",
+    "state",
+    "variants"
+  ],
+  "skylineSafe": true,
+  "title": "Native Select",
+  "type": "registry:ui",
+  "webviewSafe": true
+}

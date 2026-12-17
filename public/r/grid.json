@@ -1,0 +1,22 @@
+{
+  "$schema": "https://tikxel.github.io/ui/r/schema.json",
+  "category": "layout",
+  "description": "Grid component adapted for Taro React WeChat mini programs.",
+  "docsUrl": "https://tikxel.github.io/ui/components/?name=grid",
+  "files": [
+    {
+      "content": "import * as React from \"react\"\n\nimport { cn } from \"../../lib/cn\"\nimport { Box, Pressable, type BoxProps, type PressableProps } from \"./primitives\"\n\nexport type GridColumns = 2 | 3 | 4\n\nconst gridColumnClasses: Record<GridColumns, string> = {\n  2: \"tikxel-columns-2\",\n  3: \"tikxel-columns-3\",\n  4: \"tikxel-columns-4\"\n}\n\nconst gridItemWidthClasses: Record<GridColumns, string> = {\n  2: \"w-column-2\",\n  3: \"w-column-3\",\n  4: \"w-column-4\"\n}\n\nconst GridContext = React.createContext<GridColumns>(3)\n\nexport function getGridColumnClass(columns: GridColumns): string {\n  return gridColumnClasses[columns]\n}\n\nexport type GridProps = BoxProps & {\n  columns?: GridColumns\n}\n\nexport function Grid({ className, columns = 3, children, ...props }: GridProps) {\n  return (\n    <GridContext.Provider value={columns}>\n      <Box className={cn(\"flex flex-row flex-wrap gap-1.5\", getGridColumnClass(columns), className)} {...props}>\n        {children}\n      </Box>\n    </GridContext.Provider>\n  )\n}\n\nexport type GridItemProps = PressableProps & {\n  selected?: boolean\n}\n\nexport function GridItem({ className, selected, disabled, ...props }: GridItemProps) {\n  const columns = React.useContext(GridContext)\n\n  return (\n    <Pressable\n      className={cn(\n        \"box-border flex min-h-control-md flex-col items-center justify-center gap-1.5 rounded-md border border-border bg-card p-2.5 text-center text-foreground\",\n        gridItemWidthClasses[columns],\n        selected && \"border-primary bg-secondary\",\n        className\n      )}\n      data-disabled={disabled ? \"true\" : undefined}\n      data-state={selected ? \"selected\" : \"default\"}\n      disabled={disabled}\n      {...props}\n    />\n  )\n}\n",
+      "path": "components/ui/grid.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "name": "grid",
+  "registryDependencies": [
+    "primitives",
+    "state"
+  ],
+  "skylineSafe": true,
+  "title": "Grid",
+  "type": "registry:ui",
+  "webviewSafe": true
+}

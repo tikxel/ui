@@ -1,0 +1,22 @@
+{
+  "$schema": "https://tikxel.github.io/ui/r/schema.json",
+  "category": "data-display",
+  "description": "Typography component adapted for Taro React WeChat mini programs.",
+  "docsUrl": "https://tikxel.github.io/ui/components/?name=typography",
+  "files": [
+    {
+      "content": "// Map content hierarchy to shared type roles. The application supplies copy and semantic context.\nimport { cn } from \"../../lib/cn\"\nimport { Text, type TextProps } from \"./primitives\"\n\n/** Preserve per-slot class overrides without losing the text size when overriding a color. */\nfunction role(classes: string) {\n  return function TypographyText({ className, ...props }: TextProps) {\n    return <Text className={cn(classes, className)} {...props} />\n  }\n}\n\nexport const Typography = {\n  H1: role(\"text-xl font-semibold text-foreground\"),\n  H2: role(\"text-lg font-semibold text-foreground\"),\n  H3: role(\"text-md font-semibold text-foreground\"),\n  P: role(\"text-base text-foreground\"),\n  Muted: role(\"text-sm text-muted-foreground\"),\n  Caption: role(\"text-xs text-muted-foreground\")\n}\n",
+      "path": "components/ui/typography.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "name": "typography",
+  "registryDependencies": [
+    "primitives",
+    "state"
+  ],
+  "skylineSafe": true,
+  "title": "Typography",
+  "type": "registry:ui",
+  "webviewSafe": true
+}

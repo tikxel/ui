@@ -1,0 +1,22 @@
+{
+  "$schema": "https://tikxel.github.io/ui/r/schema.json",
+  "category": "data-display",
+  "description": "Article component adapted for Taro React WeChat mini programs.",
+  "docsUrl": "https://tikxel.github.io/ui/components/?name=article",
+  "files": [
+    {
+      "content": "import { cn } from \"../../lib/cn\"\nimport { Box, Text, type BoxProps, type TextProps } from \"./primitives\"\n\nexport type ArticleRootProps = BoxProps\n\nfunction ArticleRoot({ className, ...props }: ArticleRootProps) {\n  return (\n    <Box\n      className={cn(\"rounded-md bg-card p-3 text-card-foreground\", className)}\n      data-state=\"default\"\n      {...props}\n    />\n  )\n}\n\nexport type ArticleTitleProps = TextProps\n\nfunction ArticleTitle({ className, ...props }: ArticleTitleProps) {\n  return <Text className={cn(\"block text-base font-semibold text-foreground\", className)} {...props} />\n}\n\nexport type ArticleMetaProps = TextProps\n\nfunction ArticleMeta({ className, ...props }: ArticleMetaProps) {\n  return <Text className={cn(\"mt-1 block text-sm text-muted-foreground\", className)} {...props} />\n}\n\nexport type ArticleParagraphProps = TextProps\n\nfunction ArticleParagraph({ className, ...props }: ArticleParagraphProps) {\n  return <Text className={cn(\"mt-2 block text-sm leading-relaxed text-foreground\", className)} {...props} />\n}\n\nexport type ArticleSectionProps = BoxProps\n\nfunction ArticleSection({ className, ...props }: ArticleSectionProps) {\n  return <Box className={cn(\"mt-4 flex flex-col gap-2\", className)} {...props} />\n}\n\nexport const Article = {\n  Root: ArticleRoot,\n  Title: ArticleTitle,\n  Meta: ArticleMeta,\n  Paragraph: ArticleParagraph,\n  Section: ArticleSection\n}\n",
+      "path": "components/ui/article.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "name": "article",
+  "registryDependencies": [
+    "primitives",
+    "state"
+  ],
+  "skylineSafe": true,
+  "title": "Article",
+  "type": "registry:ui",
+  "webviewSafe": true
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://tikxel.github.io/ui/r/schema.json",
+  "category": "data-display",
+  "description": "Item component adapted for Taro React WeChat mini programs.",
+  "docsUrl": "https://tikxel.github.io/ui/components/?name=item",
+  "files": [
+    {
+      "content": "import { cn } from \"../../lib/cn\"\nimport { Box, Pressable, Text, type BoxProps, type PressableProps, type TextProps } from \"./primitives\"\n\nexport type ItemState = \"default\" | \"selected\" | \"disabled\"\n\nexport function getItemState({\n  selected,\n  disabled\n}: {\n  selected?: boolean\n  disabled?: boolean\n}): ItemState {\n  if (disabled) return \"disabled\"\n  if (selected) return \"selected\"\n  return \"default\"\n}\n\nexport type ItemProps = PressableProps & {\n  selected?: boolean\n}\n\nexport function Item({ className, selected, disabled, ...props }: ItemProps) {\n  const state = getItemState({ selected, disabled })\n\n  return (\n    <Pressable\n      className={cn(\n        \"flex min-h-control-md flex-row items-center gap-3 rounded-md border border-border bg-card px-3 py-2 text-foreground\",\n        state === \"selected\" && \"border-primary bg-secondary\",\n        className\n      )}\n      data-disabled={disabled ? \"true\" : undefined}\n      data-state={state}\n      disabled={disabled}\n      {...props}\n    />\n  )\n}\n\nexport type ItemGroupProps = BoxProps\n\nexport function ItemGroup({ className, ...props }: ItemGroupProps) {\n  return <Box className={cn(\"flex flex-col gap-2\", className)} {...props} />\n}\n\nexport type ItemContentProps = BoxProps\n\nexport function ItemContent({ className, ...props }: ItemContentProps) {\n  return <Box className={cn(\"flex flex-1 flex-col gap-1\", className)} {...props} />\n}\n\nexport type ItemTitleProps = TextProps\n\nexport function ItemTitle({ className, ...props }: ItemTitleProps) {\n  return <Text className={cn(\"text-sm font-medium text-foreground\", className)} {...props} />\n}\n\nexport type ItemDescriptionProps = TextProps\n\nexport function ItemDescription({ className, ...props }: ItemDescriptionProps) {\n  return (\n    <Text className={cn(\"text-sm text-muted-foreground\", className)} {...props} />\n  )\n}\n\nexport type ItemMediaProps = BoxProps\n\nexport function ItemMedia({ className, ...props }: ItemMediaProps) {\n  return (\n    <Box\n      className={cn(\n        \"flex flex-row h-9 w-9 items-center justify-center rounded-md bg-muted text-muted-foreground\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nexport type ItemActionsProps = BoxProps\n\nexport function ItemActions({ className, ...props }: ItemActionsProps) {\n  return <Box className={cn(\"flex flex-row items-center gap-2\", className)} {...props} />\n}\n",
+      "path": "components/ui/item.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "name": "item",
+  "registryDependencies": [
+    "primitives",
+    "state"
+  ],
+  "skylineSafe": true,
+  "title": "Item",
+  "type": "registry:ui",
+  "webviewSafe": true
+}

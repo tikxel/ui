@@ -1,0 +1,22 @@
+{
+  "$schema": "https://tikxel.github.io/ui/r/schema.json",
+  "category": "actions",
+  "description": "Toggle component adapted for Taro React WeChat mini programs.",
+  "docsUrl": "https://tikxel.github.io/ui/components/?name=toggle",
+  "files": [
+    {
+      "content": "import { cn } from \"../../lib/cn\"\nimport { CONTROL_MIN_HEIGHT_CLASSES, normalizeSize, TEXT_SIZE_CLASSES, type TikxelSize } from \"../../lib/size\"\nimport { useControllableState } from \"../../lib/use-controllable-state\"\nimport { Pressable, Text, type PressableProps } from \"./primitives\"\n\nexport type ToggleState = \"on\" | \"off\"\n\nexport function getToggleState(pressed: boolean): ToggleState {\n  return pressed ? \"on\" : \"off\"\n}\n\nexport type ToggleProps = PressableProps & {\n  pressed?: boolean\n  defaultPressed?: boolean\n  onPressedChange?: (pressed: boolean) => void\n  size?: TikxelSize\n}\n\nexport function Toggle({\n  children,\n  className,\n  pressed,\n  defaultPressed = false,\n  onPressedChange,\n  size = \"default\",\n  disabled,\n  onClick,\n  ...props\n}: ToggleProps) {\n  const [currentPressed, setPressed] = useControllableState({\n    value: pressed,\n    defaultValue: defaultPressed,\n    onChange: onPressedChange\n  })\n  const normalizedSize = normalizeSize(size)\n\n  return (\n    <Pressable\n      className={cn(\n        \"inline-flex flex-row items-center justify-center rounded-md text-foreground\",\n        CONTROL_MIN_HEIGHT_CLASSES[normalizedSize],\n        currentPressed && \"bg-primary text-primary-foreground\",\n        className\n      )}\n      data-disabled={disabled ? \"true\" : undefined}\n      data-size={normalizedSize}\n      data-state={getToggleState(currentPressed)}\n      disabled={disabled}\n      onClick={(event) => {\n        onClick?.(event)\n        setPressed(!currentPressed)\n      }}\n      {...props}\n    >\n      {typeof children === \"string\" ? (\n        <Text\n          className={cn(\n            TEXT_SIZE_CLASSES[normalizedSize],\n            currentPressed ? \"text-primary-foreground\" : \"text-foreground\"\n          )}\n        >\n          {children}\n        </Text>\n      ) : (\n        children\n      )}\n    </Pressable>\n  )\n}\n",
+      "path": "components/ui/toggle.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "name": "toggle",
+  "registryDependencies": [
+    "primitives",
+    "state"
+  ],
+  "skylineSafe": true,
+  "title": "Toggle",
+  "type": "registry:ui",
+  "webviewSafe": true
+}

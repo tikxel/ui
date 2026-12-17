@@ -1,0 +1,22 @@
+{
+  "$schema": "https://tikxel.github.io/ui/r/schema.json",
+  "category": "navigation",
+  "description": "Segmented Control component adapted for Taro React WeChat mini programs.",
+  "docsUrl": "https://tikxel.github.io/ui/components/?name=segmented-control",
+  "files": [
+    {
+      "content": "import { cn } from \"../../lib/cn\"\nimport { createStrictContext } from \"../../lib/create-strict-context\"\nimport { CONTROL_HEIGHT, normalizeSize, TEXT_SIZE_CLASSES, type TikxelSize } from \"../../lib/size\"\nimport { useControllableState } from \"../../lib/use-controllable-state\"\nimport { Box, Pressable, Text, type BoxProps, type PressableProps } from \"./primitives\"\n\nexport type SegmentedControlState = \"active\" | \"inactive\"\n\nexport function getSegmentedControlState(value: string, currentValue: string | undefined): SegmentedControlState {\n  return value === currentValue ? \"active\" : \"inactive\"\n}\n\nexport type SegmentedControlRootProps = BoxProps & {\n  defaultValue?: string\n  onValueChange?: (value: string) => void\n  size?: TikxelSize\n  value?: string\n}\n\ntype SegmentedControlContextValue = {\n  setValue: (value: string) => void\n  size: TikxelSize\n  value?: string\n}\n\nconst [SegmentedControlProvider, useSegmentedControlContext] =\n  createStrictContext<SegmentedControlContextValue>(\"SegmentedControl\")\n\nfunction SegmentedControlRoot({\n  className,\n  defaultValue,\n  onValueChange,\n  size = \"default\",\n  value,\n  ...props\n}: SegmentedControlRootProps) {\n  const [currentValue, setValue] = useControllableState({\n    value,\n    defaultValue: defaultValue ?? \"\",\n    onChange: onValueChange\n  })\n  const normalizedSize = normalizeSize(size)\n\n  return (\n    <SegmentedControlProvider value={{ setValue, size, value: currentValue }}>\n      <Box\n        className={cn(\n          \"flex w-full flex-row gap-1 overflow-hidden rounded-md bg-muted p-0.5\",\n          CONTROL_HEIGHT[normalizedSize],\n          className\n        )}\n        data-size={normalizedSize}\n        data-value={currentValue}\n        {...props}\n      />\n    </SegmentedControlProvider>\n  )\n}\n\nexport type SegmentedControlItemProps = PressableProps & {\n  value: string\n}\n\nfunction SegmentedControlItem({\n  children,\n  className,\n  onClick,\n  value,\n  ...props\n}: SegmentedControlItemProps) {\n  const context = useSegmentedControlContext()\n  const state = getSegmentedControlState(value, context.value)\n  const normalizedSize = normalizeSize(context.size)\n\n  return (\n    <Pressable\n      className={cn(\n        \"flex flex-row min-w-0 flex-1 items-center self-stretch justify-center rounded-sm px-1 text-center text-muted-foreground\",\n        TEXT_SIZE_CLASSES[normalizedSize],\n        state === \"active\" && \"bg-card text-foreground\",\n        className\n      )}\n      data-state={state}\n      onClick={(event) => {\n        onClick?.(event)\n        context.setValue(value)\n      }}\n      {...props}\n    >\n      {typeof children === \"string\" ? (\n        <Text\n          className={cn(\n            TEXT_SIZE_CLASSES[normalizedSize],\n            state === \"active\" ? \"font-semibold text-foreground\" : \"text-muted-foreground\"\n          )}\n        >\n          {children}\n        </Text>\n      ) : (\n        children\n      )}\n    </Pressable>\n  )\n}\n\nexport const SegmentedControl = {\n  Root: SegmentedControlRoot,\n  Item: SegmentedControlItem\n}\n",
+      "path": "components/ui/segmented-control.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "name": "segmented-control",
+  "registryDependencies": [
+    "primitives",
+    "state"
+  ],
+  "skylineSafe": true,
+  "title": "Segmented Control",
+  "type": "registry:ui",
+  "webviewSafe": true
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://tikxel.github.io/ui/r/schema.json",
+  "category": "layout",
+  "description": "Collapsible component adapted for Taro React WeChat mini programs.",
+  "docsUrl": "https://tikxel.github.io/ui/components/?name=collapsible",
+  "files": [
+    {
+      "content": "import { cn } from \"../../lib/cn\"\nimport { createStrictContext } from \"../../lib/create-strict-context\"\nimport { useControllableState } from \"../../lib/use-controllable-state\"\nimport { Box, Pressable, type BoxProps, type PressableProps } from \"./primitives\"\n\nexport type CollapsibleState = \"open\" | \"closed\"\n\nexport function getCollapsibleState(open: boolean): CollapsibleState {\n  return open ? \"open\" : \"closed\"\n}\n\ntype CollapsibleContextValue = {\n  open: boolean\n  setOpen: (open: boolean) => void\n}\n\nconst [CollapsibleProvider, useCollapsibleContext] =\n  createStrictContext<CollapsibleContextValue>(\"Collapsible\")\n\nexport type CollapsibleRootProps = BoxProps & {\n  open?: boolean\n  defaultOpen?: boolean\n  onOpenChange?: (open: boolean) => void\n}\n\nfunction CollapsibleRoot({\n  className,\n  open,\n  defaultOpen = false,\n  onOpenChange,\n  ...props\n}: CollapsibleRootProps) {\n  const [currentOpen, setOpen] = useControllableState({\n    value: open,\n    defaultValue: defaultOpen,\n    onChange: onOpenChange\n  })\n  const state = getCollapsibleState(currentOpen)\n\n  return (\n    <CollapsibleProvider value={{ open: currentOpen, setOpen }}>\n      <Box className={cn(\"flex flex-col gap-2 text-foreground\", className)} data-state={state} {...props} />\n    </CollapsibleProvider>\n  )\n}\n\nexport type CollapsibleTriggerProps = PressableProps\n\nfunction CollapsibleTrigger({ className, onClick, ...props }: CollapsibleTriggerProps) {\n  const context = useCollapsibleContext()\n  const state = getCollapsibleState(context.open)\n\n  return (\n    <Pressable\n      className={cn(\n        \"flex min-h-control-md flex-row items-center justify-between rounded-md text-foreground\",\n        className\n      )}\n      data-state={state}\n      onClick={(event) => {\n        onClick?.(event)\n        context.setOpen(!context.open)\n      }}\n      {...props}\n    />\n  )\n}\n\nexport type CollapsibleContentProps = BoxProps\n\nfunction CollapsibleContent({ className, ...props }: CollapsibleContentProps) {\n  const context = useCollapsibleContext()\n  const state = getCollapsibleState(context.open)\n\n  if (!context.open) return null\n\n  return (\n    <Box\n      className={cn(\"text-sm text-muted-foreground\", className)}\n      data-state={state}\n      {...props}\n    />\n  )\n}\n\nexport const Collapsible = {\n  Root: CollapsibleRoot,\n  Trigger: CollapsibleTrigger,\n  Content: CollapsibleContent\n}\n",
+      "path": "components/ui/collapsible.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "name": "collapsible",
+  "registryDependencies": [
+    "primitives",
+    "state"
+  ],
+  "skylineSafe": true,
+  "title": "Collapsible",
+  "type": "registry:ui",
+  "webviewSafe": true
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://tikxel.github.io/ui/r/schema.json",
+  "category": "actions",
+  "description": "Button component adapted for Taro React WeChat mini programs.",
+  "docsUrl": "https://tikxel.github.io/ui/components/?name=button",
+  "files": [
+    {
+      "content": "// Share button presentation across Taro's native actions and pressable views. App policy stays in callbacks.\nimport type * as React from \"react\"\nimport type { VariantProps } from \"class-variance-authority\"\nimport { Button as TaroButton } from \"./primitives/taro\"\nimport { Pressable, type PressableProps } from \"./primitives\"\nimport { CONTROL_SQUARE } from \"../../lib/size\"\nimport { cn } from \"../../lib/cn\"\nimport { buttonVariants } from \"./button-variants\"\nimport { Icon } from \"./icon\"\n\nexport type ButtonShape = \"default\" | \"rounded\" | \"circle\"\ntype ButtonStyle = VariantProps<typeof buttonVariants> & {\n  className?: string\n  disabled?: boolean\n  full?: boolean\n  loading?: boolean\n  shape?: ButtonShape\n}\nexport type ButtonProps = Omit<React.ComponentProps<typeof TaroButton>, \"size\"> & ButtonStyle\nexport type ActionButtonProps = PressableProps & ButtonStyle\n\n/** Both hosts use the same intrinsic width, density, shape and state markers. */\nfunction surface({ className, disabled, full, loading, shape, size, variant }: ButtonStyle) {\n  const icon = size?.startsWith(\"icon\")\n  const density = size === \"xs\" || size === \"icon-xs\" ? \"xs\"\n    : size === \"icon-sm\" || size === \"sm\" ? \"sm\"\n    : size === \"icon-lg\" || size === \"lg\" ? \"lg\" : \"md\"\n  return {\n    className: cn(\n      buttonVariants({ variant: variant ?? \"default\", size: size ?? \"md\" }),\n      full && !icon && shape !== \"circle\" && \"w-full\",\n      shape === \"rounded\" && \"rounded-full\",\n      shape === \"circle\" && [\"rounded-full p-0\", density === \"xs\" ? \"size-control-xs\" : CONTROL_SQUARE[density]],\n      loading && \"ui-button-loading\",\n      disabled && \"ui-button-disabled\",\n      disabled && (variant === \"outline\" || variant === \"ghost\" || variant === \"link\") && \"text-muted-foreground\",\n      className\n    ),\n    \"data-disabled\": disabled ? \"true\" : undefined,\n    \"data-size\": density,\n    \"data-variant\": variant ?? \"default\",\n    \"data-loading\": loading ? \"true\" : undefined,\n    hoverClass: disabled || loading ? \"none\" : \"tikxel-pressable-hover\",\n    hoverStayTime: 70\n  }\n}\n\n/** Use the current variant's contrast pair even when the action is waiting on a request. */\nfunction spinner(variant: ButtonStyle[\"variant\"]) {\n  const tone = variant === \"link\" ? \"primary\"\n    : variant === \"outline\" || variant === \"ghost\" || variant === \"secondary\" ? \"foreground\" : \"primary-foreground\"\n  return <Icon className=\"tikxel-spin shrink-0\" data-slot=\"button-spinner\" name=\"loader-circle\" size=\"xs\" tone={tone} />\n}\n\n/** Use for form submission and platform capabilities such as sharing and phone authorization. */\nexport function Button({\n  className, variant, size, full, loading, disabled, shape,\n  formType, onClick, openType, children, ...props\n}: ButtonProps) {\n  const unavailable = Boolean(disabled || loading)\n  return (\n    <TaroButton\n      {...surface({ className, variant, size, full, loading, disabled, shape })}\n      aria-disabled={unavailable ? \"true\" : undefined}\n      formType={unavailable ? undefined : formType}\n      onClick={(event) => {\n        if (!unavailable) onClick?.(event)\n      }}\n      openType={unavailable ? undefined : openType}\n      {...props}\n    >\n      {loading ? spinner(variant) : null}\n      {children}\n    </TaroButton>\n  )\n}\n\n/** Use for regular UI actions without the platform's native button box or open-type behavior. */\nexport function ActionButton({\n  className, variant, size, full, loading, disabled, shape, children, ...props\n}: ActionButtonProps) {\n  return (\n    <Pressable\n      {...surface({ className, variant, size, full, loading, disabled, shape })}\n      disabled={disabled || loading}\n      {...props}\n    >\n      {loading ? spinner(variant) : null}\n      {children}\n    </Pressable>\n  )\n}\n\nexport { buttonVariants }\n",
+      "path": "components/ui/button.tsx",
+      "type": "registry:component"
+    },
+    {
+      "content": "// Keep the component and recipe exports identical. The shared recipe owns all variants.\nexport { controlButtonVariants as buttonVariants } from \"../../lib/variants\"\n",
+      "path": "components/ui/button-variants.ts",
+      "type": "registry:component"
+    }
+  ],
+  "name": "button",
+  "registryDependencies": [
+    "icon",
+    "primitives",
+    "variants"
+  ],
+  "skylineSafe": true,
+  "title": "Button",
+  "type": "registry:ui",
+  "webviewSafe": true
+}

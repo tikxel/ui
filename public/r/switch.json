@@ -1,0 +1,22 @@
+{
+  "$schema": "https://tikxel.github.io/ui/r/schema.json",
+  "category": "forms",
+  "description": "Switch component adapted for Taro React WeChat mini programs.",
+  "docsUrl": "https://tikxel.github.io/ui/components/?name=switch",
+  "files": [
+    {
+      "content": "import { cn } from \"../../lib/cn\"\nimport { composeEventHandlers } from \"../../lib/compose-event-handlers\"\nimport { normalizeSize, type NormalizedSize, type TikxelSize } from \"../../lib/size\"\nimport { useControllableState } from \"../../lib/use-controllable-state\"\nimport { Pressable, Box, type PressableProps } from \"./primitives\"\n\nconst switchTrackClasses: Record<NormalizedSize, string> = {\n  sm: \"h-4.5 w-8\",\n  md: \"h-5.5 w-10\",\n  lg: \"h-6.5 w-11.5\"\n}\n\nconst switchThumbClasses: Record<NormalizedSize, string> = {\n  sm: \"size-3.5\",\n  md: \"size-4.5\",\n  lg: \"size-5.5\"\n}\n\nconst switchOffsetClasses: Record<NormalizedSize, string> = {\n  sm: \"ml-3.5\",\n  md: \"ml-4.5\",\n  lg: \"ml-5\"\n}\n\nexport type SwitchProps = PressableProps & {\n  checked?: boolean\n  defaultChecked?: boolean\n  onCheckedChange?: (checked: boolean) => void\n  size?: TikxelSize\n}\n\nexport function Switch({\n  className,\n  checked,\n  defaultChecked = false,\n  onCheckedChange,\n  onClick,\n  size = \"default\",\n  ...props\n}: SwitchProps) {\n  const [currentChecked, setChecked] = useControllableState({\n    value: checked,\n    defaultValue: defaultChecked,\n    onChange: onCheckedChange\n  })\n  const normalizedSize = normalizeSize(size)\n\n  return (\n    <Pressable\n      className={cn(\n        \"flex flex-row items-center rounded-full p-0.5\",\n        switchTrackClasses[normalizedSize],\n        currentChecked ? \"bg-primary\" : \"bg-muted\",\n        className\n      )}\n      data-size={normalizedSize}\n      data-state={currentChecked ? \"checked\" : \"unchecked\"}\n      onClick={composeEventHandlers(onClick, () => setChecked(!currentChecked))}\n      {...props}\n    >\n      <Box\n        className={cn(\n          \"tikxel-transition rounded-full bg-card\",\n          switchThumbClasses[normalizedSize],\n          currentChecked && switchOffsetClasses[normalizedSize]\n        )}\n      />\n    </Pressable>\n  )\n}\n",
+      "path": "components/ui/switch.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "name": "switch",
+  "registryDependencies": [
+    "primitives",
+    "state"
+  ],
+  "skylineSafe": true,
+  "title": "Switch",
+  "type": "registry:ui",
+  "webviewSafe": true
+}

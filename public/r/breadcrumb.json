@@ -1,0 +1,22 @@
+{
+  "$schema": "https://tikxel.github.io/ui/r/schema.json",
+  "category": "navigation",
+  "description": "Breadcrumb component adapted for Taro React WeChat mini programs.",
+  "docsUrl": "https://tikxel.github.io/ui/components/?name=breadcrumb",
+  "files": [
+    {
+      "content": "import { cn } from \"../../lib/cn\"\nimport { Box, Text, type BoxProps, type TextProps } from \"./primitives\"\n\nexport type BreadcrumbProps = BoxProps\n\nexport function Breadcrumb({ className, ...props }: BreadcrumbProps) {\n  return (\n    <Box\n      className={cn(\"flex min-h-7 flex-row flex-wrap items-center gap-1\", className)}\n      {...props}\n    />\n  )\n}\n\nexport type BreadcrumbItemProps = TextProps & {\n  current?: boolean\n}\n\nexport function BreadcrumbItem({ className, current, ...props }: BreadcrumbItemProps) {\n  return (\n    <Text\n      className={cn(\n        \"text-sm text-foreground\",\n        current && \"font-medium\",\n        className\n      )}\n      data-state={current ? \"current\" : \"link\"}\n      {...props}\n    />\n  )\n}\n\nexport type BreadcrumbSeparatorProps = TextProps\n\nexport function BreadcrumbSeparator({ className, ...props }: BreadcrumbSeparatorProps) {\n  return <Text className={cn(\"text-sm text-muted-foreground\", className)} {...props} />\n}\n",
+      "path": "components/ui/breadcrumb.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "name": "breadcrumb",
+  "registryDependencies": [
+    "primitives",
+    "state"
+  ],
+  "skylineSafe": true,
+  "title": "Breadcrumb",
+  "type": "registry:ui",
+  "webviewSafe": true
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://tikxel.github.io/ui/r/schema.json",
+  "category": "overlays",
+  "description": "Float Layout component adapted for Taro React WeChat mini programs.",
+  "docsUrl": "https://tikxel.github.io/ui/components/?name=float-layout",
+  "files": [
+    {
+      "content": "import { cn } from \"../../lib/cn\"\nimport { useControllableState } from \"../../lib/use-controllable-state\"\nimport { Pressable, Text, type BoxProps, type PressableProps, type TextProps } from \"./primitives\"\nimport { Layer } from \"./primitives/layer\"\n\nexport type FloatLayoutProps = BoxProps & {\n  defaultOpen?: boolean\n  onOpenChange?: (open: boolean) => void\n  open?: boolean\n}\n\nexport function FloatLayout({\n  className,\n  defaultOpen = false,\n  onOpenChange,\n  open,\n  children,\n  ...props\n}: FloatLayoutProps) {\n  const [currentOpen, setOpen] = useControllableState({\n    value: open,\n    defaultValue: defaultOpen,\n    onChange: onOpenChange\n  })\n\n  if (!currentOpen) return null\n\n  return (\n    <Layer.Root side=\"bottom\">\n      <Layer.Backdrop onClick={() => setOpen(false)} />\n      <Layer.Content className={cn(\"p-4\", className)} data-state=\"open\" side=\"bottom\" {...props}>\n        {children}\n      </Layer.Content>\n    </Layer.Root>\n  )\n}\n\nexport type FloatLayoutTitleProps = TextProps\n\nexport function FloatLayoutTitle({ className, ...props }: FloatLayoutTitleProps) {\n  return <Text className={cn(\"block text-lg font-semibold text-foreground\", className)} {...props} />\n}\n\nexport type FloatLayoutCloseProps = PressableProps\n\nexport function FloatLayoutClose({ className, ...props }: FloatLayoutCloseProps) {\n  return (\n    <Pressable\n      className={cn(\"mt-3 flex flex-row min-h-control-md items-center justify-center rounded-md bg-secondary px-3\", className)}\n      {...props}\n    />\n  )\n}\n",
+      "path": "components/ui/float-layout.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "name": "float-layout",
+  "registryDependencies": [
+    "layer",
+    "state",
+    "primitives"
+  ],
+  "skylineSafe": true,
+  "title": "Float Layout",
+  "type": "registry:ui",
+  "webviewSafe": true
+}

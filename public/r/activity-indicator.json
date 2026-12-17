@@ -1,0 +1,23 @@
+{
+  "$schema": "https://tikxel.github.io/ui/r/schema.json",
+  "category": "feedback",
+  "description": "Activity Indicator component adapted for Taro React WeChat mini programs.",
+  "docsUrl": "https://tikxel.github.io/ui/components/?name=activity-indicator",
+  "files": [
+    {
+      "content": "import { cn } from \"../../lib/cn\"\nimport { Box, Text, type BoxProps } from \"./primitives\"\nimport { Spinner } from \"./spinner\"\n\nexport type ActivityIndicatorProps = BoxProps & {\n  text?: string\n}\n\nexport function ActivityIndicator({ className, text, ...props }: ActivityIndicatorProps) {\n  return (\n    <Box\n      className={cn(\"inline-flex min-h-6 self-start flex-row items-center gap-2 text-muted-foreground\", className)}\n      data-state=\"loading\"\n      {...props}\n    >\n      <Spinner className=\"size-4\" />\n      {text ? <Text className=\"text-sm text-muted-foreground\">{text}</Text> : null}\n    </Box>\n  )\n}\n",
+      "path": "components/ui/activity-indicator.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "name": "activity-indicator",
+  "registryDependencies": [
+    "spinner",
+    "primitives",
+    "state"
+  ],
+  "skylineSafe": true,
+  "title": "Activity Indicator",
+  "type": "registry:ui",
+  "webviewSafe": true
+}

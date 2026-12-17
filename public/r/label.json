@@ -1,0 +1,22 @@
+{
+  "$schema": "https://tikxel.github.io/ui/r/schema.json",
+  "category": "forms",
+  "description": "Label component adapted for Taro React WeChat mini programs.",
+  "docsUrl": "https://tikxel.github.io/ui/components/?name=label",
+  "files": [
+    {
+      "content": "import { cn } from \"../../lib/cn\"\nimport { Text, type TextProps } from \"./primitives\"\n\nexport type LabelProps = TextProps & {\n  required?: boolean\n  disabled?: boolean\n}\n\nexport function Label({ className, required, disabled, ...props }: LabelProps) {\n  return (\n    <Text\n      className={cn(\n        \"text-base font-medium text-foreground\",\n        disabled && \"text-muted-foreground\",\n        className\n      )}\n      data-disabled={disabled ? \"true\" : undefined}\n      data-required={required ? \"\" : undefined}\n      {...props}\n    />\n  )\n}\n",
+      "path": "components/ui/label.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "name": "label",
+  "registryDependencies": [
+    "primitives",
+    "state"
+  ],
+  "skylineSafe": true,
+  "title": "Label",
+  "type": "registry:ui",
+  "webviewSafe": true
+}

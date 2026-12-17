@@ -1,0 +1,42 @@
+# Tikxel UI
+
+> Atomic Tailwind CSS v4 source-first UI registry for WeChat Mini Programs (Skyline & WebView) and Taro React.
+
+Version: 0.1.0
+Website: https://tikxel.github.io/ui
+Repository: https://github.com/tikxel/tikxel
+npm CLI: `npx tikxel` / `pnpm dlx tikxel`
+
+## Quick Start
+
+```bash
+npx tikxel init --cwd . --yes
+npx tikxel add button card dialog input --cwd .
+npx tikxel doctor --cwd .
+```
+
+## Machine-Readable Endpoints
+
+- Registry Index: https://tikxel.github.io/ui/r/index.json
+- Component Catalog (AI / MCP): https://tikxel.github.io/ui/r/catalog.json
+- Config JSON Schema: https://tikxel.github.io/ui/r/schema.json
+- Full Component Reference: https://tikxel.github.io/ui/llms-full.txt
+
+## Documentation
+
+- [Quick Start](https://tikxel.github.io/ui/quick-start/)
+- [Components (95)](https://tikxel.github.io/ui/components/)
+- [Skyline & WebView Architecture](https://tikxel.github.io/ui/skyline/)
+- [Theming & Tokens](https://tikxel.github.io/ui/theme/)
+- [CLI Reference](https://tikxel.github.io/ui/cli/)
+- [Registry Contract](https://tikxel.github.io/ui/registry/)
+- [AI Coding Guide](https://tikxel.github.io/ui/ai-coding/)
+- [中文文档](https://tikxel.github.io/ui/zh/)
+
+## Hard Constraints for AI Agents
+
+1. Use `@tarojs/components` via `primitives/taro.ts` (auto-rewritten to `virtual:taro/*` for VPT). Never import `@radix-ui/*`, `lucide-react`, `ReactDOM`, `window`, `document`, or `createPortal`.
+2. Skyline & WebView parity: ALWAYS write explicit `flex-row` or `flex-col` on every `flex` container (Skyline defaults to column, WebView defaults to row). Never use `grid-cols-*`, `space-x-*`, `space-y-*`, `divide-*`, `translate-*`, `backdrop-blur`, `ring-*`, Tailwind layered `shadow-md/lg`, `hover:`, or `active:`.
+3. Never place `display: flex` on `<Text>` — wrap with `<Box>` instead.
+4. Use semantic tokens (`bg-background`, `text-foreground`, `bg-primary`, `border-border`, `tikxel-shadow`) and `data-slot` / `data-state` / `data-disabled` / `data-invalid` attributes.
+5. Run `npx tikxel info <component> --json` or `npx tikxel doctor --json` for structured diagnostics.

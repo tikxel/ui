@@ -1,0 +1,21 @@
+{
+  "$schema": "https://tikxel.github.io/ui/r/schema.json",
+  "category": "overlays",
+  "description": "Drawer component adapted for Taro React WeChat mini programs.",
+  "docsUrl": "https://tikxel.github.io/ui/components/?name=drawer",
+  "files": [
+    {
+      "content": "import { Sheet, type SheetContentProps, type SheetRootProps } from \"./sheet\"\n\nexport type DrawerRootProps = SheetRootProps\nexport type DrawerContentProps = Omit<SheetContentProps, \"side\"> & {\n  side?: \"left\" | \"right\"\n}\n\nfunction DrawerRoot(props: DrawerRootProps) {\n  return <Sheet.Root {...props} />\n}\n\nfunction DrawerContent({ side = \"left\", ...props }: DrawerContentProps) {\n  return <Sheet.Content side={side} {...props} />\n}\n\nexport const Drawer = {\n  Root: DrawerRoot,\n  Content: DrawerContent,\n  Title: Sheet.Title,\n  Description: Sheet.Description,\n  Close: Sheet.Close\n}\n",
+      "path": "components/ui/drawer.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "name": "drawer",
+  "registryDependencies": [
+    "sheet"
+  ],
+  "skylineSafe": true,
+  "title": "Drawer",
+  "type": "registry:ui",
+  "webviewSafe": true
+}

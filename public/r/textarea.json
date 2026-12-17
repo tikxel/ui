@@ -1,0 +1,22 @@
+{
+  "$schema": "https://tikxel.github.io/ui/r/schema.json",
+  "category": "forms",
+  "description": "Textarea component adapted for Taro React WeChat mini programs.",
+  "docsUrl": "https://tikxel.github.io/ui/components/?name=textarea",
+  "files": [
+    {
+      "content": "import { fieldBase, disabledField } from \"../../lib/variants\"\nimport { cn } from \"../../lib/cn\"\nimport { normalizeSize, TEXT_SIZE_CLASSES, type TikxelSize } from \"../../lib/size\"\nimport { TextareaBase, type TextareaBaseProps } from \"./primitives\"\n\nexport type TextareaProps = TextareaBaseProps & {\n  invalid?: boolean\n  /** Use inside a composed field with its own border, e.g. a live character counter. */\n  unstyled?: boolean\n  size?: TikxelSize\n}\n\nexport function Textarea({ className, disabled, invalid, unstyled, size = \"default\", ...props }: TextareaProps) {\n  const normalizedSize = normalizeSize(size)\n  return (\n    <TextareaBase\n      className={cn(\n        \"block h-textarea w-full\",\n        unstyled ? \"box-border border-0 bg-transparent p-0 text-foreground\" : [fieldBase, \"px-3 py-2\"],\n        TEXT_SIZE_CLASSES[normalizedSize],\n        disabled && disabledField,\n        invalid && \"border-destructive\",\n        className\n      )}\n      aria-disabled={disabled ? \"true\" : undefined}\n      aria-invalid={invalid ? \"true\" : undefined}\n      data-disabled={disabled ? \"true\" : undefined}\n      data-invalid={invalid ? \"true\" : undefined}\n      data-size={normalizedSize}\n      data-slot=\"textarea\"\n      disabled={disabled}\n      {...props}\n    />\n  )\n}\n",
+      "path": "components/ui/textarea.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "name": "textarea",
+  "registryDependencies": [
+    "primitives",
+    "variants"
+  ],
+  "skylineSafe": true,
+  "title": "Textarea",
+  "type": "registry:ui",
+  "webviewSafe": true
+}

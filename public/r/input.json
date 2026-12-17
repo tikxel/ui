@@ -1,0 +1,22 @@
+{
+  "$schema": "https://tikxel.github.io/ui/r/schema.json",
+  "category": "forms",
+  "description": "Input component adapted for Taro React WeChat mini programs.",
+  "docsUrl": "https://tikxel.github.io/ui/components/?name=input",
+  "files": [
+    {
+      "content": "import { fieldBase, disabledField } from \"../../lib/variants\"\nimport { cn } from \"../../lib/cn\"\nimport { CONTROL_HEIGHT_CLASSES, normalizeSize, type TikxelSize } from \"../../lib/size\"\nimport { InputBase, type InputBaseProps } from \"./primitives\"\n\nexport type InputProps = InputBaseProps & {\n  invalid?: boolean\n  size?: TikxelSize\n}\n\nexport function Input({ className, disabled, invalid, size = \"default\", ...props }: InputProps) {\n  const normalizedSize = normalizeSize(size)\n  return (\n    <InputBase\n      className={cn(\n        fieldBase, \"block w-full\",\n        CONTROL_HEIGHT_CLASSES[normalizedSize],\n        disabled && disabledField,\n        invalid && \"border-destructive\",\n        className\n      )}\n      aria-disabled={disabled ? \"true\" : undefined}\n      aria-invalid={invalid ? \"true\" : undefined}\n      data-disabled={disabled ? \"true\" : undefined}\n      data-invalid={invalid ? \"true\" : undefined}\n      data-size={normalizedSize}\n      data-slot=\"input\"\n      disabled={disabled}\n      {...props}\n    />\n  )\n}\n",
+      "path": "components/ui/input.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "name": "input",
+  "registryDependencies": [
+    "primitives",
+    "variants"
+  ],
+  "skylineSafe": true,
+  "title": "Input",
+  "type": "registry:ui",
+  "webviewSafe": true
+}

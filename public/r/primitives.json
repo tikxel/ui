@@ -1,0 +1,44 @@
+{
+  "$schema": "https://tikxel.github.io/ui/r/schema.json",
+  "description": "Taro primitive wrappers shared by Tikxel source components.",
+  "files": [
+    {
+      "content": "import * as React from \"react\"\nimport { View } from \"./taro\"\n\nexport type BoxProps = React.ComponentProps<typeof View>\n\nexport function Box({ className, ...props }: BoxProps) {\n  return <View className={className} {...props} />\n}\n",
+      "path": "components/ui/primitives/box.tsx",
+      "type": "registry:component"
+    },
+    {
+      "content": "// Bridge native text fields to both hosts. Forward input events and leave validation to the caller.\nimport type * as React from \"react\"\nimport { cn } from \"../../../lib/cn\"\nimport { Input as TaroInput, Textarea as TaroTextarea } from \"./taro\"\n\ntype AccessibleLabel = { \"aria-label\"?: string }\nexport type InputBaseProps = React.ComponentProps<typeof TaroInput> & AccessibleLabel\nexport type TextareaBaseProps = React.ComponentProps<typeof TaroTextarea> & AccessibleLabel\n\n/** Preserve an explicit cursor color and otherwise inherit the theme. */\nexport function InputBase({ className, cursorColor, style, ...props }: InputBaseProps) {\n  return (\n    <TaroInput\n      className={cn(\"tikxel-field\", className)}\n      cursorColor={cursorColor}\n      placeholderClass=\"tikxel-placeholder\"\n      style={cursorColor && typeof style !== \"string\" ? { caretColor: cursorColor, ...style } : style}\n      {...props}\n    />\n  )\n}\n\n/** Keep the host textarea in the same typography and placeholder context as Input. */\nexport function TextareaBase({ className, ...props }: TextareaBaseProps) {\n  return <TaroTextarea className={cn(\"tikxel-field\", className)} placeholderClass=\"tikxel-placeholder\" {...props} />\n}\n",
+      "path": "components/ui/primitives/input-base.tsx",
+      "type": "registry:component"
+    },
+    {
+      "content": "import * as React from \"react\"\nimport { View } from \"./taro\"\n\nimport { cn } from \"../../../lib/cn\"\n\nexport type PressableProps = React.ComponentProps<typeof View> & {\n  disabled?: boolean\n}\n\nexport function Pressable({\n  className,\n  disabled,\n  hoverClass,\n  hoverStayTime = 70,\n  onClick,\n  ...props\n}: PressableProps) {\n  return (\n    <View\n      {...props}\n      className={cn(\"tikxel-pressable tikxel-transition\", disabled && \"opacity-60\", className)}\n      aria-role={onClick ? \"button\" : undefined}\n      aria-disabled={disabled ? \"true\" : undefined}\n      data-disabled={disabled ? \"true\" : undefined}\n      hoverClass={disabled ? \"none\" : (hoverClass ?? \"tikxel-pressable-hover\")}\n      hoverStayTime={hoverStayTime}\n      onClick={disabled ? undefined : onClick}\n    />\n  )\n}\n",
+      "path": "components/ui/primitives/pressable.tsx",
+      "type": "registry:component"
+    },
+    {
+      "content": "import * as React from \"react\"\nimport { Text as TaroText } from \"./taro\"\n\nexport type TextProps = React.ComponentProps<typeof TaroText>\n\nexport function Text({ className, ...props }: TextProps) {\n  return <TaroText className={className} {...props} />\n}\n",
+      "path": "components/ui/primitives/text.tsx",
+      "type": "registry:component"
+    },
+    {
+      "content": "export {\n  Button,\n  Form,\n  Image,\n  Input,\n  Picker,\n  PickerView,\n  PickerViewColumn,\n  ScrollView,\n  Slider,\n  Swiper,\n  SwiperItem,\n  Text,\n  Textarea,\n  View\n} from \"@tarojs/components\"\n",
+      "path": "components/ui/primitives/taro.ts",
+      "type": "registry:component"
+    },
+    {
+      "content": "export * from \"./box\"\nexport * from \"./text\"\nexport * from \"./pressable\"\nexport * from \"./input-base\"\n",
+      "path": "components/ui/primitives/index.ts",
+      "type": "registry:component"
+    }
+  ],
+  "name": "primitives",
+  "registryDependencies": [
+    "utils"
+  ],
+  "skylineSafe": true,
+  "title": "Tikxel primitives",
+  "type": "registry:ui",
+  "webviewSafe": true
+}

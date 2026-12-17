@@ -1,0 +1,22 @@
+{
+  "$schema": "https://tikxel.github.io/ui/r/schema.json",
+  "category": "overlays",
+  "description": "Tooltip component adapted for Taro React WeChat mini programs.",
+  "docsUrl": "https://tikxel.github.io/ui/components/?name=tooltip",
+  "files": [
+    {
+      "content": "import { cn } from \"../../lib/cn\"\nimport { createStrictContext } from \"../../lib/create-strict-context\"\nimport { useControllableState } from \"../../lib/use-controllable-state\"\nimport { Box, Pressable, type BoxProps, type PressableProps } from \"./primitives\"\n\nexport type TooltipState = \"open\" | \"closed\"\nexport type TooltipPlacement = \"top\" | \"bottom\" | \"left\" | \"right\"\n\nexport function getTooltipState(open: boolean): TooltipState {\n  return open ? \"open\" : \"closed\"\n}\n\ntype TooltipContextValue = {\n  closeOnOutsideClick: boolean\n  open: boolean\n  placement: TooltipPlacement\n  setOpen: (open: boolean) => void\n}\n\nconst [TooltipProvider, useTooltipContext] = createStrictContext<TooltipContextValue>(\"Tooltip\")\n\nexport type TooltipRootProps = BoxProps & {\n  closeOnOutsideClick?: boolean\n  defaultOpen?: boolean\n  onOpenChange?: (open: boolean) => void\n  open?: boolean\n  placement?: TooltipPlacement\n}\n\nfunction TooltipRoot({\n  className,\n  closeOnOutsideClick = true,\n  defaultOpen = false,\n  onOpenChange,\n  open,\n  placement = \"bottom\",\n  ...props\n}: TooltipRootProps) {\n  const [currentOpen, setOpen] = useControllableState({\n    value: open,\n    defaultValue: defaultOpen,\n    onChange: onOpenChange\n  })\n\n  return (\n    <TooltipProvider value={{ closeOnOutsideClick, open: currentOpen, placement, setOpen }}>\n      <Box\n        className={cn(\"relative\", className)}\n        data-placement={placement}\n        data-state={getTooltipState(currentOpen)}\n        {...props}\n      />\n    </TooltipProvider>\n  )\n}\n\nexport type TooltipTriggerProps = PressableProps\n\nfunction TooltipTrigger({ className, onClick, ...props }: TooltipTriggerProps) {\n  const context = useTooltipContext()\n\n  return (\n    <Pressable\n      className={cn(\"flex min-h-control-md flex-row items-center\", className)}\n      data-state={getTooltipState(context.open)}\n      onClick={(event) => {\n        onClick?.(event)\n        context.setOpen(!context.open)\n      }}\n      {...props}\n    />\n  )\n}\n\nexport type TooltipContentProps = BoxProps\n\nfunction TooltipContent({ className, ...props }: TooltipContentProps) {\n  const context = useTooltipContext()\n  if (!context.open) return null\n\n  return (\n    <>\n      {context.closeOnOutsideClick ? (\n        <Pressable\n          className=\"fixed inset-0 z-[800]\"\n          data-role=\"tooltip-backdrop\"\n          onClick={() => context.setOpen(false)}\n        />\n      ) : null}\n      <Box\n        className={cn(\n          \"relative z-[810] rounded-md border border-border bg-background px-3 py-2 text-sm text-foreground tikxel-shadow tikxel-layer-center\",\n          context.placement === \"top\" ? \"mb-2\" : \"mt-2\",\n          className\n        )}\n        data-placement={context.placement}\n        data-state={getTooltipState(context.open)}\n        {...props}\n      />\n    </>\n  )\n}\n\nexport const Tooltip = {\n  Root: TooltipRoot,\n  Trigger: TooltipTrigger,\n  Content: TooltipContent\n}\n",
+      "path": "components/ui/tooltip.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "name": "tooltip",
+  "registryDependencies": [
+    "primitives",
+    "state"
+  ],
+  "skylineSafe": true,
+  "title": "Tooltip",
+  "type": "registry:ui",
+  "webviewSafe": true
+}

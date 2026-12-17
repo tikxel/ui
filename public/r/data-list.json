@@ -1,0 +1,22 @@
+{
+  "$schema": "https://tikxel.github.io/ui/r/schema.json",
+  "category": "data-display",
+  "description": "Data List component adapted for Taro React WeChat mini programs.",
+  "docsUrl": "https://tikxel.github.io/ui/components/?name=data-list",
+  "files": [
+    {
+      "content": "import { cn } from \"../../lib/cn\"\nimport { Box, Text, type BoxProps, type TextProps } from \"./primitives\"\n\nexport type DataListRootProps = BoxProps\n\nfunction DataListRoot({ className, ...props }: DataListRootProps) {\n  return (\n    <Box\n      className={cn(\"overflow-hidden rounded-md border border-border bg-card text-card-foreground\", className)}\n      {...props}\n    />\n  )\n}\n\nexport type DataListItemProps = BoxProps & {\n  label?: string\n  value?: string\n  state?: \"default\" | \"muted\"\n}\n\nfunction DataListItem({ className, label, value, state = \"default\", children, ...props }: DataListItemProps) {\n  return (\n    <Box\n      className={cn(\n        \"flex min-h-7 flex-row items-start justify-between gap-2 border-b border-border px-2.5 py-1.5 last:border-b-0\",\n        state === \"muted\" && \"bg-muted\",\n        className\n      )}\n      data-state={state}\n      {...props}\n    >\n      {children ?? (\n        <>\n          <Text className=\"text-sm text-muted-foreground\">{label}</Text>\n          <Text className=\"text-sm font-medium text-foreground\">{value}</Text>\n        </>\n      )}\n    </Box>\n  )\n}\n\nexport type DataListLabelProps = TextProps\n\nfunction DataListLabel({ className, ...props }: DataListLabelProps) {\n  return <Text className={cn(\"text-sm text-muted-foreground\", className)} {...props} />\n}\n\nexport type DataListValueProps = TextProps\n\nfunction DataListValue({ className, ...props }: DataListValueProps) {\n  return <Text className={cn(\"text-sm font-medium text-foreground\", className)} {...props} />\n}\n\nexport const DataList = {\n  Root: DataListRoot,\n  Item: DataListItem,\n  Label: DataListLabel,\n  Value: DataListValue\n}\n",
+      "path": "components/ui/data-list.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "name": "data-list",
+  "registryDependencies": [
+    "primitives",
+    "state"
+  ],
+  "skylineSafe": true,
+  "title": "Data List",
+  "type": "registry:ui",
+  "webviewSafe": true
+}

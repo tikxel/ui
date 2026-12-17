@@ -1,0 +1,22 @@
+{
+  "$schema": "https://tikxel.github.io/ui/r/schema.json",
+  "category": "data-display",
+  "description": "Table component adapted for Taro React WeChat mini programs.",
+  "docsUrl": "https://tikxel.github.io/ui/components/?name=table",
+  "files": [
+    {
+      "content": "import { cn } from \"../../lib/cn\"\nimport { Box, Text, type BoxProps, type TextProps } from \"./primitives\"\n\nexport type TableRootProps = BoxProps\n\nfunction TableRoot({ className, ...props }: TableRootProps) {\n  return (\n    <Box\n      className={cn(\"overflow-hidden rounded-md border border-border bg-card text-card-foreground\", className)}\n      {...props}\n    />\n  )\n}\n\nexport type TableRowProps = BoxProps & {\n  selected?: boolean\n}\n\nfunction TableRow({ className, selected, ...props }: TableRowProps) {\n  return (\n    <Box\n      className={cn(\"flex min-h-control-md flex-row border-b border-border last:border-b-0\", selected && \"bg-accent\", className)}\n      data-state={selected ? \"selected\" : \"default\"}\n      {...props}\n    />\n  )\n}\n\nexport type TableHeaderProps = BoxProps\n\nfunction TableHeader({ className, ...props }: TableHeaderProps) {\n  return <Box className={cn(\"bg-muted\", className)} {...props} />\n}\n\nexport type TableCellProps = TextProps\n\nfunction TableCell({ className, ...props }: TableCellProps) {\n  return <Text className={cn(\"flex-1 px-2.5 py-1.5 text-sm text-foreground\", className)} {...props} />\n}\n\nexport const Table = {\n  Root: TableRoot,\n  Header: TableHeader,\n  Row: TableRow,\n  Cell: TableCell\n}\n",
+      "path": "components/ui/table.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "name": "table",
+  "registryDependencies": [
+    "primitives",
+    "state"
+  ],
+  "skylineSafe": true,
+  "title": "Table",
+  "type": "registry:ui",
+  "webviewSafe": true
+}

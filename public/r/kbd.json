@@ -1,0 +1,21 @@
+{
+  "$schema": "https://tikxel.github.io/ui/r/schema.json",
+  "category": "data-display",
+  "description": "Kbd component adapted for Taro React WeChat mini programs.",
+  "docsUrl": "https://tikxel.github.io/ui/components/?name=kbd",
+  "files": [
+    {
+      "content": "import { cn } from \"../../lib/cn\"\nimport { Text, type TextProps } from \"./primitives\"\n\nexport type KbdProps = TextProps & {\n  disabled?: boolean\n}\n\nexport function Kbd({ className, disabled, ...props }: KbdProps) {\n  return (\n    <Text\n      className={cn(\n        \"rounded-md border border-border bg-muted px-1.5 py-0.5 font-mono text-xs font-medium text-muted-foreground\",\n        disabled && \"opacity-70\",\n        className\n      )}\n      aria-disabled={disabled ? \"true\" : undefined}\n      data-disabled={disabled ? \"true\" : undefined}\n      data-slot=\"kbd\"\n      {...props}\n    />\n  )\n}\n",
+      "path": "components/ui/kbd.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "name": "kbd",
+  "registryDependencies": [
+    "primitives"
+  ],
+  "skylineSafe": true,
+  "title": "Kbd",
+  "type": "registry:ui",
+  "webviewSafe": true
+}

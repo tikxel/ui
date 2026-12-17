@@ -1,0 +1,24 @@
+{
+  "$schema": "https://tikxel.github.io/ui/r/schema.json",
+  "category": "feedback",
+  "description": "Load More component adapted for Taro React WeChat mini programs.",
+  "docsUrl": "https://tikxel.github.io/ui/components/?name=load-more",
+  "files": [
+    {
+      "content": "import { cn } from \"../../lib/cn\"\nimport { Box, Text, type BoxProps } from \"./primitives\"\nimport { Icon } from \"./icon\"\nimport { Spinner } from \"./spinner\"\n\nexport type LoadMoreStatus = \"idle\" | \"loading\" | \"done\" | \"error\"\n\nconst loadMoreText: Record<LoadMoreStatus, string> = {\n  idle: \"Load more\",\n  loading: \"Loading\",\n  done: \"No more\",\n  error: \"Try again\"\n}\n\nexport function getLoadMoreText(status: LoadMoreStatus) {\n  return loadMoreText[status]\n}\n\nexport type LoadMoreProps = BoxProps & {\n  status?: LoadMoreStatus\n}\n\nexport function LoadMore({ className, status = \"idle\", children, ...props }: LoadMoreProps) {\n  return (\n    <Box\n      className={cn(\"flex min-h-7 flex-row items-center justify-center gap-2 text-muted-foreground\", className)}\n      data-state={status}\n      {...props}\n    >\n      {status === \"loading\" ? <Spinner className=\"size-4\" /> : null}\n      {status === \"idle\" ? <Icon name=\"chevron-down\" size=\"xs\" tone=\"muted\" /> : null}\n      {status === \"done\" ? <Icon name=\"check-circle\" size=\"xs\" tone=\"muted\" /> : null}\n      {status === \"error\" ? <Icon name=\"refresh-cw\" size=\"xs\" tone=\"destructive\" /> : null}\n      <Text className={cn(\"text-sm\", status === \"error\" ? \"text-destructive\" : \"text-muted-foreground\")}>\n        {children ?? getLoadMoreText(status)}\n      </Text>\n    </Box>\n  )\n}\n",
+      "path": "components/ui/load-more.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "name": "load-more",
+  "registryDependencies": [
+    "icon",
+    "spinner",
+    "primitives",
+    "state"
+  ],
+  "skylineSafe": true,
+  "title": "Load More",
+  "type": "registry:ui",
+  "webviewSafe": true
+}

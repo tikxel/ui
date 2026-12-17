@@ -1,0 +1,23 @@
+{
+  "$schema": "https://tikxel.github.io/ui/r/schema.json",
+  "category": "forms",
+  "description": "Checkbox component adapted for Taro React WeChat mini programs.",
+  "docsUrl": "https://tikxel.github.io/ui/components/?name=checkbox",
+  "files": [
+    {
+      "content": "import { cn } from \"../../lib/cn\"\nimport { composeEventHandlers } from \"../../lib/compose-event-handlers\"\nimport { CONTROL_MIN_HEIGHT, CHECK_CONTROL_SIZE_CLASSES, normalizeSize, TEXT_SIZE_CLASSES, type TikxelSize } from \"../../lib/size\"\nimport { useControllableState } from \"../../lib/use-controllable-state\"\nimport { Box, Pressable, Text, type PressableProps } from \"./primitives\"\nimport { Icon } from \"./icon\"\n\nexport type CheckboxProps = PressableProps & {\n  checked?: boolean\n  defaultChecked?: boolean\n  invalid?: boolean\n  label?: React.ReactNode\n  onCheckedChange?: (checked: boolean) => void\n  size?: TikxelSize\n}\n\nexport function Checkbox({\n  className,\n  checked,\n  defaultChecked = false,\n  disabled,\n  invalid,\n  label,\n  onCheckedChange,\n  onClick,\n  size = \"default\",\n  ...props\n}: CheckboxProps) {\n  const [currentChecked, setChecked] = useControllableState({\n    value: checked,\n    defaultValue: defaultChecked,\n    onChange: onCheckedChange\n  })\n  const normalizedSize = normalizeSize(size)\n\n  return (\n    <Pressable\n      className={cn(\n        label\n          ? [\"flex flex-row items-center gap-2 py-1\", CONTROL_MIN_HEIGHT[normalizedSize]]\n          : cn(\"flex flex-row items-center justify-center rounded border border-input\", CHECK_CONTROL_SIZE_CLASSES[normalizedSize]),\n        !label && currentChecked && \"border-primary bg-primary\",\n        invalid && \"border-destructive\",\n        className\n      )}\n      data-disabled={disabled ? \"true\" : undefined}\n      data-invalid={invalid ? \"true\" : undefined}\n      data-size={normalizedSize}\n      data-state={currentChecked ? \"checked\" : \"unchecked\"}\n      disabled={disabled}\n      onClick={composeEventHandlers(onClick, () => setChecked(!currentChecked))}\n      {...props}\n    >\n      {label ? (\n        <>\n          <Box\n            className={cn(\n              \"flex flex-row shrink-0 items-center justify-center rounded border border-input\",\n              CHECK_CONTROL_SIZE_CLASSES[normalizedSize],\n              currentChecked && \"border-primary bg-primary\",\n              invalid && \"border-destructive\"\n            )}\n            data-state={currentChecked ? \"checked\" : \"unchecked\"}\n          >\n            {currentChecked ? <Icon name=\"check\" size=\"xs\" tone=\"primary-foreground\" /> : null}\n          </Box>\n          <Text className={cn(\"min-w-0 flex-1\", TEXT_SIZE_CLASSES[normalizedSize], disabled ? \"text-muted-foreground\" : \"text-foreground\")}>{label}</Text>\n        </>\n      ) : currentChecked ? (\n        <Icon name=\"check\" size=\"xs\" tone=\"primary-foreground\" />\n      ) : null}\n    </Pressable>\n  )\n}\n",
+      "path": "components/ui/checkbox.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "name": "checkbox",
+  "registryDependencies": [
+    "icon",
+    "primitives",
+    "state"
+  ],
+  "skylineSafe": true,
+  "title": "Checkbox",
+  "type": "registry:ui",
+  "webviewSafe": true
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://tikxel.github.io/ui/r/schema.json",
+  "category": "data-display",
+  "description": "Avatar component adapted for Taro React WeChat mini programs.",
+  "docsUrl": "https://tikxel.github.io/ui/components/?name=avatar",
+  "files": [
+    {
+      "content": "import { Image as TaroImage } from \"./primitives/taro\"\nimport * as React from \"react\"\n\nimport { cn } from \"../../lib/cn\"\nimport { AVATAR_SIZE_CLASSES, normalizeSize, type TikxelSize } from \"../../lib/size\"\nimport { Box, Text, type BoxProps } from \"./primitives\"\n\nexport type AvatarState = \"image\" | \"fallback\"\n\nexport function getAvatarState({ src }: { src?: string }): AvatarState {\n  return src ? \"image\" : \"fallback\"\n}\n\nexport type AvatarProps = BoxProps & {\n  size?: TikxelSize\n  src?: string\n}\n\nexport function Avatar({ className, size = \"default\", src, ...props }: AvatarProps) {\n  const normalizedSize = normalizeSize(size)\n  return (\n    <Box\n      className={cn(\n        \"relative flex flex-row items-center justify-center overflow-hidden rounded-full bg-muted text-muted-foreground\",\n        AVATAR_SIZE_CLASSES[normalizedSize],\n        className\n      )}\n      data-size={normalizedSize}\n      data-state={getAvatarState({ src })}\n      {...props}\n    />\n  )\n}\n\nexport type AvatarImageProps = React.ComponentProps<typeof TaroImage>\n\nexport function AvatarImage({ className, mode = \"aspectFill\", ...props }: AvatarImageProps) {\n  return (\n    <TaroImage\n      className={cn(\"absolute inset-0 z-10 h-full w-full rounded-full bg-muted\", className)}\n      mode={mode}\n      {...props}\n    />\n  )\n}\n\nexport type AvatarFallbackProps = BoxProps\n\nexport function AvatarFallback({ children, className, ...props }: AvatarFallbackProps) {\n  return (\n    <Box\n      className={cn(\n        \"flex flex-row h-full w-full items-center justify-center rounded-full bg-muted text-sm font-medium text-muted-foreground\",\n        className\n      )}\n      data-slot=\"avatar-fallback\"\n      data-state=\"fallback\"\n      {...props}\n    >\n      {typeof children === \"string\" || typeof children === \"number\" ? <Text>{children}</Text> : children}\n    </Box>\n  )\n}\n",
+      "path": "components/ui/avatar.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "name": "avatar",
+  "registryDependencies": [
+    "primitives",
+    "state"
+  ],
+  "skylineSafe": true,
+  "title": "Avatar",
+  "type": "registry:ui",
+  "webviewSafe": true
+}

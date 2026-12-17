@@ -1,0 +1,22 @@
+{
+  "$schema": "https://tikxel.github.io/ui/r/schema.json",
+  "category": "data-display",
+  "description": "Badge component adapted for Taro React WeChat mini programs.",
+  "docsUrl": "https://tikxel.github.io/ui/components/?name=badge",
+  "files": [
+    {
+      "content": "// Render compact semantic status pills using a Skyline-safe flex View wrapper instead of flex Text.\nimport { cva, type VariantProps } from \"class-variance-authority\"\n\nimport { cn } from \"../../lib/cn\"\nimport { BADGE_SIZE_CLASSES, normalizeSize, type TikxelSize } from \"../../lib/size\"\nimport { Box, Text, type BoxProps } from \"./primitives\"\n\nexport const badgeVariants = cva(\n  \"flex shrink-0 self-start flex-row items-center justify-center whitespace-nowrap rounded-full font-medium\",\n  {\n    variants: {\n      variant: {\n        default: \"bg-primary text-primary-foreground\",\n        secondary: \"bg-secondary text-secondary-foreground\",\n        outline: \"border border-border bg-card text-foreground\",\n        destructive: \"bg-destructive text-destructive-foreground\"\n      }\n    },\n    defaultVariants: {\n      variant: \"default\"\n    }\n  }\n)\n\nexport type BadgeProps = BoxProps &\n  VariantProps<typeof badgeVariants> & {\n    size?: TikxelSize\n  }\n\nexport function Badge({ children, className, size = \"default\", variant, ...props }: BadgeProps) {\n  const normalizedSize = normalizeSize(size)\n  return (\n    <Box\n      className={cn(badgeVariants({ variant }), BADGE_SIZE_CLASSES[normalizedSize], className)}\n      data-size={normalizedSize}\n      data-slot=\"badge\"\n      data-variant={variant ?? \"default\"}\n      {...props}\n    >\n      {typeof children === \"string\" || typeof children === \"number\" ? (\n        <Text>{children}</Text>\n      ) : (\n        children\n      )}\n    </Box>\n  )\n}\n",
+      "path": "components/ui/badge.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "name": "badge",
+  "registryDependencies": [
+    "primitives",
+    "state"
+  ],
+  "skylineSafe": true,
+  "title": "Badge",
+  "type": "registry:ui",
+  "webviewSafe": true
+}

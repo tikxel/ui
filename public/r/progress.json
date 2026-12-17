@@ -1,0 +1,22 @@
+{
+  "$schema": "https://tikxel.github.io/ui/r/schema.json",
+  "category": "feedback",
+  "description": "Progress component adapted for Taro React WeChat mini programs.",
+  "docsUrl": "https://tikxel.github.io/ui/components/?name=progress",
+  "files": [
+    {
+      "content": "import { cn } from \"../../lib/cn\"\nimport { Box, type BoxProps } from \"./primitives\"\n\nexport type ProgressProps = BoxProps & {\n  value?: number\n}\n\nfunction clampProgress(value: number) {\n  return Math.max(0, Math.min(100, value))\n}\n\nexport function Progress({ className, value = 0, ...props }: ProgressProps) {\n  const currentValue = clampProgress(value)\n\n  return (\n    <Box\n      className={cn(\"h-2 overflow-hidden rounded-full bg-muted\", className)}\n      data-value={currentValue}\n      {...props}\n    >\n      <Box className=\"tikxel-transition h-full rounded-full bg-primary\" style={{ width: `${currentValue}%` }} />\n    </Box>\n  )\n}\n",
+      "path": "components/ui/progress.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "name": "progress",
+  "registryDependencies": [
+    "primitives",
+    "state"
+  ],
+  "skylineSafe": true,
+  "title": "Progress",
+  "type": "registry:ui",
+  "webviewSafe": true
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://tikxel.github.io/ui/r/schema.json",
+  "category": "navigation",
+  "description": "Pagination component adapted for Taro React WeChat mini programs.",
+  "docsUrl": "https://tikxel.github.io/ui/components/?name=pagination",
+  "files": [
+    {
+      "content": "import { cn } from \"../../lib/cn\"\nimport { Box, Text, type BoxProps } from \"./primitives\"\nimport { Button } from \"./button\"\n\nexport type PaginationState = \"first\" | \"middle\" | \"last\" | \"single\"\n\nexport function getPaginationState(page: number, pageCount: number): PaginationState {\n  if (pageCount <= 1) return \"single\"\n  if (page <= 1) return \"first\"\n  if (page >= pageCount) return \"last\"\n  return \"middle\"\n}\n\nexport type PaginationProps = BoxProps & {\n  page?: number\n  pageCount?: number\n  onPageChange?: (page: number) => void\n}\n\nexport function Pagination({ className, page = 1, pageCount = 1, onPageChange, ...props }: PaginationProps) {\n  const state = getPaginationState(page, pageCount)\n\n  return (\n    <Box\n      className={cn(\"flex min-h-control-md flex-row items-center justify-between gap-2\", className)}\n      data-state={state}\n      {...props}\n    >\n      <Button\n        className=\"min-w-control-md\"\n        disabled={state === \"first\" || state === \"single\"}\n        onClick={() => onPageChange?.(page - 1)}\n        size=\"sm\"\n        variant=\"outline\"\n      >\n        Prev\n      </Button>\n      <Text className=\"text-sm text-muted-foreground\">{page} / {pageCount}</Text>\n      <Button\n        className=\"min-w-control-md\"\n        disabled={state === \"last\" || state === \"single\"}\n        onClick={() => onPageChange?.(page + 1)}\n        size=\"sm\"\n        variant=\"outline\"\n      >\n        Next\n      </Button>\n    </Box>\n  )\n}\n",
+      "path": "components/ui/pagination.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "name": "pagination",
+  "registryDependencies": [
+    "button",
+    "primitives",
+    "state"
+  ],
+  "skylineSafe": true,
+  "title": "Pagination",
+  "type": "registry:ui",
+  "webviewSafe": true
+}

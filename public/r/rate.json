@@ -1,0 +1,23 @@
+{
+  "$schema": "https://tikxel.github.io/ui/r/schema.json",
+  "category": "forms",
+  "description": "Rate component adapted for Taro React WeChat mini programs.",
+  "docsUrl": "https://tikxel.github.io/ui/components/?name=rate",
+  "files": [
+    {
+      "content": "import { cn } from \"../../lib/cn\"\nimport { useControllableState } from \"../../lib/use-controllable-state\"\nimport { Box, Pressable, type BoxProps } from \"./primitives\"\nimport { Icon, type IconSize } from \"./icon\"\n\nexport type RateItemState = \"selected\" | \"half\" | \"unselected\"\n\nexport function getRateItemState(index: number, value: number, allowHalf = false): RateItemState {\n  if (index <= value) return \"selected\"\n  if (allowHalf && index - 0.5 <= value) return \"half\"\n  return \"unselected\"\n}\n\nexport type RateProps = BoxProps & {\n  allowClear?: boolean\n  allowHalf?: boolean\n  color?: string\n  count?: number\n  defaultValue?: number\n  disabled?: boolean\n  onValueChange?: (value: number) => void\n  readonly?: boolean\n  size?: IconSize\n  value?: number\n  voidColor?: string\n}\n\nexport function Rate({\n  allowClear = false,\n  allowHalf = false,\n  className,\n  color,\n  count = 5,\n  defaultValue = 0,\n  disabled = false,\n  onValueChange,\n  readonly = false,\n  size = \"sm\",\n  value,\n  voidColor,\n  ...props\n}: RateProps) {\n  const [currentValue, setValue] = useControllableState({\n    value,\n    defaultValue,\n    onChange: onValueChange\n  })\n  const interactive = !disabled && !readonly\n\n  const selectValue = (next: number) => {\n    if (!interactive) return\n    if (allowClear && next === currentValue) {\n      setValue(0)\n      return\n    }\n    setValue(next)\n  }\n\n  return (\n    <Box\n      className={cn(\"flex flex-row items-center gap-1\", disabled && \"opacity-70\", className)}\n      data-disabled={disabled ? \"true\" : undefined}\n      data-readonly={readonly ? \"true\" : undefined}\n      data-value={currentValue}\n      {...props}\n    >\n      {Array.from({ length: count }).map((_, index) => {\n        const itemValue = index + 1\n        const state = getRateItemState(itemValue, currentValue, allowHalf)\n        const iconNode = (\n          <Icon\n            color={state === \"unselected\" ? voidColor : color}\n            filled={state === \"selected\"}\n            name={state === \"half\" ? \"star-half\" : \"star\"}\n            size={size}\n            tone={state === \"unselected\" ? \"muted\" : \"primary\"}\n          />\n        )\n\n        if (!allowHalf) {\n          return (\n            <Pressable\n              className=\"flex flex-row size-control-sm items-center justify-center\"\n              data-state={state}\n              disabled={!interactive}\n              key={itemValue}\n              onClick={() => selectValue(itemValue)}\n            >\n              {iconNode}\n            </Pressable>\n          )\n        }\n\n        return (\n          <Box\n            className=\"relative flex flex-row size-control-sm items-center justify-center\"\n            data-state={state}\n            key={itemValue}\n          >\n            {iconNode}\n            {interactive ? (\n              <>\n                <Pressable\n                  className=\"absolute bottom-0 left-0 top-0 w-1/2\"\n                  data-half-value={itemValue - 0.5}\n                  onClick={() => selectValue(itemValue - 0.5)}\n                />\n                <Pressable\n                  className=\"absolute bottom-0 right-0 top-0 w-1/2\"\n                  data-half-value={itemValue}\n                  onClick={() => selectValue(itemValue)}\n                />\n              </>\n            ) : null}\n          </Box>\n        )\n      })}\n    </Box>\n  )\n}\n",
+      "path": "components/ui/rate.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "name": "rate",
+  "registryDependencies": [
+    "icon",
+    "primitives",
+    "state"
+  ],
+  "skylineSafe": true,
+  "title": "Rate",
+  "type": "registry:ui",
+  "webviewSafe": true
+}

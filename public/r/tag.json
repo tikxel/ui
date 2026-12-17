@@ -1,0 +1,22 @@
+{
+  "$schema": "https://tikxel.github.io/ui/r/schema.json",
+  "category": "data-display",
+  "description": "Tag component adapted for Taro React WeChat mini programs.",
+  "docsUrl": "https://tikxel.github.io/ui/components/?name=tag",
+  "files": [
+    {
+      "content": "// Render selectable semantic tags with Skyline-safe flex layout and exported cva variants.\nimport { cva, type VariantProps } from \"class-variance-authority\"\n\nimport { cn } from \"../../lib/cn\"\nimport { normalizeSize, TAG_SIZE_CLASSES, type TikxelSize } from \"../../lib/size\"\nimport { Pressable, Text, type PressableProps } from \"./primitives\"\n\nexport const tagVariants = cva(\n  \"flex shrink-0 self-start flex-row items-center justify-center whitespace-nowrap rounded-full border\",\n  {\n    variants: {\n      variant: {\n        default: \"border-transparent bg-muted text-foreground\",\n        secondary: \"border-transparent bg-secondary text-secondary-foreground\",\n        outline: \"border-border bg-card text-foreground\"\n      },\n      selected: {\n        true: \"border-primary bg-primary text-primary-foreground\",\n        false: \"\"\n      }\n    },\n    defaultVariants: {\n      variant: \"default\",\n      selected: false\n    }\n  }\n)\n\nexport type TagProps = PressableProps &\n  VariantProps<typeof tagVariants> & {\n    selected?: boolean\n    size?: TikxelSize\n  }\n\nexport function Tag({ children, className, variant, selected, size = \"default\", disabled, ...props }: TagProps) {\n  const normalizedSize = normalizeSize(size)\n  return (\n    <Pressable\n      className={cn(tagVariants({ variant, selected }), TAG_SIZE_CLASSES[normalizedSize], className)}\n      data-disabled={disabled ? \"true\" : undefined}\n      data-size={normalizedSize}\n      data-slot=\"tag\"\n      data-state={selected ? \"selected\" : \"unselected\"}\n      disabled={disabled}\n      {...props}\n    >\n      {typeof children === \"string\" || typeof children === \"number\" ? (\n        <Text>{children}</Text>\n      ) : (\n        children\n      )}\n    </Pressable>\n  )\n}\n",
+      "path": "components/ui/tag.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "name": "tag",
+  "registryDependencies": [
+    "primitives",
+    "state"
+  ],
+  "skylineSafe": true,
+  "title": "Tag",
+  "type": "registry:ui",
+  "webviewSafe": true
+}

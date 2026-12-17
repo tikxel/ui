@@ -1,0 +1,22 @@
+{
+  "$schema": "https://tikxel.github.io/ui/r/schema.json",
+  "dependencies": {
+    "class-variance-authority": "0.7.1"
+  },
+  "description": "Shared component variant helpers.",
+  "files": [
+    {
+      "content": "// Compose reusable visual recipes from size maps. No platform, form or event concerns.\nimport { cva } from \"class-variance-authority\"\nimport { CONTROL_MIN_HEIGHT_CLASSES, CONTROL_SQUARE } from \"./size\"\n\nexport const fieldBase = \"box-border min-w-0 rounded-md border border-input bg-card text-foreground\"\nexport const controlBase = [fieldBase, CONTROL_MIN_HEIGHT_CLASSES.md].join(\" \")\nexport const focusRing = \"border-ring\"\nexport const disabledField = \"bg-muted text-muted-foreground opacity-60\"\n\nexport const controlButtonVariants = cva(\n  \"ui-button box-border inline-flex w-auto flex-row items-center justify-center gap-1.5 rounded-md font-medium tikxel-transition\",\n  {\n    variants: {\n      variant: {\n        default: \"bg-primary text-primary-foreground\",\n        secondary: \"bg-secondary text-secondary-foreground\",\n        outline: \"border border-input bg-card text-foreground\",\n        ghost: \"bg-transparent text-foreground\",\n        destructive: \"bg-destructive text-destructive-foreground\",\n        link: \"bg-transparent text-primary\"\n      },\n      size: {\n        xs: \"min-h-control-xs px-2 text-xs\",\n        ...CONTROL_MIN_HEIGHT_CLASSES,\n        default: CONTROL_MIN_HEIGHT_CLASSES.md,\n        \"icon-xs\": \"size-control-xs p-0 text-xs\",\n        \"icon-sm\": CONTROL_SQUARE.sm + \" p-0 text-sm\",\n        icon: CONTROL_SQUARE.md + \" p-0 text-base\",\n        \"icon-lg\": CONTROL_SQUARE.lg + \" p-0 text-md\"\n      }\n    },\n    compoundVariants: [\n      { variant: \"link\", className: \"min-h-0 px-0 py-0.5\" }\n    ],\n    defaultVariants: { variant: \"default\", size: \"md\" }\n  }\n)\n",
+      "path": "lib/variants.ts",
+      "type": "registry:lib"
+    }
+  ],
+  "name": "variants",
+  "registryDependencies": [
+    "utils"
+  ],
+  "skylineSafe": true,
+  "title": "shared variants",
+  "type": "registry:lib",
+  "webviewSafe": true
+}

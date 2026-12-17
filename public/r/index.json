@@ -1,0 +1,1436 @@
+{
+  "$schema": "https://tikxel.github.io/ui/r/schema.json",
+  "homepage": "https://tikxel.github.io/ui",
+  "version": "0.1.0",
+  "items": [
+    {
+      "description": "Semantic Tailwind token CSS for Taro WeChat mini programs.",
+      "name": "styles",
+      "skylineSafe": true,
+      "title": "Tikxel tokens",
+      "type": "registry:style",
+      "webviewSafe": true
+    },
+    {
+      "description": "Class composition helper for Tikxel components.",
+      "name": "utils",
+      "registryDependencies": [
+        "styles"
+      ],
+      "skylineSafe": true,
+      "title": "cn utility",
+      "type": "registry:lib",
+      "webviewSafe": true
+    },
+    {
+      "description": "Controllable state and strict context helpers for Tikxel components.",
+      "name": "state",
+      "registryDependencies": [
+        "utils"
+      ],
+      "skylineSafe": true,
+      "title": "State helpers",
+      "type": "registry:lib",
+      "webviewSafe": true
+    },
+    {
+      "description": "Shared component variant helpers.",
+      "name": "variants",
+      "registryDependencies": [
+        "utils"
+      ],
+      "skylineSafe": true,
+      "title": "shared variants",
+      "type": "registry:lib",
+      "webviewSafe": true
+    },
+    {
+      "description": "Taro primitive wrappers shared by Tikxel source components.",
+      "name": "primitives",
+      "registryDependencies": [
+        "utils"
+      ],
+      "skylineSafe": true,
+      "title": "Tikxel primitives",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "description": "App-tree layer primitive for Dialog and Toast-like overlays.",
+      "name": "layer",
+      "registryDependencies": [
+        "primitives"
+      ],
+      "skylineSafe": true,
+      "title": "Layer primitive",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "overlays",
+      "description": "Action Sheet component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=action-sheet",
+      "name": "action-sheet",
+      "registryDependencies": [
+        "layer",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Action Sheet",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "data-display",
+      "description": "Accordion component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=accordion",
+      "name": "accordion",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Accordion",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "feedback",
+      "description": "Activity Indicator component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=activity-indicator",
+      "name": "activity-indicator",
+      "registryDependencies": [
+        "spinner",
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Activity Indicator",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "data-display",
+      "description": "Article component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=article",
+      "name": "article",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Article",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "feedback",
+      "description": "Alert component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=alert",
+      "name": "alert",
+      "registryDependencies": [
+        "icon",
+        "primitives",
+        "utils"
+      ],
+      "skylineSafe": true,
+      "title": "Alert",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "overlays",
+      "description": "Alert Dialog component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=alert-dialog",
+      "name": "alert-dialog",
+      "registryDependencies": [
+        "button",
+        "layer",
+        "state",
+        "primitives"
+      ],
+      "skylineSafe": true,
+      "title": "Alert Dialog",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "layout",
+      "description": "Aspect Ratio component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=aspect-ratio",
+      "name": "aspect-ratio",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Aspect Ratio",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "data-display",
+      "description": "Avatar component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=avatar",
+      "name": "avatar",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Avatar",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "data-display",
+      "description": "Badge component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=badge",
+      "name": "badge",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Badge",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "navigation",
+      "description": "Breadcrumb component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=breadcrumb",
+      "name": "breadcrumb",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Breadcrumb",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "actions",
+      "description": "Button component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=button",
+      "name": "button",
+      "registryDependencies": [
+        "icon",
+        "primitives",
+        "variants"
+      ],
+      "skylineSafe": true,
+      "title": "Button",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "actions",
+      "description": "Button Group component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=button-group",
+      "name": "button-group",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Button Group",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "data-display",
+      "description": "Calendar component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=calendar",
+      "name": "calendar",
+      "registryDependencies": [
+        "icon",
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Calendar",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "layout",
+      "description": "Card component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=card",
+      "name": "card",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Card",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "data-display",
+      "description": "Carousel component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=carousel",
+      "name": "carousel",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Carousel",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "data-display",
+      "description": "Chart component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=chart",
+      "name": "chart",
+      "registryDependencies": [
+        "primitives"
+      ],
+      "skylineSafe": true,
+      "title": "Chart",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "forms",
+      "description": "Checkbox component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=checkbox",
+      "name": "checkbox",
+      "registryDependencies": [
+        "icon",
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Checkbox",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "layout",
+      "description": "Collapsible component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=collapsible",
+      "name": "collapsible",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Collapsible",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "forms",
+      "description": "Combobox component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=combobox",
+      "name": "combobox",
+      "registryDependencies": [
+        "icon",
+        "primitives",
+        "state",
+        "variants"
+      ],
+      "skylineSafe": true,
+      "title": "Combobox",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "navigation",
+      "description": "Command component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=command",
+      "name": "command",
+      "registryDependencies": [
+        "icon",
+        "primitives"
+      ],
+      "skylineSafe": true,
+      "title": "Command",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "overlays",
+      "description": "Context Menu component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=context-menu",
+      "name": "context-menu",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Context Menu",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "data-display",
+      "description": "Countdown component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=countdown",
+      "name": "countdown",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Countdown",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "overlays",
+      "description": "Curtain component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=curtain",
+      "name": "curtain",
+      "registryDependencies": [
+        "layer",
+        "state",
+        "primitives"
+      ],
+      "skylineSafe": true,
+      "title": "Curtain",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "data-display",
+      "description": "Data List component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=data-list",
+      "name": "data-list",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Data List",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "data-display",
+      "description": "Data Table component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=data-table",
+      "name": "data-table",
+      "registryDependencies": [
+        "table"
+      ],
+      "skylineSafe": true,
+      "title": "Data Table",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "forms",
+      "description": "Date Picker component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=date-picker",
+      "name": "date-picker",
+      "registryDependencies": [
+        "calendar",
+        "icon",
+        "layer",
+        "primitives",
+        "state",
+        "variants"
+      ],
+      "skylineSafe": true,
+      "title": "Date Picker",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "overlays",
+      "description": "Dialog component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=dialog",
+      "name": "dialog",
+      "registryDependencies": [
+        "button",
+        "layer",
+        "state",
+        "primitives"
+      ],
+      "skylineSafe": true,
+      "title": "Dialog",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "layout",
+      "description": "Direction component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=direction",
+      "name": "direction",
+      "registryDependencies": [
+        "primitives"
+      ],
+      "skylineSafe": true,
+      "title": "Direction",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "layout",
+      "description": "Divider component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=divider",
+      "name": "divider",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Divider",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "overlays",
+      "description": "Dropdown Menu component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=dropdown-menu",
+      "name": "dropdown-menu",
+      "registryDependencies": [
+        "layer",
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Dropdown Menu",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "overlays",
+      "description": "Drawer component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=drawer",
+      "name": "drawer",
+      "registryDependencies": [
+        "sheet"
+      ],
+      "skylineSafe": true,
+      "title": "Drawer",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "feedback",
+      "description": "Empty component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=empty",
+      "name": "empty",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Empty",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "actions",
+      "description": "Fab component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=fab",
+      "name": "fab",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Fab",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "forms",
+      "description": "Field component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=field",
+      "name": "field",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Field",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "layout",
+      "description": "Flex component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=flex",
+      "name": "flex",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Flex",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "overlays",
+      "description": "Float Layout component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=float-layout",
+      "name": "float-layout",
+      "registryDependencies": [
+        "layer",
+        "state",
+        "primitives"
+      ],
+      "skylineSafe": true,
+      "title": "Float Layout",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "forms",
+      "description": "Form component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=form",
+      "name": "form",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Form",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "layout",
+      "description": "Grid component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=grid",
+      "name": "grid",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Grid",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "overlays",
+      "description": "Hover Card component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=hover-card",
+      "name": "hover-card",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Hover Card",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "data-display",
+      "description": "Icon component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=icon",
+      "name": "icon",
+      "registryDependencies": [
+        "primitives",
+        "utils"
+      ],
+      "skylineSafe": true,
+      "title": "Icon",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "data-display",
+      "description": "Image component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=image",
+      "name": "image",
+      "registryDependencies": [
+        "icon",
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Image",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "forms",
+      "description": "Image Picker component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=image-picker",
+      "name": "image-picker",
+      "registryDependencies": [
+        "icon",
+        "primitives"
+      ],
+      "skylineSafe": true,
+      "title": "Image Picker",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "navigation",
+      "description": "Indexes component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=indexes",
+      "name": "indexes",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Indexes",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "forms",
+      "description": "Input component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=input",
+      "name": "input",
+      "registryDependencies": [
+        "primitives",
+        "variants"
+      ],
+      "skylineSafe": true,
+      "title": "Input",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "forms",
+      "description": "Input Group component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=input-group",
+      "name": "input-group",
+      "registryDependencies": [
+        "primitives",
+        "variants"
+      ],
+      "skylineSafe": true,
+      "title": "Input Group",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "forms",
+      "description": "Input Number component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=input-number",
+      "name": "input-number",
+      "registryDependencies": [
+        "icon",
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Input Number",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "forms",
+      "description": "Input OTP component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=input-otp",
+      "name": "input-otp",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Input OTP",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "data-display",
+      "description": "Item component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=item",
+      "name": "item",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Item",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "data-display",
+      "description": "Kbd component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=kbd",
+      "name": "kbd",
+      "registryDependencies": [
+        "primitives"
+      ],
+      "skylineSafe": true,
+      "title": "Kbd",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "forms",
+      "description": "Label component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=label",
+      "name": "label",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Label",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "data-display",
+      "description": "List component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=list",
+      "name": "list",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "List",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "feedback",
+      "description": "Load More component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=load-more",
+      "name": "load-more",
+      "registryDependencies": [
+        "icon",
+        "spinner",
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Load More",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "feedback",
+      "description": "Loading component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=loading",
+      "name": "loading",
+      "registryDependencies": [
+        "icon",
+        "primitives"
+      ],
+      "skylineSafe": true,
+      "title": "Loading",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "navigation",
+      "description": "Menubar component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=menubar",
+      "name": "menubar",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Menubar",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "feedback",
+      "description": "Message component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=message",
+      "name": "message",
+      "registryDependencies": [
+        "icon",
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Message",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "overlays",
+      "description": "Modal component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=modal",
+      "name": "modal",
+      "registryDependencies": [
+        "layer",
+        "state",
+        "primitives"
+      ],
+      "skylineSafe": true,
+      "title": "Modal",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "navigation",
+      "description": "NavBar component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=nav-bar",
+      "name": "nav-bar",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "NavBar",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "navigation",
+      "description": "Navigation Menu component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=navigation-menu",
+      "name": "navigation-menu",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Navigation Menu",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "forms",
+      "description": "Native Select component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=native-select",
+      "name": "native-select",
+      "registryDependencies": [
+        "primitives",
+        "state",
+        "variants"
+      ],
+      "skylineSafe": true,
+      "title": "Native Select",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "feedback",
+      "description": "NoticeBar component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=notice-bar",
+      "name": "notice-bar",
+      "registryDependencies": [
+        "icon",
+        "primitives"
+      ],
+      "skylineSafe": true,
+      "title": "NoticeBar",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "navigation",
+      "description": "Pagination component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=pagination",
+      "name": "pagination",
+      "registryDependencies": [
+        "button",
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Pagination",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "forms",
+      "description": "Picker component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=picker",
+      "name": "picker",
+      "registryDependencies": [
+        "icon",
+        "layer",
+        "primitives",
+        "state",
+        "variants"
+      ],
+      "skylineSafe": true,
+      "title": "Picker",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "forms",
+      "description": "Picker View component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=picker-view",
+      "name": "picker-view",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Picker View",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "feedback",
+      "description": "Progress component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=progress",
+      "name": "progress",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Progress",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "overlays",
+      "description": "Popover component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=popover",
+      "name": "popover",
+      "registryDependencies": [
+        "layer",
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Popover",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "forms",
+      "description": "Radio Group component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=radio-group",
+      "name": "radio-group",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Radio Group",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "forms",
+      "description": "Range component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=range",
+      "name": "range",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Range",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "forms",
+      "description": "Rate component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=rate",
+      "name": "rate",
+      "registryDependencies": [
+        "icon",
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Rate",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "layout",
+      "description": "Resizable component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=resizable",
+      "name": "resizable",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Resizable",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "layout",
+      "description": "Safe Area component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=safe-area",
+      "name": "safe-area",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Safe Area",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "layout",
+      "description": "Scroll Area component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=scroll-area",
+      "name": "scroll-area",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Scroll Area",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "forms",
+      "description": "Search Bar component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=search-bar",
+      "name": "search-bar",
+      "registryDependencies": [
+        "primitives",
+        "variants"
+      ],
+      "skylineSafe": true,
+      "title": "Search Bar",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "forms",
+      "description": "Select component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=select",
+      "name": "select",
+      "registryDependencies": [
+        "icon",
+        "layer",
+        "primitives",
+        "state",
+        "variants"
+      ],
+      "skylineSafe": true,
+      "title": "Select",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "layout",
+      "description": "Separator component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=separator",
+      "name": "separator",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Separator",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "navigation",
+      "description": "Segmented Control component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=segmented-control",
+      "name": "segmented-control",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Segmented Control",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "overlays",
+      "description": "Sheet component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=sheet",
+      "name": "sheet",
+      "registryDependencies": [
+        "layer",
+        "state",
+        "primitives"
+      ],
+      "skylineSafe": true,
+      "title": "Sheet",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "navigation",
+      "description": "Sidebar component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=sidebar",
+      "name": "sidebar",
+      "registryDependencies": [
+        "layer",
+        "state",
+        "primitives"
+      ],
+      "skylineSafe": true,
+      "title": "Sidebar",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "feedback",
+      "description": "Skeleton component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=skeleton",
+      "name": "skeleton",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Skeleton",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "forms",
+      "description": "Slider component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=slider",
+      "name": "slider",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Slider",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "feedback",
+      "description": "Sonner component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=sonner",
+      "name": "sonner",
+      "registryDependencies": [
+        "icon",
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Sonner",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "feedback",
+      "description": "Spinner component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=spinner",
+      "name": "spinner",
+      "registryDependencies": [
+        "icon",
+        "primitives"
+      ],
+      "skylineSafe": true,
+      "title": "Spinner",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "navigation",
+      "description": "Steps component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=steps",
+      "name": "steps",
+      "registryDependencies": [
+        "icon",
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Steps",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "actions",
+      "description": "Swipe Action component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=swipe-action",
+      "name": "swipe-action",
+      "registryDependencies": [
+        "button",
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Swipe Action",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "forms",
+      "description": "Switch component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=switch",
+      "name": "switch",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Switch",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "navigation",
+      "description": "TabBar component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=tab-bar",
+      "name": "tab-bar",
+      "registryDependencies": [
+        "icon",
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "TabBar",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "data-display",
+      "description": "Table component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=table",
+      "name": "table",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Table",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "navigation",
+      "description": "Tabs component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=tabs",
+      "name": "tabs",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Tabs",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "data-display",
+      "description": "Tag component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=tag",
+      "name": "tag",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Tag",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "forms",
+      "description": "Textarea component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=textarea",
+      "name": "textarea",
+      "registryDependencies": [
+        "primitives",
+        "variants"
+      ],
+      "skylineSafe": true,
+      "title": "Textarea",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "feedback",
+      "description": "Toast component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=toast",
+      "name": "toast",
+      "registryDependencies": [
+        "icon",
+        "primitives"
+      ],
+      "skylineSafe": true,
+      "title": "Toast",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "overlays",
+      "description": "Tooltip component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=tooltip",
+      "name": "tooltip",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Tooltip",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "actions",
+      "description": "Toggle component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=toggle",
+      "name": "toggle",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Toggle",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "actions",
+      "description": "Toggle Group component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=toggle-group",
+      "name": "toggle-group",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Toggle Group",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "data-display",
+      "description": "Timeline component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=timeline",
+      "name": "timeline",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Timeline",
+      "type": "registry:ui",
+      "webviewSafe": true
+    },
+    {
+      "category": "data-display",
+      "description": "Typography component adapted for Taro React WeChat mini programs.",
+      "docsUrl": "https://tikxel.github.io/ui/components/?name=typography",
+      "name": "typography",
+      "registryDependencies": [
+        "primitives",
+        "state"
+      ],
+      "skylineSafe": true,
+      "title": "Typography",
+      "type": "registry:ui",
+      "webviewSafe": true
+    }
+  ],
+  "name": "tikxel"
+}

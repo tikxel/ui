@@ -1,0 +1,22 @@
+{
+  "$schema": "https://tikxel.github.io/ui/r/schema.json",
+  "category": "forms",
+  "description": "Field component adapted for Taro React WeChat mini programs.",
+  "docsUrl": "https://tikxel.github.io/ui/components/?name=field",
+  "files": [
+    {
+      "content": "import { cn } from \"../../lib/cn\"\nimport { Box, Text, type BoxProps, type TextProps } from \"./primitives\"\n\nexport type FieldRootProps = BoxProps & {\n  invalid?: boolean\n  disabled?: boolean\n}\n\nexport type FieldDescriptionProps = TextProps\nexport type FieldErrorProps = TextProps\n\nexport function FieldRoot({ className, invalid, disabled, ...props }: FieldRootProps) {\n  return (\n    <Box\n      className={cn(\"flex flex-col gap-2\", className)}\n      data-disabled={disabled ? \"true\" : undefined}\n      data-invalid={invalid ? \"true\" : undefined}\n      {...props}\n    />\n  )\n}\n\nexport function FieldLabel({ className, ...props }: TextProps) {\n  return <Text className={cn(\"block text-xs font-medium text-foreground\", className)} {...props} />\n}\n\nexport function FieldDescription({ className, ...props }: FieldDescriptionProps) {\n  return (\n    <Text\n      className={cn(\"block text-xs leading-snug text-muted-foreground\", className)}\n      {...props}\n    />\n  )\n}\n\nexport function FieldError({ className, ...props }: FieldErrorProps) {\n  return <Text className={cn(\"block text-xs leading-snug text-destructive\", className)} {...props} />\n}\n\nexport const Field = Object.assign(FieldRoot, {\n  Root: FieldRoot,\n  Label: FieldLabel,\n  Description: FieldDescription,\n  Error: FieldError\n})\n",
+      "path": "components/ui/field.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "name": "field",
+  "registryDependencies": [
+    "primitives",
+    "state"
+  ],
+  "skylineSafe": true,
+  "title": "Field",
+  "type": "registry:ui",
+  "webviewSafe": true
+}

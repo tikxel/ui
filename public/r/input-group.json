@@ -1,0 +1,22 @@
+{
+  "$schema": "https://tikxel.github.io/ui/r/schema.json",
+  "category": "forms",
+  "description": "Input Group component adapted for Taro React WeChat mini programs.",
+  "docsUrl": "https://tikxel.github.io/ui/components/?name=input-group",
+  "files": [
+    {
+      "content": "// Share one border and one size across input slots. Consumers own value and validation.\nimport * as React from \"react\"\nimport { cn } from \"../../lib/cn\"\nimport { CONTROL_HEIGHT_CLASSES, normalizeSize, TEXT_SIZE_CLASSES, type TikxelSize } from \"../../lib/size\"\nimport { fieldBase } from \"../../lib/variants\"\nimport { Box, Text, type BoxProps, type TextProps } from \"./primitives\"\nimport { InputBase, type InputBaseProps } from \"./primitives/input-base\"\n\nexport type InputGroupRootProps = BoxProps & { size?: TikxelSize; invalid?: boolean }\nexport type InputGroupAddonProps = TextProps\nexport type InputGroupControlProps = BoxProps\nexport type InputGroupInputProps = InputBaseProps & { size?: TikxelSize }\n\nconst GroupSize = React.createContext<TikxelSize>(\"md\")\n\nfunction InputGroupRoot({ className, size, invalid, ...props }: InputGroupRootProps) {\n  const normalizedSize = normalizeSize(size)\n  return (\n    <GroupSize.Provider value={normalizedSize}>\n      <Box\n        className={cn(\n          fieldBase, \"tikxel-field-group flex flex-row items-center gap-2\",\n          CONTROL_HEIGHT_CLASSES[normalizedSize], invalid && \"border-destructive\", className\n        )}\n        data-size={normalizedSize}\n        data-invalid={invalid ? \"true\" : undefined}\n        {...props}\n      />\n    </GroupSize.Provider>\n  )\n}\n\nfunction InputGroupAddon({ className, ...props }: InputGroupAddonProps) {\n  return <Text className={cn(\"shrink-0 whitespace-nowrap text-muted-foreground\", className)} {...props} />\n}\n\nfunction InputGroupControl({ className, ...props }: InputGroupControlProps) {\n  return <Box className={cn(\"h-full min-w-0 flex-1\", className)} {...props} />\n}\n\nfunction InputGroupInput({ className, size, ...props }: InputGroupInputProps) {\n  const inherited = React.useContext(GroupSize)\n  return (\n    <InputBase\n      className={cn(\n        \"block h-full min-w-0 flex-1 border-0 bg-transparent p-0 text-foreground\",\n        TEXT_SIZE_CLASSES[normalizeSize(size ?? inherited)], className\n      )}\n      {...props}\n    />\n  )\n}\n\nexport const InputGroup = {\n  Root: InputGroupRoot,\n  Addon: InputGroupAddon,\n  Control: InputGroupControl,\n  Input: InputGroupInput\n}\n",
+      "path": "components/ui/input-group.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "name": "input-group",
+  "registryDependencies": [
+    "primitives",
+    "variants"
+  ],
+  "skylineSafe": true,
+  "title": "Input Group",
+  "type": "registry:ui",
+  "webviewSafe": true
+}

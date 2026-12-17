@@ -1,0 +1,22 @@
+{
+  "$schema": "https://tikxel.github.io/ui/r/schema.json",
+  "category": "data-display",
+  "description": "List component adapted for Taro React WeChat mini programs.",
+  "docsUrl": "https://tikxel.github.io/ui/components/?name=list",
+  "files": [
+    {
+      "content": "import { cn } from \"../../lib/cn\"\nimport { CONTROL_MIN_HEIGHT_CLASSES, normalizeSize, type TikxelSize } from \"../../lib/size\"\nimport { Box, Pressable, type BoxProps, type PressableProps } from \"./primitives\"\n\nexport type ListItemState = \"default\" | \"selected\" | \"disabled\"\n\nexport function getListItemState({\n  selected,\n  disabled\n}: {\n  selected?: boolean\n  disabled?: boolean\n}): ListItemState {\n  if (disabled) return \"disabled\"\n  if (selected) return \"selected\"\n  return \"default\"\n}\n\nexport type ListProps = BoxProps\n\nexport function List({ className, ...props }: ListProps) {\n  return (\n    <Box\n      className={cn(\n        \"overflow-hidden rounded-md border border-border bg-card text-card-foreground\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nexport type ListItemProps = PressableProps & {\n  selected?: boolean\n  size?: TikxelSize\n}\n\nexport function ListItem({ className, selected, size = \"default\", disabled, ...props }: ListItemProps) {\n  const state = getListItemState({ selected, disabled })\n  const normalizedSize = normalizeSize(size)\n\n  return (\n    <Pressable\n      className={cn(\n        \"flex flex-row items-center justify-between gap-2 border-b border-border text-foreground last:border-b-0\",\n        CONTROL_MIN_HEIGHT_CLASSES[normalizedSize],\n        state === \"selected\" && \"bg-secondary\",\n        className\n      )}\n      data-disabled={disabled ? \"true\" : undefined}\n      data-size={normalizedSize}\n      data-state={state}\n      disabled={disabled}\n      {...props}\n    />\n  )\n}\n",
+      "path": "components/ui/list.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "name": "list",
+  "registryDependencies": [
+    "primitives",
+    "state"
+  ],
+  "skylineSafe": true,
+  "title": "List",
+  "type": "registry:ui",
+  "webviewSafe": true
+}

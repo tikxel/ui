@@ -1,0 +1,22 @@
+{
+  "$schema": "https://tikxel.github.io/ui/r/schema.json",
+  "category": "layout",
+  "description": "Divider component adapted for Taro React WeChat mini programs.",
+  "docsUrl": "https://tikxel.github.io/ui/components/?name=divider",
+  "files": [
+    {
+      "content": "import { cn } from \"../../lib/cn\"\nimport { Box, Text, type BoxProps } from \"./primitives\"\n\nexport type DividerProps = BoxProps & {\n  orientation?: \"horizontal\" | \"vertical\"\n}\n\nexport function Divider({\n  className,\n  children,\n  orientation = \"horizontal\",\n  ...props\n}: DividerProps) {\n  if (orientation === \"vertical\") {\n    return <Box className={cn(\"h-full w-px bg-border\", className)} data-orientation=\"vertical\" {...props} />\n  }\n\n  return (\n    <Box\n      className={cn(\"flex min-h-5 flex-row items-center gap-2 border-border text-muted-foreground\", className)}\n      data-orientation=\"horizontal\"\n      {...props}\n    >\n      <Box className=\"h-px flex-1 bg-border\" />\n      {children ? <Text className=\"text-xs text-muted-foreground\">{children}</Text> : null}\n      <Box className=\"h-px flex-1 bg-border\" />\n    </Box>\n  )\n}\n",
+      "path": "components/ui/divider.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "name": "divider",
+  "registryDependencies": [
+    "primitives",
+    "state"
+  ],
+  "skylineSafe": true,
+  "title": "Divider",
+  "type": "registry:ui",
+  "webviewSafe": true
+}

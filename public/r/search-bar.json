@@ -1,0 +1,22 @@
+{
+  "$schema": "https://tikxel.github.io/ui/r/schema.json",
+  "category": "forms",
+  "description": "Search Bar component adapted for Taro React WeChat mini programs.",
+  "docsUrl": "https://tikxel.github.io/ui/components/?name=search-bar",
+  "files": [
+    {
+      "content": "// Compose a single field box around an input and optional actions. Search policy stays in the app.\nimport type * as React from \"react\"\nimport { cn } from \"../../lib/cn\"\nimport { CONTROL_HEIGHT_CLASSES, normalizeSize, type TikxelSize } from \"../../lib/size\"\nimport { disabledField, fieldBase } from \"../../lib/variants\"\nimport { Box, Pressable, Text, type BoxProps } from \"./primitives\"\nimport { InputBase, type InputBaseProps } from \"./primitives/input-base\"\n\nexport type SearchBarProps = Omit<BoxProps, \"children\"> & {\n  value?: string\n  placeholder?: string\n  prefix?: React.ReactNode\n  clearText?: React.ReactNode\n  inputProps?: Omit<InputBaseProps, \"value\" | \"placeholder\">\n  onClear?: () => void\n  onValueChange?: (value: string) => void\n  onSearch?: (value: string) => void\n  size?: TikxelSize\n  disabled?: boolean\n  invalid?: boolean\n}\n\n/** Forward native events and expose plain string callbacks for controlled consumers. */\nexport function SearchBar({\n  className,\n  value,\n  placeholder = \"Search\",\n  prefix,\n  clearText = \"Clear\",\n  inputProps,\n  onClear,\n  onValueChange,\n  onSearch,\n  disabled = inputProps?.disabled,\n  invalid,\n  size,\n  ...props\n}: SearchBarProps) {\n  const normalizedSize = normalizeSize(size)\n  const { className: inputClassName, onInput, onConfirm, ...restInputProps } = inputProps ?? {}\n  return (\n    <Box\n      className={cn(\n        fieldBase, \"tikxel-field-group flex flex-row items-center gap-2\",\n        CONTROL_HEIGHT_CLASSES[normalizedSize],\n        disabled && disabledField,\n        invalid && \"border-destructive\",\n        className\n      )}\n      data-empty={!value ? \"\" : undefined}\n      data-disabled={disabled ? \"true\" : undefined}\n      data-invalid={invalid ? \"true\" : undefined}\n      data-size={normalizedSize}\n      {...props}\n    >\n      {prefix ? <Box className=\"flex flex-row shrink-0 items-center justify-center text-muted-foreground\">{prefix}</Box> : null}\n      <InputBase\n        aria-label={placeholder}\n        confirmType=\"search\"\n        {...restInputProps}\n        className={cn(\"block h-full min-w-0 flex-1 border-0 bg-transparent p-0 text-inherit\", inputClassName)}\n        disabled={disabled}\n        placeholder={placeholder}\n        value={value}\n        onInput={(event) => {\n          if (disabled) return\n          const result = onInput?.(event)\n          onValueChange?.(event.detail.value)\n          return result\n        }}\n        onConfirm={(event) => {\n          if (disabled) return\n          onConfirm?.(event)\n          onSearch?.(event.detail.value ?? value ?? \"\")\n        }}\n      />\n      {value && !disabled && (onClear || onValueChange) ? (\n        <Pressable\n          aria-label={typeof clearText === \"string\" ? clearText : undefined}\n          className=\"-mr-2 flex flex-row h-full min-w-control-md shrink-0 items-center justify-center whitespace-nowrap\"\n          onClick={() => onClear ? onClear() : onValueChange?.(\"\")}\n        >\n          {typeof clearText === \"string\" ? <Text className=\"text-sm text-muted-foreground\">{clearText}</Text> : clearText}\n        </Pressable>\n      ) : null}\n    </Box>\n  )\n}\n",
+      "path": "components/ui/search-bar.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "name": "search-bar",
+  "registryDependencies": [
+    "primitives",
+    "variants"
+  ],
+  "skylineSafe": true,
+  "title": "Search Bar",
+  "type": "registry:ui",
+  "webviewSafe": true
+}

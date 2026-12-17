@@ -1,0 +1,169 @@
+# Tikxel UI
+
+> Atomic Tailwind CSS v4 source-first UI registry for WeChat Mini Programs (Skyline & WebView) and Taro React.
+
+Version: 0.1.0
+Website: https://tikxel.github.io/ui
+Repository: https://github.com/tikxel/tikxel
+npm CLI: `npx tikxel` / `pnpm dlx tikxel`
+
+## Quick Start
+
+```bash
+npx tikxel init --cwd . --yes
+npx tikxel add button card dialog input --cwd .
+npx tikxel doctor --cwd .
+```
+
+## Machine-Readable Endpoints
+
+- Registry Index: https://tikxel.github.io/ui/r/index.json
+- Component Catalog (AI / MCP): https://tikxel.github.io/ui/r/catalog.json
+- Config JSON Schema: https://tikxel.github.io/ui/r/schema.json
+- Full Component Reference: https://tikxel.github.io/ui/llms-full.txt
+
+## Documentation
+
+- [Quick Start](https://tikxel.github.io/ui/quick-start/)
+- [Components (95)](https://tikxel.github.io/ui/components/)
+- [Skyline & WebView Architecture](https://tikxel.github.io/ui/skyline/)
+- [Theming & Tokens](https://tikxel.github.io/ui/theme/)
+- [CLI Reference](https://tikxel.github.io/ui/cli/)
+- [Registry Contract](https://tikxel.github.io/ui/registry/)
+- [AI Coding Guide](https://tikxel.github.io/ui/ai-coding/)
+- [中文文档](https://tikxel.github.io/ui/zh/)
+
+## Hard Constraints for AI Agents
+
+1. Use `@tarojs/components` via `primitives/taro.ts` (auto-rewritten to `virtual:taro/*` for VPT). Never import `@radix-ui/*`, `lucide-react`, `ReactDOM`, `window`, `document`, or `createPortal`.
+2. Skyline & WebView parity: ALWAYS write explicit `flex-row` or `flex-col` on every `flex` container (Skyline defaults to column, WebView defaults to row). Never use `grid-cols-*`, `space-x-*`, `space-y-*`, `divide-*`, `translate-*`, `backdrop-blur`, `ring-*`, Tailwind layered `shadow-md/lg`, `hover:`, or `active:`.
+3. Never place `display: flex` on `<Text>` — wrap with `<Box>` instead.
+4. Use semantic tokens (`bg-background`, `text-foreground`, `bg-primary`, `border-border`, `tikxel-shadow`) and `data-slot` / `data-state` / `data-disabled` / `data-invalid` attributes.
+5. Run `npx tikxel info <component> --json` or `npx tikxel doctor --json` for structured diagnostics.
+
+## Design Token Vocabulary
+
+- Surfaces: `bg-background`, `bg-card`, `bg-popover`, `bg-primary`, `bg-secondary`, `bg-muted`, `bg-accent`, `bg-destructive`
+- Foreground: `text-foreground`, `text-card-foreground`, `text-popover-foreground`, `text-primary-foreground`, `text-secondary-foreground`, `text-muted-foreground`, `text-accent-foreground`, `text-destructive-foreground`
+- Borders & Focus: `border-border`, `border-input`, `border-ring`, `border-destructive`
+- Mobile Typography Scale (1rem = 32rpx): `text-2xs` (20rpx), `text-xs` (22rpx), `text-sm` (24rpx), `text-base` (26rpx), `text-md` (28rpx), `text-lg` (30rpx), `text-xl` (34rpx)
+- Touch Control Scale: `control-xs` (48rpx), `control-sm` (56rpx), `control-md` (72rpx), `control-lg` (88rpx)
+- Themes: `theme-default`, `theme-dark` / `dark`, `theme-ocean`, `theme-emerald`, `theme-violet`, `theme-warm`
+
+## Complete Component Catalog (95 Public Components)
+
+### Actions (6)
+
+- **button** (Button): Button component adapted for Taro React WeChat mini programs. | install: `npx tikxel add button` | deps: icon, primitives, variants | exports: ActionButton, Button, buttonVariants
+- **button-group** (Button Group): Button Group component adapted for Taro React WeChat mini programs. | install: `npx tikxel add button-group` | deps: primitives, state | exports: ButtonGroup
+- **fab** (Fab): Fab component adapted for Taro React WeChat mini programs. | install: `npx tikxel add fab` | deps: primitives, state | exports: Fab
+- **swipe-action** (Swipe Action): Swipe Action component adapted for Taro React WeChat mini programs. | install: `npx tikxel add swipe-action` | deps: button, primitives, state | exports: SwipeAction
+- **toggle** (Toggle): Toggle component adapted for Taro React WeChat mini programs. | install: `npx tikxel add toggle` | deps: primitives, state | exports: Toggle
+- **toggle-group** (Toggle Group): Toggle Group component adapted for Taro React WeChat mini programs. | install: `npx tikxel add toggle-group` | deps: primitives, state | exports: ToggleGroup
+
+### Forms & Inputs (22)
+
+- **checkbox** (Checkbox): Checkbox component adapted for Taro React WeChat mini programs. | install: `npx tikxel add checkbox` | deps: icon, primitives, state | exports: Checkbox
+- **combobox** (Combobox): Combobox component adapted for Taro React WeChat mini programs. | install: `npx tikxel add combobox` | deps: icon, primitives, state, variants | exports: Combobox
+- **date-picker** (Date Picker): Date Picker component adapted for Taro React WeChat mini programs. | install: `npx tikxel add date-picker` | deps: calendar, icon, layer, primitives, state, variants | exports: DatePicker, DatePickerTrigger
+- **field** (Field): Field component adapted for Taro React WeChat mini programs. | install: `npx tikxel add field` | deps: primitives, state | exports: Field, FieldDescription, FieldError, FieldLabel, FieldRoot
+- **form** (Form): Form component adapted for Taro React WeChat mini programs. | install: `npx tikxel add form` | deps: primitives, state | exports: Form
+- **image-picker** (Image Picker): Image Picker component adapted for Taro React WeChat mini programs. | install: `npx tikxel add image-picker` | deps: icon, primitives | exports: ImagePicker
+- **input** (Input): Input component adapted for Taro React WeChat mini programs. | install: `npx tikxel add input` | deps: primitives, variants | exports: Input
+- **input-group** (Input Group): Input Group component adapted for Taro React WeChat mini programs. | install: `npx tikxel add input-group` | deps: primitives, variants | exports: InputGroup
+- **input-number** (Input Number): Input Number component adapted for Taro React WeChat mini programs. | install: `npx tikxel add input-number` | deps: icon, primitives, state | exports: InputNumber
+- **input-otp** (Input OTP): Input OTP component adapted for Taro React WeChat mini programs. | install: `npx tikxel add input-otp` | deps: primitives, state | exports: InputOTP
+- **label** (Label): Label component adapted for Taro React WeChat mini programs. | install: `npx tikxel add label` | deps: primitives, state | exports: Label
+- **native-select** (Native Select): Native Select component adapted for Taro React WeChat mini programs. | install: `npx tikxel add native-select` | deps: primitives, state, variants | exports: NativeSelect, NativeSelectTrigger
+- **picker** (Picker): Picker component adapted for Taro React WeChat mini programs. | install: `npx tikxel add picker` | deps: icon, layer, primitives, state, variants | exports: Picker, PickerTrigger
+- **picker-view** (Picker View): Picker View component adapted for Taro React WeChat mini programs. | install: `npx tikxel add picker-view` | deps: primitives, state | exports: PickerView
+- **radio-group** (Radio Group): Radio Group component adapted for Taro React WeChat mini programs. | install: `npx tikxel add radio-group` | deps: primitives, state | exports: RadioGroup
+- **range** (Range): Range component adapted for Taro React WeChat mini programs. | install: `npx tikxel add range` | deps: primitives, state | exports: Range
+- **rate** (Rate): Rate component adapted for Taro React WeChat mini programs. | install: `npx tikxel add rate` | deps: icon, primitives, state | exports: Rate
+- **search-bar** (Search Bar): Search Bar component adapted for Taro React WeChat mini programs. | install: `npx tikxel add search-bar` | deps: primitives, variants | exports: SearchBar
+- **select** (Select): Select component adapted for Taro React WeChat mini programs. | install: `npx tikxel add select` | deps: icon, layer, primitives, state, variants | exports: Select, SelectTrigger
+- **slider** (Slider): Slider component adapted for Taro React WeChat mini programs. | install: `npx tikxel add slider` | deps: primitives, state | exports: Slider
+- **switch** (Switch): Switch component adapted for Taro React WeChat mini programs. | install: `npx tikxel add switch` | deps: primitives, state | exports: Switch
+- **textarea** (Textarea): Textarea component adapted for Taro React WeChat mini programs. | install: `npx tikxel add textarea` | deps: primitives, variants | exports: Textarea
+
+### Layout & Structure (11)
+
+- **aspect-ratio** (Aspect Ratio): Aspect Ratio component adapted for Taro React WeChat mini programs. | install: `npx tikxel add aspect-ratio` | deps: primitives, state | exports: AspectRatio
+- **card** (Card): Card component adapted for Taro React WeChat mini programs. | install: `npx tikxel add card` | deps: primitives, state | exports: Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle
+- **collapsible** (Collapsible): Collapsible component adapted for Taro React WeChat mini programs. | install: `npx tikxel add collapsible` | deps: primitives, state | exports: Collapsible
+- **direction** (Direction): Direction component adapted for Taro React WeChat mini programs. | install: `npx tikxel add direction` | deps: primitives | exports: Direction
+- **divider** (Divider): Divider component adapted for Taro React WeChat mini programs. | install: `npx tikxel add divider` | deps: primitives, state | exports: Divider
+- **flex** (Flex): Flex component adapted for Taro React WeChat mini programs. | install: `npx tikxel add flex` | deps: primitives, state | exports: Flex, FlexItem
+- **grid** (Grid): Grid component adapted for Taro React WeChat mini programs. | install: `npx tikxel add grid` | deps: primitives, state | exports: Grid, GridItem
+- **resizable** (Resizable): Resizable component adapted for Taro React WeChat mini programs. | install: `npx tikxel add resizable` | deps: primitives, state | exports: Resizable
+- **safe-area** (Safe Area): Safe Area component adapted for Taro React WeChat mini programs. | install: `npx tikxel add safe-area` | deps: primitives, state | exports: SafeArea
+- **scroll-area** (Scroll Area): Scroll Area component adapted for Taro React WeChat mini programs. | install: `npx tikxel add scroll-area` | deps: primitives, state | exports: ScrollArea
+- **separator** (Separator): Separator component adapted for Taro React WeChat mini programs. | install: `npx tikxel add separator` | deps: primitives, state | exports: Separator
+
+### Navigation (12)
+
+- **breadcrumb** (Breadcrumb): Breadcrumb component adapted for Taro React WeChat mini programs. | install: `npx tikxel add breadcrumb` | deps: primitives, state | exports: Breadcrumb, BreadcrumbItem, BreadcrumbSeparator
+- **command** (Command): Command component adapted for Taro React WeChat mini programs. | install: `npx tikxel add command` | deps: icon, primitives | exports: Command
+- **indexes** (Indexes): Indexes component adapted for Taro React WeChat mini programs. | install: `npx tikxel add indexes` | deps: primitives, state | exports: Indexes
+- **menubar** (Menubar): Menubar component adapted for Taro React WeChat mini programs. | install: `npx tikxel add menubar` | deps: primitives, state | exports: Menubar
+- **nav-bar** (NavBar): NavBar component adapted for Taro React WeChat mini programs. | install: `npx tikxel add nav-bar` | deps: primitives, state | exports: NavBar, NavBarTitle
+- **navigation-menu** (Navigation Menu): Navigation Menu component adapted for Taro React WeChat mini programs. | install: `npx tikxel add navigation-menu` | deps: primitives, state | exports: NavigationMenu
+- **pagination** (Pagination): Pagination component adapted for Taro React WeChat mini programs. | install: `npx tikxel add pagination` | deps: button, primitives, state | exports: Pagination
+- **segmented-control** (Segmented Control): Segmented Control component adapted for Taro React WeChat mini programs. | install: `npx tikxel add segmented-control` | deps: primitives, state | exports: SegmentedControl
+- **sidebar** (Sidebar): Sidebar component adapted for Taro React WeChat mini programs. | install: `npx tikxel add sidebar` | deps: layer, state, primitives | exports: Sidebar
+- **steps** (Steps): Steps component adapted for Taro React WeChat mini programs. | install: `npx tikxel add steps` | deps: icon, primitives, state | exports: Steps
+- **tab-bar** (TabBar): TabBar component adapted for Taro React WeChat mini programs. | install: `npx tikxel add tab-bar` | deps: icon, primitives, state | exports: TabBar, TabBarItem
+- **tabs** (Tabs): Tabs component adapted for Taro React WeChat mini programs. | install: `npx tikxel add tabs` | deps: primitives, state | exports: Tabs, getTabsState
+
+### Overlays & Dialogs (13)
+
+- **action-sheet** (Action Sheet): Action Sheet component adapted for Taro React WeChat mini programs. | install: `npx tikxel add action-sheet` | deps: layer, state | exports: ActionSheet
+- **alert-dialog** (Alert Dialog): Alert Dialog component adapted for Taro React WeChat mini programs. | install: `npx tikxel add alert-dialog` | deps: button, layer, state, primitives | exports: AlertDialog
+- **context-menu** (Context Menu): Context Menu component adapted for Taro React WeChat mini programs. | install: `npx tikxel add context-menu` | deps: primitives, state | exports: ContextMenu
+- **curtain** (Curtain): Curtain component adapted for Taro React WeChat mini programs. | install: `npx tikxel add curtain` | deps: layer, state, primitives | exports: Curtain, CurtainClose, CurtainTitle
+- **dialog** (Dialog): Dialog component adapted for Taro React WeChat mini programs. | install: `npx tikxel add dialog` | deps: button, layer, state, primitives | exports: Dialog
+- **dropdown-menu** (Dropdown Menu): Dropdown Menu component adapted for Taro React WeChat mini programs. | install: `npx tikxel add dropdown-menu` | deps: layer, primitives, state | exports: DropdownMenu
+- **drawer** (Drawer): Drawer component adapted for Taro React WeChat mini programs. | install: `npx tikxel add drawer` | deps: sheet | exports: Drawer
+- **float-layout** (Float Layout): Float Layout component adapted for Taro React WeChat mini programs. | install: `npx tikxel add float-layout` | deps: layer, state, primitives | exports: FloatLayout, FloatLayoutClose, FloatLayoutTitle
+- **hover-card** (Hover Card): Hover Card component adapted for Taro React WeChat mini programs. | install: `npx tikxel add hover-card` | deps: primitives, state | exports: HoverCard
+- **modal** (Modal): Modal component adapted for Taro React WeChat mini programs. | install: `npx tikxel add modal` | deps: layer, state, primitives | exports: Modal
+- **popover** (Popover): Popover component adapted for Taro React WeChat mini programs. | install: `npx tikxel add popover` | deps: layer, primitives, state | exports: Popover
+- **sheet** (Sheet): Sheet component adapted for Taro React WeChat mini programs. | install: `npx tikxel add sheet` | deps: layer, state, primitives | exports: Sheet
+- **tooltip** (Tooltip): Tooltip component adapted for Taro React WeChat mini programs. | install: `npx tikxel add tooltip` | deps: primitives, state | exports: Tooltip
+
+### Feedback & Status (12)
+
+- **activity-indicator** (Activity Indicator): Activity Indicator component adapted for Taro React WeChat mini programs. | install: `npx tikxel add activity-indicator` | deps: spinner, primitives, state | exports: ActivityIndicator
+- **alert** (Alert): Alert component adapted for Taro React WeChat mini programs. | install: `npx tikxel add alert` | deps: icon, primitives, utils | exports: Alert, alertVariants
+- **empty** (Empty): Empty component adapted for Taro React WeChat mini programs. | install: `npx tikxel add empty` | deps: primitives, state | exports: Empty
+- **load-more** (Load More): Load More component adapted for Taro React WeChat mini programs. | install: `npx tikxel add load-more` | deps: icon, spinner, primitives, state | exports: LoadMore
+- **loading** (Loading): Loading component adapted for Taro React WeChat mini programs. | install: `npx tikxel add loading` | deps: icon, primitives | exports: Loading
+- **message** (Message): Message component adapted for Taro React WeChat mini programs. | install: `npx tikxel add message` | deps: icon, primitives, state | exports: Message, MessageHost
+- **notice-bar** (NoticeBar): NoticeBar component adapted for Taro React WeChat mini programs. | install: `npx tikxel add notice-bar` | deps: icon, primitives | exports: NoticeBar
+- **progress** (Progress): Progress component adapted for Taro React WeChat mini programs. | install: `npx tikxel add progress` | deps: primitives, state | exports: Progress
+- **skeleton** (Skeleton): Skeleton component adapted for Taro React WeChat mini programs. | install: `npx tikxel add skeleton` | deps: primitives, state | exports: Skeleton
+- **sonner** (Sonner): Sonner component adapted for Taro React WeChat mini programs. | install: `npx tikxel add sonner` | deps: icon, primitives, state | exports: Sonner
+- **spinner** (Spinner): Spinner component adapted for Taro React WeChat mini programs. | install: `npx tikxel add spinner` | deps: icon, primitives | exports: Spinner
+- **toast** (Toast): Toast component adapted for Taro React WeChat mini programs. | install: `npx tikxel add toast` | deps: icon, primitives | exports: Toast, ToastDescription, ToastTitle, ToastViewport
+
+### Data Display (19)
+
+- **accordion** (Accordion): Accordion component adapted for Taro React WeChat mini programs. | install: `npx tikxel add accordion` | deps: primitives, state | exports: Accordion
+- **article** (Article): Article component adapted for Taro React WeChat mini programs. | install: `npx tikxel add article` | deps: primitives, state | exports: Article
+- **avatar** (Avatar): Avatar component adapted for Taro React WeChat mini programs. | install: `npx tikxel add avatar` | deps: primitives, state | exports: Avatar, AvatarFallback, AvatarImage
+- **badge** (Badge): Badge component adapted for Taro React WeChat mini programs. | install: `npx tikxel add badge` | deps: primitives, state | exports: Badge, badgeVariants
+- **calendar** (Calendar): Calendar component adapted for Taro React WeChat mini programs. | install: `npx tikxel add calendar` | deps: icon, primitives, state | exports: Calendar
+- **carousel** (Carousel): Carousel component adapted for Taro React WeChat mini programs. | install: `npx tikxel add carousel` | deps: primitives, state | exports: Carousel
+- **chart** (Chart): Chart component adapted for Taro React WeChat mini programs. | install: `npx tikxel add chart` | deps: primitives | exports: Chart
+- **countdown** (Countdown): Countdown component adapted for Taro React WeChat mini programs. | install: `npx tikxel add countdown` | deps: primitives, state | exports: Countdown
+- **data-list** (Data List): Data List component adapted for Taro React WeChat mini programs. | install: `npx tikxel add data-list` | deps: primitives, state | exports: DataList
+- **data-table** (Data Table): Data Table component adapted for Taro React WeChat mini programs. | install: `npx tikxel add data-table` | deps: table | exports: DataTable
+- **icon** (Icon): Icon component adapted for Taro React WeChat mini programs. | install: `npx tikxel add icon` | deps: primitives, utils | exports: Icon
+- **image** (Image): Image component adapted for Taro React WeChat mini programs. | install: `npx tikxel add image` | deps: icon, primitives, state | exports: Image
+- **item** (Item): Item component adapted for Taro React WeChat mini programs. | install: `npx tikxel add item` | deps: primitives, state | exports: Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemMedia, ItemTitle
+- **kbd** (Kbd): Kbd component adapted for Taro React WeChat mini programs. | install: `npx tikxel add kbd` | deps: primitives | exports: Kbd
+- **list** (List): List component adapted for Taro React WeChat mini programs. | install: `npx tikxel add list` | deps: primitives, state | exports: List, ListItem
+- **table** (Table): Table component adapted for Taro React WeChat mini programs. | install: `npx tikxel add table` | deps: primitives, state | exports: Table
+- **tag** (Tag): Tag component adapted for Taro React WeChat mini programs. | install: `npx tikxel add tag` | deps: primitives, state | exports: Tag, tagVariants
+- **timeline** (Timeline): Timeline component adapted for Taro React WeChat mini programs. | install: `npx tikxel add timeline` | deps: primitives, state | exports: Timeline
+- **typography** (Typography): Typography component adapted for Taro React WeChat mini programs. | install: `npx tikxel add typography` | deps: primitives, state | exports: Typography

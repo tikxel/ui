@@ -1,0 +1,22 @@
+{
+  "$schema": "https://tikxel.github.io/ui/r/schema.json",
+  "category": "layout",
+  "description": "Scroll Area component adapted for Taro React WeChat mini programs.",
+  "docsUrl": "https://tikxel.github.io/ui/components/?name=scroll-area",
+  "files": [
+    {
+      "content": "// Delegate scrolling to the native host. The owner supplies the viewport and refresh lifecycle.\nimport type * as React from \"react\"\nimport { ScrollView } from \"./primitives/taro\"\nimport { cn } from \"../../lib/cn\"\n\nexport type ScrollAreaProps = React.ComponentProps<typeof ScrollView>\n\n/** Default to one axis and keep the scrollable dimension free of overflow clipping. */\nexport function ScrollArea({ className, scrollY, scrollX, showScrollbar = false, ...props }: ScrollAreaProps) {\n  return (\n    <ScrollView\n      className={cn(\"tikxel-scroll min-h-0 min-w-0 text-foreground\", className)}\n      data-scrollbar={showScrollbar ? \"visible\" : \"hidden\"}\n      scrollX={scrollX}\n      scrollY={scrollY ?? !scrollX}\n      showScrollbar={showScrollbar}\n      type=\"list\"\n      {...props}\n    />\n  )\n}\n",
+      "path": "components/ui/scroll-area.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "name": "scroll-area",
+  "registryDependencies": [
+    "primitives",
+    "state"
+  ],
+  "skylineSafe": true,
+  "title": "Scroll Area",
+  "type": "registry:ui",
+  "webviewSafe": true
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://tikxel.github.io/ui/r/schema.json",
+  "category": "feedback",
+  "description": "NoticeBar component adapted for Taro React WeChat mini programs.",
+  "docsUrl": "https://tikxel.github.io/ui/components/?name=notice-bar",
+  "files": [
+    {
+      "content": "import { cn } from \"../../lib/cn\"\nimport { COMPONENT_ICON_SIZE, CONTROL_MIN_HEIGHT_CLASSES, normalizeSize, TEXT_SIZE_CLASSES, type TikxelSize } from \"../../lib/size\"\nimport { Box, Pressable, Text, type BoxProps } from \"./primitives\"\nimport { Icon, type BuiltinIconName } from \"./icon\"\n\nexport type NoticeBarVariant = \"info\" | \"success\" | \"warning\" | \"destructive\"\n\nconst noticeBarClasses: Record<NoticeBarVariant, string> = {\n  info: \"tikxel-surface-info\",\n  success: \"tikxel-surface-success\",\n  warning: \"tikxel-surface-warning\",\n  destructive: \"tikxel-surface-destructive\"\n}\n\nconst noticeBarIcons: Record<NoticeBarVariant, BuiltinIconName> = {\n  info: \"info\",\n  success: \"check-circle\",\n  warning: \"alert-triangle\",\n  destructive: \"x-circle\"\n}\n\nexport type NoticeBarProps = BoxProps & {\n  closable?: boolean\n  onClose?: () => void\n  showIcon?: boolean\n  size?: TikxelSize\n  text?: string\n  variant?: NoticeBarVariant\n}\n\nexport function NoticeBar({\n  children,\n  className,\n  closable = false,\n  onClose,\n  showIcon = true,\n  size = \"default\",\n  text,\n  variant = \"info\",\n  ...props\n}: NoticeBarProps) {\n  const normalizedSize = normalizeSize(size)\n  const content = children ?? text\n\n  return (\n    <Box\n      className={cn(\n        \"flex flex-row items-center gap-2 rounded-lg border\",\n        CONTROL_MIN_HEIGHT_CLASSES[normalizedSize],\n        noticeBarClasses[variant],\n        className\n      )}\n      data-size={normalizedSize}\n      data-state={variant}\n      {...props}\n    >\n      {showIcon ? (\n        <Icon\n          className=\"shrink-0\"\n          tone={variant}\n          name={noticeBarIcons[variant]}\n          size={COMPONENT_ICON_SIZE[normalizedSize]}\n        />\n      ) : null}\n      <Box className={cn(\"min-w-0 flex-1 font-medium\", TEXT_SIZE_CLASSES[normalizedSize])}>\n        {typeof content === \"string\" || typeof content === \"number\" ? <Text>{content}</Text> : content}\n      </Box>\n      {closable ? (\n        <Pressable className=\"flex flex-row size-control-sm shrink-0 items-center justify-center\" data-role=\"notice-bar-close\" onClick={onClose}>\n          <Icon tone={variant} name=\"x\" size=\"xs\" />\n        </Pressable>\n      ) : null}\n    </Box>\n  )\n}\n",
+      "path": "components/ui/notice-bar.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "name": "notice-bar",
+  "registryDependencies": [
+    "icon",
+    "primitives"
+  ],
+  "skylineSafe": true,
+  "title": "NoticeBar",
+  "type": "registry:ui",
+  "webviewSafe": true
+}

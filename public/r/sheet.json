@@ -1,0 +1,23 @@
+{
+  "$schema": "https://tikxel.github.io/ui/r/schema.json",
+  "category": "overlays",
+  "description": "Sheet component adapted for Taro React WeChat mini programs.",
+  "docsUrl": "https://tikxel.github.io/ui/components/?name=sheet",
+  "files": [
+    {
+      "content": "import { cn } from \"../../lib/cn\"\nimport { createStrictContext } from \"../../lib/create-strict-context\"\nimport { useControllableState } from \"../../lib/use-controllable-state\"\nimport { Box, Pressable, Text, type BoxProps, type PressableProps, type TextProps } from \"./primitives\"\nimport { Layer, type LayerSide } from \"./primitives/layer\"\n\nexport function getSheetSide(side?: LayerSide): LayerSide {\n  return side ?? \"bottom\"\n}\n\ntype SheetContextValue = {\n  open: boolean\n  setOpen: (open: boolean) => void\n}\n\nconst [SheetProvider, useSheetContext] = createStrictContext<SheetContextValue>(\"Sheet\")\n\nexport type SheetRootProps = BoxProps & {\n  open?: boolean\n  defaultOpen?: boolean\n  onOpenChange?: (open: boolean) => void\n}\n\nfunction SheetRoot({\n  open,\n  defaultOpen = false,\n  onOpenChange,\n  className,\n  ...props\n}: SheetRootProps) {\n  const [currentOpen, setOpen] = useControllableState({\n    value: open,\n    defaultValue: defaultOpen,\n    onChange: onOpenChange\n  })\n\n  return (\n    <SheetProvider value={{ open: currentOpen, setOpen }}>\n      <Box className={className} data-state={currentOpen ? \"open\" : \"closed\"} {...props} />\n    </SheetProvider>\n  )\n}\n\nexport type SheetContentProps = BoxProps & {\n  side?: LayerSide\n}\n\nfunction SheetContent({ className, children, side: sideProp, ...props }: SheetContentProps) {\n  const context = useSheetContext()\n  const side = getSheetSide(sideProp)\n  if (!context.open) return null\n\n  return (\n    <Layer.Root side={side}>\n      <Layer.Backdrop onClick={() => context.setOpen(false)} />\n      <Layer.Content className={cn(\"p-4\", className)} side={side} {...props}>\n        <SheetProvider value={context}>{children}</SheetProvider>\n      </Layer.Content>\n    </Layer.Root>\n  )\n}\n\nexport type SheetTitleProps = TextProps\n\nfunction SheetTitle({ className, ...props }: SheetTitleProps) {\n  return <Text className={cn(\"block text-base font-semibold text-foreground\", className)} {...props} />\n}\n\nexport type SheetDescriptionProps = TextProps\n\nfunction SheetDescription({ className, ...props }: SheetDescriptionProps) {\n  return <Text className={cn(\"mt-1 block text-sm text-muted-foreground\", className)} {...props} />\n}\n\nexport type SheetCloseProps = PressableProps\n\nfunction SheetClose({ className, onClick, ...props }: SheetCloseProps) {\n  const context = useSheetContext()\n  return (\n    <Pressable\n      className={cn(\"flex min-h-control-md flex-row items-center justify-center rounded-full bg-secondary px-4 text-base text-secondary-foreground\", className)}\n      onClick={(event) => {\n        onClick?.(event)\n        context.setOpen(false)\n      }}\n      {...props}\n    />\n  )\n}\n\nexport const Sheet = {\n  Root: SheetRoot,\n  Content: SheetContent,\n  Title: SheetTitle,\n  Description: SheetDescription,\n  Close: SheetClose\n}\n",
+      "path": "components/ui/sheet.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "name": "sheet",
+  "registryDependencies": [
+    "layer",
+    "state",
+    "primitives"
+  ],
+  "skylineSafe": true,
+  "title": "Sheet",
+  "type": "registry:ui",
+  "webviewSafe": true
+}

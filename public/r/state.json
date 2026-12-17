@@ -1,0 +1,29 @@
+{
+  "$schema": "https://tikxel.github.io/ui/r/schema.json",
+  "description": "Controllable state and strict context helpers for Tikxel components.",
+  "files": [
+    {
+      "content": "import * as React from \"react\"\n\ntype UseControllableStateArgs<T> = {\n  value?: T\n  defaultValue: T\n  onChange?: (value: T) => void\n}\n\nexport function useControllableState<T>({\n  value,\n  defaultValue,\n  onChange\n}: UseControllableStateArgs<T>) {\n  const [internalValue, setInternalValue] = React.useState(defaultValue)\n  const isControlled = value !== undefined\n  const currentValue = isControlled ? value : internalValue\n\n  const setValue = React.useCallback(\n    (nextValue: T) => {\n      if (!isControlled) setInternalValue(nextValue)\n      onChange?.(nextValue)\n    },\n    [isControlled, onChange]\n  )\n\n  return [currentValue, setValue] as const\n}\n",
+      "path": "lib/use-controllable-state.ts",
+      "type": "registry:lib"
+    },
+    {
+      "content": "import * as React from \"react\"\n\nexport function createStrictContext<T>(name: string) {\n  const Context = React.createContext<T | null>(null)\n\n  function useStrictContext() {\n    const value = React.useContext(Context)\n    if (value === null) {\n      throw new Error(`${name} must be used inside its provider`)\n    }\n    return value\n  }\n\n  return [Context.Provider, useStrictContext] as const\n}\n",
+      "path": "lib/create-strict-context.tsx",
+      "type": "registry:lib"
+    },
+    {
+      "content": "export function composeEventHandlers<E>(\n  userHandler?: (event: E) => void,\n  internalHandler?: (event: E) => void\n) {\n  return (event: E) => {\n    userHandler?.(event)\n    internalHandler?.(event)\n  }\n}\n",
+      "path": "lib/compose-event-handlers.ts",
+      "type": "registry:lib"
+    }
+  ],
+  "name": "state",
+  "registryDependencies": [
+    "utils"
+  ],
+  "skylineSafe": true,
+  "title": "State helpers",
+  "type": "registry:lib",
+  "webviewSafe": true
+}

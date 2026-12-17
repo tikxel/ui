@@ -1,0 +1,23 @@
+{
+  "$schema": "https://tikxel.github.io/ui/r/schema.json",
+  "category": "navigation",
+  "description": "Steps component adapted for Taro React WeChat mini programs.",
+  "docsUrl": "https://tikxel.github.io/ui/components/?name=steps",
+  "files": [
+    {
+      "content": "import { cn } from \"../../lib/cn\"\nimport { createStrictContext } from \"../../lib/create-strict-context\"\nimport { Box, Text, type BoxProps } from \"./primitives\"\nimport { Icon } from \"./icon\"\n\nexport type StepState = \"wait\" | \"process\" | \"finish\" | \"error\"\n\nexport function getStepState(index: number, current: number, status?: StepState): StepState {\n  if (status) return status\n  if (index < current) return \"finish\"\n  if (index === current) return \"process\"\n  return \"wait\"\n}\n\ntype StepsContextValue = {\n  current: number\n}\n\nconst [StepsProvider, useStepsContext] = createStrictContext<StepsContextValue>(\"Steps\")\n\nexport type StepsRootProps = BoxProps & {\n  current?: number\n}\n\nfunction StepsRoot({ className, current = 0, ...props }: StepsRootProps) {\n  return (\n    <StepsProvider value={{ current }}>\n      <Box className={cn(\"flex flex-col\", className)} {...props} />\n    </StepsProvider>\n  )\n}\n\nexport type StepsItemProps = BoxProps & {\n  index: number\n  title?: string\n  description?: string\n  status?: StepState\n  last?: boolean\n}\n\nfunction StepsItem({\n  className,\n  index,\n  title,\n  description,\n  status,\n  last,\n  children,\n  ...props\n}: StepsItemProps) {\n  const context = useStepsContext()\n  const state = getStepState(index, context.current, status)\n\n  return (\n    <Box\n      className={cn(\"flex min-h-control-md flex-row gap-2.5 text-foreground\", className)}\n      data-last={last ? \"\" : undefined}\n      data-state={state}\n      {...props}\n    >\n      <Box className=\"flex min-h-control-md w-5 flex-col items-center\" data-slot=\"steps-rail\">\n        <Box\n          className={cn(\n            \"tikxel-transition flex flex-row h-5 w-5 items-center justify-center rounded-full border border-border text-sm\",\n            state === \"process\" && \"tikxel-step-active border-primary bg-primary text-primary-foreground\",\n            state === \"finish\" && \"border-primary bg-primary text-primary-foreground\",\n            state === \"error\" && \"border-destructive bg-destructive text-destructive-foreground\",\n            state === \"wait\" && \"bg-background text-muted-foreground\"\n          )}\n          data-slot=\"steps-dot\"\n        >\n          {state === \"finish\" ? <Icon name=\"check\" size=\"xs\" tone=\"primary-foreground\" /> : index + 1}\n        </Box>\n        <Box\n          className={cn(\n            \"tikxel-transition w-px flex-1\",\n            state === \"finish\" ? \"bg-primary\" : \"bg-border\",\n            last ? \"hidden\" : \"block\"\n          )}\n          data-slot=\"steps-line\"\n        />\n      </Box>\n      <Box className=\"flex flex-1 flex-col gap-0.5\">\n        {title ? <Text className=\"text-sm font-medium text-foreground\">{title}</Text> : null}\n        {description ? (\n          <Text className=\"text-sm text-muted-foreground\">{description}</Text>\n        ) : null}\n        {children}\n      </Box>\n    </Box>\n  )\n}\n\nexport const Steps = {\n  Root: StepsRoot,\n  Item: StepsItem\n}\n",
+      "path": "components/ui/steps.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "name": "steps",
+  "registryDependencies": [
+    "icon",
+    "primitives",
+    "state"
+  ],
+  "skylineSafe": true,
+  "title": "Steps",
+  "type": "registry:ui",
+  "webviewSafe": true
+}

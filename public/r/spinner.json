@@ -1,0 +1,22 @@
+{
+  "$schema": "https://tikxel.github.io/ui/r/schema.json",
+  "category": "feedback",
+  "description": "Spinner component adapted for Taro React WeChat mini programs.",
+  "docsUrl": "https://tikxel.github.io/ui/components/?name=spinner",
+  "files": [
+    {
+      "content": "import { cn } from \"../../lib/cn\"\nimport { COMPONENT_ICON_SIZE, normalizeSize, type TikxelSize } from \"../../lib/size\"\nimport { Box, type BoxProps } from \"./primitives\"\nimport { Icon } from \"./icon\"\n\nexport type SpinnerProps = BoxProps & {\n  size?: TikxelSize\n}\n\nexport function Spinner({ className, size = \"default\", ...props }: SpinnerProps) {\n  const normalizedSize = normalizeSize(size)\n  return (\n    <Box\n      className={cn(\"inline-flex flex-row size-4 items-center justify-center\", className)}\n      data-loading=\"\"\n      data-size={normalizedSize}\n      {...props}\n    >\n      <Icon\n        className=\"tikxel-spin animate-spin\"\n        name=\"loader-circle\"\n        size={COMPONENT_ICON_SIZE[normalizedSize]}\n        tone=\"primary\"\n      />\n    </Box>\n  )\n}\n",
+      "path": "components/ui/spinner.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "name": "spinner",
+  "registryDependencies": [
+    "icon",
+    "primitives"
+  ],
+  "skylineSafe": true,
+  "title": "Spinner",
+  "type": "registry:ui",
+  "webviewSafe": true
+}

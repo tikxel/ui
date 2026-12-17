@@ -1,0 +1,22 @@
+{
+  "$schema": "https://tikxel.github.io/ui/r/schema.json",
+  "category": "forms",
+  "description": "Slider component adapted for Taro React WeChat mini programs.",
+  "docsUrl": "https://tikxel.github.io/ui/components/?name=slider",
+  "files": [
+    {
+      "content": "import { Slider as TaroSlider } from \"./primitives/taro\"\nimport * as React from \"react\"\n\nimport { cn } from \"../../lib/cn\"\nimport { useControllableState } from \"../../lib/use-controllable-state\"\nimport { Box, Text } from \"./primitives\"\n\nexport type SliderProps = Omit<React.ComponentProps<typeof TaroSlider>, \"defaultValue\"> & {\n  defaultValue?: number\n  label?: string\n  onValueChange?: (value: number) => void\n  showValue?: boolean\n}\n\nexport function Slider({\n  className,\n  defaultValue = 0,\n  label,\n  onChange,\n  onValueChange,\n  showValue = false,\n  value,\n  ...props\n}: SliderProps) {\n  const [currentValue, setValue] = useControllableState({\n    value,\n    defaultValue,\n    onChange: onValueChange\n  })\n\n  return (\n    <Box\n      className={cn(\"flex min-h-control-md flex-col justify-center gap-1 text-foreground\", className)}\n      data-value={currentValue}\n    >\n      {label || showValue ? (\n        <Box className=\"flex flex-row items-center justify-between\">\n          {label ? <Text className=\"text-xs text-muted-foreground\">{label}</Text> : <Box />}\n          {showValue ? <Text className=\"text-xs text-muted-foreground\">{currentValue}</Text> : null}\n        </Box>\n      ) : null}\n      <TaroSlider\n        onChange={(event) => {\n          onChange?.(event)\n          setValue(event.detail.value)\n        }}\n        value={currentValue}\n        {...props}\n      />\n    </Box>\n  )\n}\n",
+      "path": "components/ui/slider.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "name": "slider",
+  "registryDependencies": [
+    "primitives",
+    "state"
+  ],
+  "skylineSafe": true,
+  "title": "Slider",
+  "type": "registry:ui",
+  "webviewSafe": true
+}

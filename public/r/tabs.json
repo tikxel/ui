@@ -1,0 +1,27 @@
+{
+  "$schema": "https://tikxel.github.io/ui/r/schema.json",
+  "category": "navigation",
+  "description": "Tabs component adapted for Taro React WeChat mini programs.",
+  "docsUrl": "https://tikxel.github.io/ui/components/?name=tabs",
+  "files": [
+    {
+      "content": "import * as React from \"react\"\n\nimport { cn } from \"../../lib/cn\"\nimport { createStrictContext } from \"../../lib/create-strict-context\"\nimport { CONTROL_HEIGHT, normalizeSize, TEXT_SIZE_CLASSES, type TikxelSize } from \"../../lib/size\"\nimport { useControllableState } from \"../../lib/use-controllable-state\"\nimport { Box, Pressable, Text, type BoxProps, type PressableProps } from \"./primitives\"\nimport { getTabsState } from \"./tabs-state\"\n\ntype TabsContextValue = {\n  size: TikxelSize\n  value: string\n  setValue: (value: string) => void\n}\n\nconst [TabsProvider, useTabsContext] = createStrictContext<TabsContextValue>(\"Tabs\")\n\nexport type TabsRootProps = BoxProps & {\n  value?: string\n  defaultValue: string\n  onValueChange?: (value: string) => void\n  size?: TikxelSize\n}\n\nfunction TabsRoot({\n  value,\n  defaultValue,\n  onValueChange,\n  size = \"default\",\n  className,\n  ...props\n}: TabsRootProps) {\n  const [currentValue, setValue] = useControllableState({\n    value,\n    defaultValue,\n    onChange: onValueChange\n  })\n\n  return (\n    <TabsProvider value={{ size, value: currentValue, setValue }}>\n      <Box className={cn(\"flex flex-col gap-2.5\", className)} data-size={normalizeSize(size)} {...props} />\n    </TabsProvider>\n  )\n}\n\nfunction TabsList({ className, size, ...props }: BoxProps & { size?: TikxelSize }) {\n  const context = useTabsContext()\n  const normalizedSize = normalizeSize(size ?? context.size)\n\n  return (\n    <TabsProvider value={{ ...context, size: normalizedSize }}>\n      <Box\n        className={cn(\n          \"flex flex-row items-center gap-1 overflow-hidden rounded-md bg-muted p-0.5\",\n          CONTROL_HEIGHT[normalizedSize],\n          className\n        )}\n        data-size={normalizedSize}\n        {...props}\n      />\n    </TabsProvider>\n  )\n}\n\ntype TabsTriggerProps = PressableProps & {\n  value: string\n}\n\nfunction TabsTrigger({ children, className, value, onClick, ...props }: TabsTriggerProps) {\n  const context = useTabsContext()\n  const state = getTabsState(value, context.value)\n  const normalizedSize = normalizeSize(context.size)\n\n  return (\n    <Pressable\n      className={cn(\n        \"flex flex-row min-w-0 flex-1 items-center self-stretch justify-center rounded-sm px-1 text-center\",\n        TEXT_SIZE_CLASSES[normalizedSize],\n        state === \"active\" ? \"bg-card text-foreground\" : \"text-muted-foreground\",\n        className\n      )}\n      data-state={state}\n      onClick={(event) => {\n        onClick?.(event)\n        context.setValue(value)\n      }}\n      {...props}\n    >\n      {typeof children === \"string\" ? (\n        <Text\n          className={cn(\n            TEXT_SIZE_CLASSES[normalizedSize],\n            state === \"active\" ? \"font-semibold text-foreground\" : \"text-muted-foreground\"\n          )}\n        >\n          {children}\n        </Text>\n      ) : (\n        children\n      )}\n    </Pressable>\n  )\n}\n\ntype TabsContentProps = BoxProps & {\n  value: string\n}\n\nfunction TabsContent({ className, value, ...props }: TabsContentProps) {\n  const context = useTabsContext()\n  const state = getTabsState(value, context.value)\n  if (state !== \"active\") return null\n  return (\n    <Box\n      className={cn(\"text-base text-foreground\", className)}\n      data-state={state}\n      {...props}\n    />\n  )\n}\n\nexport type TabsItem = {\n  content: React.ReactNode\n  disabled?: boolean\n  label: React.ReactNode\n  value: string\n}\n\nexport type TabsProps = Omit<TabsRootProps, \"defaultValue\"> & {\n  defaultValue?: string\n  items?: TabsItem[]\n}\n\nfunction TabsCompat({ defaultValue, items, ...props }: TabsProps) {\n  if (!items) {\n    return <TabsRoot defaultValue={defaultValue ?? \"\"} {...props} />\n  }\n\n  const initialValue = defaultValue ?? props.value ?? items[0]?.value ?? \"\"\n\n  return (\n    <TabsRoot defaultValue={initialValue} {...props}>\n      <TabsList>\n        {items.map((item) => (\n          <TabsTrigger disabled={item.disabled} key={item.value} value={item.value}>\n            {item.label}\n          </TabsTrigger>\n        ))}\n      </TabsList>\n      {items.map((item) => (\n        <TabsContent\n          className=\"rounded-md border border-border bg-card p-4\"\n          key={item.value}\n          value={item.value}\n        >\n          {item.content}\n        </TabsContent>\n      ))}\n    </TabsRoot>\n  )\n}\n\nexport const Tabs = Object.assign(TabsCompat, {\n  Root: TabsRoot,\n  List: TabsList,\n  Trigger: TabsTrigger,\n  Content: TabsContent\n})\n\nexport { getTabsState }\n",
+      "path": "components/ui/tabs.tsx",
+      "type": "registry:component"
+    },
+    {
+      "content": "export function getTabsState(value: string, activeValue: string) {\n  return value === activeValue ? \"active\" : \"inactive\"\n}\n",
+      "path": "components/ui/tabs-state.ts",
+      "type": "registry:component"
+    }
+  ],
+  "name": "tabs",
+  "registryDependencies": [
+    "primitives",
+    "state"
+  ],
+  "skylineSafe": true,
+  "title": "Tabs",
+  "type": "registry:ui",
+  "webviewSafe": true
+}

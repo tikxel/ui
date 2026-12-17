@@ -1,0 +1,22 @@
+{
+  "$schema": "https://tikxel.github.io/ui/r/schema.json",
+  "category": "feedback",
+  "description": "Loading component adapted for Taro React WeChat mini programs.",
+  "docsUrl": "https://tikxel.github.io/ui/components/?name=loading",
+  "files": [
+    {
+      "content": "import { cn } from \"../../lib/cn\"\nimport { COMPONENT_ICON_SIZE, normalizeSize, TEXT_SIZE_CLASSES, type TikxelSize } from \"../../lib/size\"\nimport { Box, Text, type BoxProps } from \"./primitives\"\nimport { Icon } from \"./icon\"\n\nexport type LoadingProps = BoxProps & {\n  label?: string\n  size?: TikxelSize\n}\n\nexport function Loading({ className, label = \"Loading\", size = \"default\", ...props }: LoadingProps) {\n  const normalizedSize = normalizeSize(size)\n  return (\n    <Box\n      className={cn(\"flex flex-row items-center justify-center gap-1.5 p-2\", className)}\n      data-loading=\"\"\n      data-size={normalizedSize}\n      {...props}\n    >\n      <Icon\n        className=\"tikxel-spin animate-spin shrink-0\"\n        name=\"loader-circle\"\n        size={COMPONENT_ICON_SIZE[normalizedSize]}\n        tone=\"primary\"\n      />\n      <Text className={cn(\"text-muted-foreground\", TEXT_SIZE_CLASSES[normalizedSize])}>{label}</Text>\n    </Box>\n  )\n}\n",
+      "path": "components/ui/loading.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "name": "loading",
+  "registryDependencies": [
+    "icon",
+    "primitives"
+  ],
+  "skylineSafe": true,
+  "title": "Loading",
+  "type": "registry:ui",
+  "webviewSafe": true
+}

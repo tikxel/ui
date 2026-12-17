@@ -1,0 +1,22 @@
+{
+  "$schema": "https://tikxel.github.io/ui/r/schema.json",
+  "category": "feedback",
+  "description": "Empty component adapted for Taro React WeChat mini programs.",
+  "docsUrl": "https://tikxel.github.io/ui/components/?name=empty",
+  "files": [
+    {
+      "content": "import { cn } from \"../../lib/cn\"\nimport { Box, Text, type BoxProps } from \"./primitives\"\n\nexport type EmptyProps = BoxProps & {\n  title?: string\n  description?: string\n}\n\nexport function Empty({ className, title = \"暂无内容\", description, children, ...props }: EmptyProps) {\n  return (\n    <Box className={cn(\"flex flex-col items-center justify-center gap-1.5 p-6\", className)} {...props}>\n      <Text className=\"text-center text-md font-semibold text-foreground\">{title}</Text>\n      {description ? <Text className=\"text-center text-sm text-muted-foreground\">{description}</Text> : null}\n      {children ? <Box className=\"mt-2 flex flex-row items-center justify-center gap-2\">{children}</Box> : null}\n    </Box>\n  )\n}\n",
+      "path": "components/ui/empty.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "name": "empty",
+  "registryDependencies": [
+    "primitives",
+    "state"
+  ],
+  "skylineSafe": true,
+  "title": "Empty",
+  "type": "registry:ui",
+  "webviewSafe": true
+}
