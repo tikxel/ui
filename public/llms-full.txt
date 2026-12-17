@@ -2,7 +2,7 @@
 
 > Atomic Tailwind CSS v4 source-first UI registry for WeChat Mini Programs (Skyline & WebView) and Taro React.
 
-Version: 0.1.0
+Version: 0.1.1
 Website: https://tikxel.github.io/ui
 Repository: https://github.com/tikxel/tikxel
 npm CLI: `npx tikxel` / `pnpm dlx tikxel`

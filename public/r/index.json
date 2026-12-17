@@ -1,7 +1,7 @@
 {
   "$schema": "https://tikxel.github.io/ui/r/schema.json",
   "homepage": "https://tikxel.github.io/ui",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "items": [
     {
       "description": "Semantic Tailwind token CSS for Taro WeChat mini programs.",

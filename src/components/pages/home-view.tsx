@@ -98,7 +98,7 @@ export function HomeView({ catalog, locale }: HomeViewProps) {
             <div className="animate-hero-enter-d3 space-y-4">
               <div className="max-w-lg">
                 <CodeBlock
-                  code="npx tikxel init --cwd . --yes && npx tikxel add button dialog"
+                  code="npx tikxel init --yes && npx tikxel add button"
                   compact
                   copyLabel={copy.copy}
                   copiedLabel={copy.copied}
